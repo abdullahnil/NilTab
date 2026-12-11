@@ -5,6 +5,10 @@ let calendarEvents = [];
 let localPort = window.location.port;
 let lastWeatherData = null;
 let clockIntervalId = null;
+let listenersReady = false;
+let paintListenersReady = false;
+let lastDayKey = null;
+let prayerRetryTimer = null;
 let weatherIntervalId = null;
 let lastWeatherFetchTime = 0;
 const WEATHER_UPDATE_INTERVAL = 5 * 60 * 1000; // 5 dakika (5 minutes)
@@ -21,6 +25,14 @@ function escapeHtml(value) {
 }
 
 // Returns the URL only if it uses http(s); otherwise null. Blocks javascript:, data:, etc.
+// Current UI strings (falls back to Turkish)
+function T() {
+    return i18n[(appSettings && appSettings.language) || 'tr'] || i18n.tr;
+}
+
+// Voice assistant is being redesigned; keep the code but hide and disable it for now.
+const VOICE_ASSISTANT_ENABLED = false;
+
 function safeHttpUrl(value) {
     try {
         const u = new URL(String(value ?? '').trim());
@@ -167,7 +179,33 @@ const i18n = {
         city_search_saved: "Konum güncellendi.",
         file_save_error: "Dosya kaydedilirken hata oluştu.",
         lbl_about_privacy_title: "Hakkında & Gizlilik",
-        lbl_about_privacy_text: "NilTab tamamen yerel odaklı çalışır. Konumunuz ve takvim verileriniz cihazınızda işlenir ve hiçbir üçüncü taraf sunucuyla paylaşılmaz. AI Sesli Asistan tarayıcınızın yerel ses tanıma sistemini kullanır."
+        lbl_about_privacy_text: "NilTab tamamen yerel odaklı çalışır. Konumunuz ve takvim verileriniz cihazınızda işlenir ve hiçbir üçüncü taraf sunucuyla paylaşılmaz. AI Sesli Asistan tarayıcınızın yerel ses tanıma sistemini kullanır.",
+        prev_month: "Önceki Ay",
+        next_month: "Sonraki Ay",
+        select_engine: "Arama motoru seçin",
+        search_btn: "Ara",
+        loading: "Yükleniyor...",
+        weather_error: "Hata: Alınamadı",
+        select_country_first: "Önce ülke seçin",
+        select_state_first: "Önce il seçin",
+        error_occurred: "Hata oluştu",
+        no_states: "Eyalet/il yok",
+        no_cities: "İlçe/şehir yok",
+        prayer_calc_suffix: "Hesaplama",
+        prayer_diyanet_title: "Resmî Diyanet verisi",
+        new_shortcut_name: "Yeni Kısayol",
+        text_placeholder: "Metin yazın ve Enter'a basın...",
+        tb_exit: "Çık",
+        tb_exit_title: "Panodan çık",
+        custom_color: "Özel renk",
+        tab_bg: "Arkaplan",
+        mode_help: "Etkileşimli modda çizim yapabilir, widget'ları kullanabilirsiniz.",
+        ph_bg_path: "Dosya yolu veya web adresi",
+        ph_city: "Örn: İstanbul",
+        ph_shortcut_name: "Örn: YouTube",
+        ph_shortcut_path: "Örn: https://youtube.com",
+        ph_icon: "Örn: 📺",
+        ph_event: "Örn: Toplantı"
     },
     en: {
         weather: "WEATHER",
@@ -304,7 +342,33 @@ const i18n = {
         city_search_saved: "Location updated.",
         file_save_error: "Error occurred while saving file.",
         lbl_about_privacy_title: "About & Privacy",
-        lbl_about_privacy_text: "NilTab is local-first. Your location, settings, and calendar data are processed locally on your device and never shared with third-party servers. The AI Voice Assistant utilizes your browser's native speech recognition."
+        lbl_about_privacy_text: "NilTab is local-first. Your location, settings, and calendar data are processed locally on your device and never shared with third-party servers. The AI Voice Assistant utilizes your browser's native speech recognition.",
+        prev_month: "Previous month",
+        next_month: "Next month",
+        select_engine: "Choose search engine",
+        search_btn: "Search",
+        loading: "Loading...",
+        weather_error: "Error: could not load",
+        select_country_first: "Select a country first",
+        select_state_first: "Select a province first",
+        error_occurred: "An error occurred",
+        no_states: "No provinces",
+        no_cities: "No districts",
+        prayer_calc_suffix: "Calculated",
+        prayer_diyanet_title: "Official Diyanet data",
+        new_shortcut_name: "New shortcut",
+        text_placeholder: "Type text and press Enter...",
+        tb_exit: "Exit",
+        tb_exit_title: "Leave whiteboard",
+        custom_color: "Custom color",
+        tab_bg: "Background",
+        mode_help: "In interactive mode you can draw and use the widgets.",
+        ph_bg_path: "File path or web URL",
+        ph_city: "e.g. London",
+        ph_shortcut_name: "e.g. YouTube",
+        ph_shortcut_path: "e.g. https://youtube.com",
+        ph_icon: "e.g. 📺",
+        ph_event: "e.g. Meeting"
     },
     de: {
         weather: "WETTER",
@@ -441,7 +505,33 @@ const i18n = {
         city_search_saved: "Standort aktualisiert.",
         file_save_error: "Beim Speichern der Datei ist ein Fehler aufgetreten.",
         lbl_about_privacy_title: "Über & Datenschutz",
-        lbl_about_privacy_text: "NilTab arbeitet lokal. Ihre Standort-, Einstellungs- und Kalenderdaten werden lokal auf Ihrem Gerät verarbeitet und niemals an Dritte weitergegeben. Der KI-Sprachassistent nutzt die native Spracherkennung Ihres Browsers."
+        lbl_about_privacy_text: "NilTab arbeitet lokal. Ihre Standort-, Einstellungs- und Kalenderdaten werden lokal auf Ihrem Gerät verarbeitet und niemals an Dritte weitergegeben. Der KI-Sprachassistent nutzt die native Spracherkennung Ihres Browsers.",
+        prev_month: "Vorheriger Monat",
+        next_month: "Nächster Monat",
+        select_engine: "Suchmaschine wählen",
+        search_btn: "Suchen",
+        loading: "Wird geladen...",
+        weather_error: "Fehler: Laden fehlgeschlagen",
+        select_country_first: "Zuerst ein Land wählen",
+        select_state_first: "Zuerst eine Provinz wählen",
+        error_occurred: "Ein Fehler ist aufgetreten",
+        no_states: "Keine Provinzen",
+        no_cities: "Keine Bezirke",
+        prayer_calc_suffix: "Berechnet",
+        prayer_diyanet_title: "Offizielle Diyanet-Daten",
+        new_shortcut_name: "Neue Verknüpfung",
+        text_placeholder: "Text eingeben und Enter drücken...",
+        tb_exit: "Beenden",
+        tb_exit_title: "Tafel verlassen",
+        custom_color: "Eigene Farbe",
+        tab_bg: "Hintergrund",
+        mode_help: "Im interaktiven Modus können Sie zeichnen und die Widgets verwenden.",
+        ph_bg_path: "Dateipfad oder Web-URL",
+        ph_city: "z. B. Berlin",
+        ph_shortcut_name: "z. B. YouTube",
+        ph_shortcut_path: "z. B. https://youtube.com",
+        ph_icon: "z. B. 📺",
+        ph_event: "z. B. Besprechung"
     },
     ru: {
         weather: "ПОГОДА",
@@ -578,7 +668,33 @@ const i18n = {
         city_search_saved: "Локация обновлена.",
         file_save_error: "Произошла ошибка при сохранении файла.",
         lbl_about_privacy_title: "О приложении & Конфиденциальность",
-        lbl_about_privacy_text: "NilTab работает локально. Ваше местоположение, настройки и данные календаря обрабатываются исключительно на вашем устройстве и не передаются третьим лицам. Голосовой помощник использует встроенные возможности браузера."
+        lbl_about_privacy_text: "NilTab работает локально. Ваше местоположение, настройки и данные календаря обрабатываются исключительно на вашем устройстве и не передаются третьим лицам. Голосовой помощник использует встроенные возможности браузера.",
+        prev_month: "Предыдущий месяц",
+        next_month: "Следующий месяц",
+        select_engine: "Выберите поисковую систему",
+        search_btn: "Найти",
+        loading: "Загрузка...",
+        weather_error: "Ошибка: не удалось загрузить",
+        select_country_first: "Сначала выберите страну",
+        select_state_first: "Сначала выберите регион",
+        error_occurred: "Произошла ошибка",
+        no_states: "Нет регионов",
+        no_cities: "Нет районов",
+        prayer_calc_suffix: "Расчёт",
+        prayer_diyanet_title: "Официальные данные Diyanet",
+        new_shortcut_name: "Новый ярлык",
+        text_placeholder: "Введите текст и нажмите Enter...",
+        tb_exit: "Выход",
+        tb_exit_title: "Выйти из доски",
+        custom_color: "Свой цвет",
+        tab_bg: "Фон",
+        mode_help: "В интерактивном режиме можно рисовать и пользоваться виджетами.",
+        ph_bg_path: "Путь к файлу или веб-адрес",
+        ph_city: "Напр.: Москва",
+        ph_shortcut_name: "Напр.: YouTube",
+        ph_shortcut_path: "Напр.: https://youtube.com",
+        ph_icon: "Напр.: 📺",
+        ph_event: "Напр.: Встреча"
     },
     mk: {
         weather: "ВРЕМЕ",
@@ -715,7 +831,33 @@ const i18n = {
         city_search_saved: "Локацијата е ажурирана.",
         file_save_error: "Се појави грешка при зачувување на датотеката.",
         lbl_about_privacy_title: "За апликацијата & Приватност",
-        lbl_about_privacy_text: "NilTab работи локално. Вашата локација, поставки и календарски податоци се обработуваат на вашиот уред и никогаш не се споделуваат со надворешни сервери. Гласовниот асистент користи вградено препознавање глас од прелистувачот."
+        lbl_about_privacy_text: "NilTab работи локално. Вашата локација, поставки и календарски податоци се обработуваат на вашиот уред и никогаш не се споделуваат со надворешни сервери. Гласовниот асистент користи вградено препознавање глас од прелистувачот.",
+        prev_month: "Претходен месец",
+        next_month: "Следен месец",
+        select_engine: "Изберете пребарувач",
+        search_btn: "Барај",
+        loading: "Се вчитува...",
+        weather_error: "Грешка: не може да се вчита",
+        select_country_first: "Прво изберете држава",
+        select_state_first: "Прво изберете регион",
+        error_occurred: "Настана грешка",
+        no_states: "Нема региони",
+        no_cities: "Нема општини",
+        prayer_calc_suffix: "Пресметано",
+        prayer_diyanet_title: "Официјални податоци од Diyanet",
+        new_shortcut_name: "Нова кратенка",
+        text_placeholder: "Напишете текст и притиснете Enter...",
+        tb_exit: "Излез",
+        tb_exit_title: "Излез од таблата",
+        custom_color: "Сопствена боја",
+        tab_bg: "Позадина",
+        mode_help: "Во интерактивен режим можете да цртате и да ги користите виџетите.",
+        ph_bg_path: "Патека до датотека или веб-адреса",
+        ph_city: "Пр.: Скопје",
+        ph_shortcut_name: "Пр.: YouTube",
+        ph_shortcut_path: "Пр.: https://youtube.com",
+        ph_icon: "Пр.: 📺",
+        ph_event: "Пр.: Состанок"
     }
 };
 
@@ -843,9 +985,14 @@ async function loadSettingsAndInit() {
         localStorage.removeItem('nilsaver_settings');
     }
     initApp();
-    setupSearchBar();
-    setupEventListeners();
-    setupScreensaverExitRules();
+    // Listeners are attached once; later calls (settings cancel/close) only re-read settings
+    // and refresh the widgets. Re-attaching them caused duplicated handlers.
+    if (!listenersReady) {
+        listenersReady = true;
+        setupSearchBar();
+        setupEventListeners();
+        setupScreensaverExitRules();
+    }
 }
 
 function initApp() {
@@ -854,6 +1001,12 @@ function initApp() {
     }
     appSettings.language = appSettings.language || 'tr';
     applyTranslations();
+    if (!VOICE_ASSISTANT_ENABLED) {
+        const vb = document.getElementById('btn-voice');
+        if (vb) vb.style.display = 'none';
+        const aiTab = document.querySelector('[data-tab="tab-ai"]');
+        if (aiTab) aiTab.style.display = 'none';
+    }
     displayedMonth = new Date().getMonth();
     displayedYear = new Date().getFullYear();
     applyBackground();
@@ -939,13 +1092,38 @@ async function applyBackground() {
 // --- Digital Clock ---
 function initClock() {
     updateClock();
-    if (!clockIntervalId) {
-        clockIntervalId = setInterval(updateClock, 1000);
-    }
+    if (!clockIntervalId) scheduleClockTick();
+}
+
+function scheduleClockTick() {
+    // Wake up just after the next full second so the display changes exactly on the second
+    const delay = 1000 - (Date.now() % 1000) + 5;
+    clockIntervalId = setTimeout(() => {
+        updateClock();
+        scheduleClockTick();
+    }, delay);
+}
+
+// Date changed (midnight, or the device woke up on a new day): refresh day-dependent widgets
+function onDayChanged() {
+    const now = new Date();
+    displayedMonth = now.getMonth();
+    displayedYear = now.getFullYear();
+    loadedPrayers = null;
+    initPrayerTimes();
+    renderCalendarGrid();
+    renderUpcomingEvents();
 }
 
 function updateClock() {
     const now = new Date();
+
+    const dayKey = now.toDateString();
+    if (lastDayKey !== null && dayKey !== lastDayKey) {
+        lastDayKey = dayKey;
+        onDayChanged();
+    }
+    lastDayKey = dayKey;
 
     // Time components
     const hrs = String(now.getHours()).padStart(2, '0');
@@ -1030,8 +1208,7 @@ async function initWeather() {
         console.error("Failed to fetch weather:", e);
         if (!lastWeatherData) {
             document.getElementById('weather-temp').textContent = '--°C';
-            const lang = appSettings.language || 'tr';
-            document.getElementById('weather-desc').textContent = lang === 'en' ? 'Error: Fetch failed' : 'Hata: Alınamadı';
+            document.getElementById('weather-desc').textContent = T().weather_error;
         }
     }
 }
@@ -1121,10 +1298,10 @@ async function initSettingsPrayerDropdowns() {
 
     if (!countrySelect || !stateSelect || !citySelect) return;
 
-    countrySelect.innerHTML = '<option value="">Yükleniyor...</option>';
-    stateSelect.innerHTML = '<option value="">Önce Ülke Seçin</option>';
+    countrySelect.innerHTML = '<option value="">' + escapeHtml(T().loading) + '</option>';
+    stateSelect.innerHTML = '<option value="">' + escapeHtml(T().select_country_first) + '</option>';
     stateSelect.disabled = true;
-    citySelect.innerHTML = '<option value="">Önce İl Seçin</option>';
+    citySelect.innerHTML = '<option value="">' + escapeHtml(T().select_state_first) + '</option>';
     citySelect.disabled = true;
 
     try {
@@ -1137,7 +1314,7 @@ async function initSettingsPrayerDropdowns() {
         await loadStatesForCountry(savedCountryId);
     } catch (e) {
         console.error("Failed to load countries:", e);
-        countrySelect.innerHTML = '<option value="">Hata Oluştu</option>';
+        countrySelect.innerHTML = '<option value="">' + escapeHtml(T().error_occurred) + '</option>';
     }
 }
 
@@ -1146,10 +1323,10 @@ async function loadStatesForCountry(countryId) {
     const citySelect = document.getElementById('setting-prayer-city');
     if (!stateSelect) return;
 
-    stateSelect.innerHTML = '<option value="">Yükleniyor...</option>';
+    stateSelect.innerHTML = '<option value="">' + escapeHtml(T().loading) + '</option>';
     stateSelect.disabled = true;
     if (citySelect) {
-        citySelect.innerHTML = '<option value="">Önce İl Seçin</option>';
+        citySelect.innerHTML = '<option value="">' + escapeHtml(T().select_state_first) + '</option>';
         citySelect.disabled = true;
     }
 
@@ -1168,11 +1345,11 @@ async function loadStatesForCountry(countryId) {
                 await loadCitiesForState(states[0].id);
             }
         } else {
-            stateSelect.innerHTML = '<option value="">Eyalet/İl Yok</option>';
+            stateSelect.innerHTML = '<option value="">' + escapeHtml(T().no_states) + '</option>';
         }
     } catch (e) {
         console.error("Failed to load states:", e);
-        stateSelect.innerHTML = '<option value="">Hata Oluştu</option>';
+        stateSelect.innerHTML = '<option value="">' + escapeHtml(T().error_occurred) + '</option>';
     }
 }
 
@@ -1180,7 +1357,7 @@ async function loadCitiesForState(stateId) {
     const citySelect = document.getElementById('setting-prayer-city');
     if (!citySelect) return;
 
-    citySelect.innerHTML = '<option value="">Yükleniyor...</option>';
+    citySelect.innerHTML = '<option value="">' + escapeHtml(T().loading) + '</option>';
     citySelect.disabled = true;
 
     try {
@@ -1196,11 +1373,11 @@ async function loadCitiesForState(stateId) {
                 citySelect.value = cities[0].id;
             }
         } else {
-            citySelect.innerHTML = '<option value="">İlçe/Şehir Yok</option>';
+            citySelect.innerHTML = '<option value="">' + escapeHtml(T().no_cities) + '</option>';
         }
     } catch (e) {
         console.error("Failed to load cities:", e);
-        citySelect.innerHTML = '<option value="">Hata Oluştu</option>';
+        citySelect.innerHTML = '<option value="">' + escapeHtml(T().error_occurred) + '</option>';
     }
 }
 
@@ -1214,6 +1391,7 @@ function getFormattedTodayDate() {
 
 // --- Prayer Times Widget ---
 async function initPrayerTimes() {
+    if (prayerRetryTimer) { clearTimeout(prayerRetryTimer); prayerRetryTimer = null; }
     const card = document.getElementById('prayer-widget');
     if (!appSettings.prayer_enabled) {
         card.style.display = 'none';
@@ -1229,7 +1407,7 @@ async function initPrayerTimes() {
         const cityEl = document.getElementById('prayer-city');
         if (cityEl) {
             cityEl.textContent = cityName;
-            cityEl.title = 'Resmi Diyanet REST API';
+            cityEl.title = T().prayer_diyanet_title;
         }
 
         try {
@@ -1287,7 +1465,8 @@ async function initPrayerTimes() {
             updateActivePrayerTime(prayers);
         } catch (e) {
             console.error("Failed to fetch Diyanet prayer times:", e);
-            document.getElementById('prayer-next').textContent = 'Vakitler alınamadı.';
+            document.getElementById('prayer-next').textContent = T().no_prayer;
+            prayerRetryTimer = setTimeout(initPrayerTimes, 5 * 60 * 1000);
         }
     } else {
         const city = appSettings.weather_city || 'Istanbul';
@@ -1297,12 +1476,14 @@ async function initPrayerTimes() {
 
         const cityEl = document.getElementById('prayer-city');
         if (cityEl) {
-            cityEl.textContent = `${city} (Hesaplama) ⚠️`;
-            cityEl.title = 'Not: Bu yöntem matematiksel hesaplama kullanır, resmi Diyanet takvimiyle ufak sapmalar (1-2 dakika) gösterebilir.';
+            cityEl.textContent = `${city} (${T().prayer_calc_suffix}) ⚠️`;
+            cityEl.title = T().lbl_aladhan_warning;
         }
 
         try {
-            const response = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=${method}`);
+            // Ask for today's local date explicitly (without it the API picks "today" itself)
+            const today = getFormattedTodayDate().replace(/\./g, '-');
+            const response = await fetch(`https://api.aladhan.com/v1/timings/${today}?latitude=${lat}&longitude=${lon}&method=${method}`);
             if (!response.ok) throw new Error("HTTP error");
             const data = await response.json();
             const timings = data.data.timings;
@@ -1325,7 +1506,8 @@ async function initPrayerTimes() {
             updateActivePrayerTime(prayers);
         } catch (e) {
             console.error("Failed to fetch Aladhan prayer times:", e);
-            document.getElementById('prayer-next').textContent = 'Vakitler alınamadı.';
+            document.getElementById('prayer-next').textContent = T().no_prayer;
+            prayerRetryTimer = setTimeout(initPrayerTimes, 5 * 60 * 1000);
         }
     }
 }
@@ -1661,6 +1843,16 @@ function applyTranslations() {
         }
     });
 
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const v = t[el.getAttribute('data-i18n-title')];
+        if (v) el.title = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const v = t[el.getAttribute('data-i18n-placeholder')];
+        if (v) el.placeholder = v;
+    });
+    document.documentElement.lang = lang;
+
     // Sidebar titles
     const shortcutsTitle = document.getElementById('shortcuts-title-lbl');
     if (shortcutsTitle) shortcutsTitle.textContent = t.shortcuts;
@@ -1684,18 +1876,20 @@ function applyTranslations() {
     if (btnFsEl) btnFsEl.title = t.fullscreen_btn || 'Fullscreen';
 
     // Whiteboard actions
-    const btnPb = document.getElementById('btn-paint-back');
-    if (btnPb) btnPb.title = t.lbl_tb_back;
-    const btnPt = document.getElementById('btn-paint-text');
-    if (btnPt) btnPt.title = t.lbl_tb_text;
-    const btnPe = document.getElementById('btn-paint-eraser');
-    if (btnPe) btnPe.title = t.lbl_tb_eraser;
-    const btnPu = document.getElementById('btn-paint-undo');
-    if (btnPu) btnPu.title = t.lbl_tb_undo;
-    const btnPc = document.getElementById('btn-paint-clear');
-    if (btnPc) btnPc.title = t.lbl_tb_clear;
-    const btnPs = document.getElementById('btn-paint-save');
-    if (btnPs) btnPs.title = t.lbl_tb_save;
+    const paintButtons = [
+        ['btn-paint-back', '⬅️', t.tb_exit, t.tb_exit_title],
+        ['btn-paint-text', '🔤', t.lbl_tb_text, t.lbl_tb_text],
+        ['btn-paint-eraser', '🧽', t.lbl_tb_eraser, t.lbl_tb_eraser],
+        ['btn-paint-undo', '↩️', t.lbl_tb_undo, t.lbl_tb_undo],
+        ['btn-paint-clear', '🗑️', t.lbl_tb_clear, t.lbl_tb_clear],
+        ['btn-paint-save', '💾', t.lbl_tb_save, t.lbl_tb_save]
+    ];
+    paintButtons.forEach(([id, icon, label, title]) => {
+        const b = document.getElementById(id);
+        if (b) { b.textContent = `${icon} ${label}`; b.title = title; }
+    });
+    const brushLbl = document.getElementById('brush-size-lbl');
+    if (brushLbl) brushLbl.textContent = `${t.lbl_tb_brush}:`;
 
     // Settings navigation links
     const tabGen = document.querySelector('[data-tab="tab-general"]');
@@ -1987,7 +2181,7 @@ function renderCalendarGrid() {
 
         // Check if there are events on this day
         const dayStr = `${displayedYear}-${String(displayedMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-        const hasEvent = calendarEvents.some(e => e.start.startsWith(dayStr));
+        const hasEvent = calendarEvents.some(e => typeof e.start === 'string' && e.start.startsWith(dayStr));
         if (hasEvent) {
             cell.classList.add('has-events');
         }
@@ -2094,7 +2288,8 @@ function setupScreensaverExitRules() {
         }
 
         if (e.key === 'Escape') {
-            exitScreensaver();
+            handleEscapeKey();
+            return;
         }
 
         // If traditional mode, any key exits
@@ -2104,8 +2299,35 @@ function setupScreensaverExitRules() {
     });
 }
 
+// Esc closes whatever is open on top first; it only leaves NilTab when nothing is open.
+function handleEscapeKey() {
+    const isOpen = (id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+    };
+    const click = (id) => { const b = document.getElementById(id); if (b) b.click(); };
+
+    // Dialogs sit above the settings modal, so they are closed first
+    if (isOpen('shortcut-dialog')) return click('btn-dialog-shortcut-cancel');
+    if (isOpen('event-dialog')) return click('btn-dialog-event-cancel');
+    if (isOpen('weather-modal')) return click('weather-close-btn');
+    if (isOpen('settings-overlay')) return click('btn-settings-cancel');
+    if (isOpen('whiteboard-overlay')) return toggleWhiteboard(false);
+    if (isOpen('voice-overlay')) return click('btn-voice-close');
+    if (isOpen('focus-overlay')) return toggleFocusMode(false);
+
+    // Typing in a field (e.g. the search bar): just leave the field
+    const active = document.activeElement;
+    if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)) {
+        active.blur();
+        return;
+    }
+    exitScreensaver();
+}
+
 function isUiOverlayActive() {
     return !document.getElementById('settings-overlay').classList.contains('hidden') ||
+        !document.getElementById('weather-modal').classList.contains('hidden') ||
         !document.getElementById('whiteboard-overlay').classList.contains('hidden') ||
         !document.getElementById('voice-overlay').classList.contains('hidden') ||
         !document.getElementById('shortcut-dialog').classList.contains('hidden') ||
@@ -2379,6 +2601,8 @@ function toggleWhiteboard(enable) {
 }
 
 function setupPaintCanvasListeners() {
+    if (paintListenersReady) return;
+    paintListenersReady = true;
     // Desktop listeners
     canvas.addEventListener('mousedown', startDrawing);
     canvas.addEventListener('mousemove', draw);
@@ -2663,6 +2887,7 @@ function setupEventListeners() {
 
     document.getElementById('btn-voice').addEventListener('click', (e) => {
         e.stopPropagation();
+        if (!VOICE_ASSISTANT_ENABLED) return;
         startVoiceAssistant();
     });
 
@@ -2745,7 +2970,7 @@ function setupEventListeners() {
     document.getElementById('btn-paint-undo').addEventListener('click', undoDrawing);
 
     document.getElementById('btn-paint-clear').addEventListener('click', () => {
-        if (confirm("Çizimi temizlemek istediğinize emin misiniz?")) {
+        if (confirm(T().clear_confirm)) {
             ctx.fillStyle = "#111116";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             drawingHistory = [ctx.getImageData(0, 0, canvas.width, canvas.height)];
@@ -2796,6 +3021,7 @@ function setupEventListeners() {
         if (e.key === 'Enter') {
             commitCanvasText();
         } else if (e.key === 'Escape') {
+            e.stopPropagation();   // cancel the text only; do not close the whiteboard or exit
             textInputEl.value = '';
             textInputEl.classList.add('hidden');
         }
@@ -2992,7 +3218,7 @@ function setupEventListeners() {
     // Add Shortcut row in settings editor
     document.getElementById('btn-editor-add-shortcut').addEventListener('click', () => {
         if (!appSettings.shortcuts) appSettings.shortcuts = [];
-        appSettings.shortcuts.push({ name: 'Yeni Kısayol', url: '', icon: '🌐' });
+        appSettings.shortcuts.push({ name: T().new_shortcut_name, url: '', icon: '🌐' });
         renderSettingsShortcutsTable();
     });
 
@@ -3037,7 +3263,8 @@ function setupEventListeners() {
         appSettings.background_type = document.getElementById('setting-bg-type').value;
         appSettings.background_path = document.getElementById('setting-bg-path').value;
         appSettings.background_blur = parseInt(document.getElementById('setting-bg-blur').value) || 0;
-        appSettings.background_brightness = parseInt(document.getElementById('setting-bg-brightness').value) || 70;
+        const brightness = parseInt(document.getElementById('setting-bg-brightness').value, 10);
+        appSettings.background_brightness = Number.isNaN(brightness) ? 70 : brightness;   // 0 is a valid value
 
         appSettings.weather_enabled = document.getElementById('setting-weather-enabled').checked;
         appSettings.weather_city = document.getElementById('setting-weather-city').value.trim();
@@ -3148,6 +3375,7 @@ function setupEventListeners() {
 
     // Sayfa sekmesine geri dönüldüğünde veya internet bağlantısı sağlandığında 5 dakika geçmişse hava durumunu hemen güncelle
     document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) updateClock();
         if (!document.hidden && appSettings.weather_enabled) {
             if (Date.now() - lastWeatherFetchTime >= WEATHER_UPDATE_INTERVAL) {
                 initWeather();

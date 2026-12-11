@@ -40,24 +40,24 @@
 
             <!-- Weather Widget (Clickable for forecast) -->
             <div id="weather-widget" class="widget-card glass compact-widget" style="cursor: pointer;"
-                title="Detaylı Hava Durumu / Detailed Weather">
+                data-i18n-title="lbl_weather_forecast" title="Detaylı Hava Durumu">
                 <div class="widget-header">
                     <span class="widget-title" id="weather-title-lbl">Hava Durumu</span>
-                    <span id="weather-location" class="widget-subtitle">Yükleniyor...</span>
+                    <span id="weather-location" class="widget-subtitle">…</span>
                 </div>
                 <div class="widget-content weather-main">
                     <span id="weather-temp" class="temp-display">--°C</span>
                     <span id="weather-icon" class="weather-icon">☀️</span>
                 </div>
-                <div id="weather-desc" class="widget-footer">Lütfen bekleyin...</div>
+                <div id="weather-desc" class="widget-footer">…</div>
             </div>
 
             <!-- Prayer Times Widget -->
             <div id="prayer-widget" class="widget-card glass compact-widget" style="cursor: pointer;"
-                title="Namaz Vakitleri Ayarları / Prayer Settings">
+                data-i18n-title="tab_prayer_heading" title="Namaz Vakitleri Ayarları">
                 <div class="widget-header">
                     <span class="widget-title" id="prayer-title-lbl" data-i18n="prayer">Namaz Vakitleri</span>
-                    <span id="prayer-city" class="widget-subtitle">Yükleniyor...</span>
+                    <span id="prayer-city" class="widget-subtitle">…</span>
                 </div>
                 <div class="widget-content prayer-grid">
                     <div class="prayer-time-item" id="pt-imsak"><span class="pt-name"
@@ -73,22 +73,22 @@
                     <div class="prayer-time-item" id="pt-yatsi"><span class="pt-name"
                             data-i18n="yatsi">Yatsı</span><span class="pt-val">--:--</span></div>
                 </div>
-                <div id="prayer-next" class="widget-footer">Sonraki vakit...</div>
+                <div id="prayer-next" class="widget-footer">…</div>
             </div>
 
             <!-- Calendar Widget -->
             <div id="calendar-widget" class="widget-card glass">
                 <div class="widget-header">
                     <span class="widget-title" data-i18n="calendar">Takvim & Etkinlikler</span>
-                    <button id="add-event-btn" class="calendar-action-btn" title="Etkinlik Ekle">+</button>
+                    <button id="add-event-btn" class="calendar-action-btn" data-i18n-title="lbl_event_diag_title" title="Etkinlik Ekle">+</button>
                 </div>
                 <div class="widget-content calendar-split">
                     <!-- Month Grid -->
                     <div class="calendar-month-view">
                         <div class="calendar-month-header">
-                            <button id="btn-calendar-prev" class="calendar-nav-btn" title="Önceki Ay">&lt;</button>
+                            <button id="btn-calendar-prev" class="calendar-nav-btn" data-i18n-title="prev_month" title="Önceki Ay">&lt;</button>
                             <span id="calendar-month-name">Ağustos 2026</span>
-                            <button id="btn-calendar-next" class="calendar-nav-btn" title="Sonraki Ay">&gt;</button>
+                            <button id="btn-calendar-next" class="calendar-nav-btn" data-i18n-title="next_month" title="Sonraki Ay">&gt;</button>
                         </div>
                         <div class="calendar-weekdays">
                             <span>Pz</span><span>Sa</span><span>Çar</span><span>Per</span><span>Cu</span><span>Ct</span><span>Pa</span>
@@ -120,7 +120,7 @@
                 <div class="search-bar-wrapper">
                     <!-- Custom engine selector -->
                     <div class="search-engine-selector">
-                        <button id="engine-select-btn" class="engine-select-btn" title="Arama Motoru Seçin">
+                        <button id="engine-select-btn" class="engine-select-btn" data-i18n-title="select_engine" title="Arama Motoru Seçin">
                             <span id="current-engine-icon">🌐</span>
                             <span id="current-engine-name">Google</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
@@ -145,7 +145,7 @@
                     <input type="text" id="search-input-field" class="search-input-field"
                         placeholder="Google ile ara..." autocomplete="off">
                     <!-- Search execute -->
-                    <button id="search-execute-btn" class="search-execute-btn" title="Ara">
+                    <button id="search-execute-btn" class="search-execute-btn" data-i18n-title="search_btn" title="Ara">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="8" />
@@ -159,7 +159,7 @@
             <div id="shortcuts-widget" class="widget-card glass shortcuts-widget-box">
                 <div class="widget-header">
                     <span class="widget-title" id="shortcuts-title-lbl">Kısayollar</span>
-                    <button id="add-shortcut-btn" class="calendar-action-btn" title="Kısayol Ekle">+</button>
+                    <button id="add-shortcut-btn" class="calendar-action-btn" data-i18n-title="lbl_shortcut_diag_title" title="Kısayol Ekle">+</button>
                 </div>
                 <div class="shortcuts-dock" id="shortcut-items">
                     <!-- Dynamic shortcuts with proper icons will go here -->
@@ -268,7 +268,7 @@
     <!-- 1. Whiteboard Overlay (Tahta Modu) -->
     <div id="whiteboard-overlay" class="ui-layer hidden">
         <canvas id="paint-canvas"></canvas>
-        <input type="text" id="canvas-text-input" class="hidden" placeholder="Metin yazın ve Enter'a basın..."
+        <input type="text" id="canvas-text-input" class="hidden" data-i18n-placeholder="text_placeholder" placeholder="Metin yazın ve Enter'a basın..."
             style="position: absolute; background: rgba(17, 17, 22, 0.9); border: 1px dashed var(--color-accent); color: white; font-family: var(--font-primary); font-size: 20px; outline: none; padding: 6px 12px; border-radius: 6px; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
         <div id="paint-toolbar" class="paint-toolbar glass">
             <button id="btn-paint-back" class="paint-tool-btn" title="Panodan Çık">⬅️ Çık</button>
@@ -282,12 +282,12 @@
                 <button class="color-btn" style="background-color: #00d2d3;" data-color="#00d2d3"></button>
                 <button class="color-btn" style="background-color: #54a0ff;" data-color="#54a0ff"></button>
                 <button class="color-btn" style="background-color: #5f27cd;" data-color="#5f27cd"></button>
-                <input type="color" id="paint-color-custom" title="Özel Renk" value="#ffffff">
+                <input type="color" id="paint-color-custom" data-i18n-title="custom_color" title="Özel Renk" value="#ffffff">
             </div>
             <div class="toolbar-separator"></div>
             <!-- Brush Sizes -->
             <div class="tool-group flex-center">
-                <span>Kalınlık:</span>
+                <span id="brush-size-lbl">Kalınlık:</span>
                 <input type="range" id="paint-brush-size" min="1" max="40" value="5">
                 <span id="brush-size-val">5px</span>
             </div>
@@ -332,7 +332,7 @@
                 <!-- Tabs -->
                 <div class="settings-tabs">
                     <button class="tab-btn active" data-tab="tab-general">Genel</button>
-                    <button class="tab-btn" data-tab="tab-bg">Arkaplan</button>
+                    <button class="tab-btn" data-tab="tab-bg" data-i18n="tab_bg">Arkaplan</button>
                     <button class="tab-btn" data-tab="tab-widgets">Hava & Namaz</button>
                     <button class="tab-btn" data-tab="tab-shortcuts">Kısayollar</button>
                     <button class="tab-btn" data-tab="tab-calendar">Takvim</button>
@@ -360,8 +360,7 @@
                                 <option value="interactive" data-i18n="lbl_mode_int">Etkileşimli (Çıkış için Esc tuşuna basın)</option>
                                 <option value="traditional" data-i18n="lbl_mode_scr">Klasik (Fare oynayınca veya tıklayınca kapanır)</option>
                             </select>
-                            <span class="help-text">Etkileşimli modda çizim yapabilir, widget'ları
-                                kullanabilirsiniz.</span>
+                            <span class="help-text" data-i18n="mode_help">Etkileşimli modda çizim yapabilir, widget'ları kullanabilirsiniz.</span>
                         </div>
                         <div class="form-group">
                             <label class="checkbox-label">
@@ -396,7 +395,7 @@
                         <div class="form-group" id="bg-file-selector-group">
                             <label data-i18n="lbl_bg_path">Arkaplan Dosyası Seç</label>
                             <div class="flex-row">
-                                <input type="text" id="setting-bg-path" placeholder="Dosya yolu veya web URL'si"
+                                <input type="text" id="setting-bg-path" data-i18n-placeholder="ph_bg_path" placeholder="Dosya yolu veya web URL'si"
                                     readonly>
                                 <button id="btn-select-bg-file" class="action-btn" data-i18n="lbl_bg_select">Dosya Seç</button>
                             </div>
@@ -431,7 +430,7 @@
                         <div class="form-group">
                             <label for="setting-weather-city" data-i18n="lbl_weather_city">Şehir İsmi</label>
                             <div class="flex-row">
-                                <input type="text" id="setting-weather-city" placeholder="Örn: Istanbul">
+                                <input type="text" id="setting-weather-city" data-i18n-placeholder="ph_city" placeholder="Örn: Istanbul">
                                 <button id="btn-search-city" class="action-btn" data-i18n="lbl_weather_search">Ara ve Kaydet</button>
                             </div>
                             <span id="city-search-feedback" class="help-text text-success"></span>
@@ -460,19 +459,19 @@
                             <div class="form-group">
                                 <label for="setting-prayer-country" data-i18n="lbl_country">Ülke</label>
                                 <select id="setting-prayer-country">
-                                    <option value="">Yükleniyor...</option>
+                                    <option value="">…</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="setting-prayer-state" data-i18n="lbl_state">İl / Bölge</label>
                                 <select id="setting-prayer-state" disabled>
-                                    <option value="">Önce Ülke Seçin</option>
+                                    <option value="">…</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="setting-prayer-city" data-i18n="lbl_city">İlçe / Şehir</label>
                                 <select id="setting-prayer-city" disabled>
-                                    <option value="">Önce İl Seçin</option>
+                                    <option value="">…</option>
                                 </select>
                             </div>
                         </div>
@@ -565,16 +564,16 @@
             <h3 data-i18n="lbl_shortcut_diag_title">Kısayol Ekle</h3>
             <div class="form-group">
                 <label for="diag-shortcut-name" data-i18n="lbl_shortcut_diag_name">Kısayol İsmi</label>
-                <input type="text" id="diag-shortcut-name" placeholder="Örn: YouTube">
+                <input type="text" id="diag-shortcut-name" data-i18n-placeholder="ph_shortcut_name" placeholder="Örn: YouTube">
             </div>
             <div class="form-group">
                 <label for="diag-shortcut-path" data-i18n="lbl_shortcut_diag_path">Uygulama Yolu veya Web Linki</label>
                 <input type="text" id="diag-shortcut-path"
-                    placeholder="Örn: https://youtube.com veya C:\Windows\notepad.exe" value="https://">
+                    data-i18n-placeholder="ph_shortcut_path" placeholder="Örn: https://youtube.com" value="https://">
             </div>
             <div class="form-group">
                 <label for="diag-shortcut-icon" data-i18n="lbl_shortcut_diag_icon">Emoji İkonu</label>
-                <input type="text" id="diag-shortcut-icon" placeholder="Örn: 📺" value="🌐">
+                <input type="text" id="diag-shortcut-icon" data-i18n-placeholder="ph_icon" placeholder="Örn: 📺" value="🌐">
             </div>
             <div class="dialog-actions">
                 <button id="btn-dialog-shortcut-save" class="action-btn success" data-i18n="lbl_add_btn">Ekle</button>
@@ -589,7 +588,7 @@
             <h3 data-i18n="lbl_event_diag_title">Etkinlik Ekle</h3>
             <div class="form-group">
                 <label for="diag-event-summary" data-i18n="lbl_event_diag_summary">Etkinlik Başlığı</label>
-                <input type="text" id="diag-event-summary" placeholder="Örn: Toplantı">
+                <input type="text" id="diag-event-summary" data-i18n-placeholder="ph_event" placeholder="Örn: Toplantı">
             </div>
             <div class="form-group">
                 <label for="diag-event-start" data-i18n="lbl_event_diag_start">Başlangıç Zamanı</label>
