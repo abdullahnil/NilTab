@@ -814,7 +814,7 @@ const i18n = {
         yatsi: "Јација",
         fullscreen_btn: "Цел екран",
         desktop_promo: "Пробајте го nilTab Desktop",
-        quote_verse: "Стих на денот",
+        quote_verse: "Ајет на денот",
         quote_hadith: "Хадис на денот",
         media_no_playback: "Не се пушта музика",
         media_waiting: "Се чека медиум",
@@ -1015,7 +1015,7 @@ function initApp() {
     initPrayerTimes();
     initCalendar();
     initShortcuts();
-    // initQuoteWidget(); // Günün ayeti/hadisi şimdilik deaktif
+    initQuoteWidget();
     initMediaController();
     
     const activeEngine = appSettings.search_engine || 'google';
@@ -1113,6 +1113,7 @@ function onDayChanged() {
     initPrayerTimes();
     renderCalendarGrid();
     renderUpcomingEvents();
+    initQuoteWidget();
 }
 
 function updateClock() {
@@ -1592,46 +1593,46 @@ let currentQuoteIndex = 0;
 const inspirationalQuotes = [
     {
         type: "Ayet",
-        text_tr: "Şüphesiz her zorlukla beraber bir kolaylık vardır.",
+        text_tr: "Şüphesiz güçlükle beraber bir kolaylık vardır.",
         source_tr: "İnşirah, 5",
         text_en: "Indeed, with hardship comes ease.",
         source_en: "Ash-Sharh 94:5",
-        text_de: "Wahrlich, mit der Erschwernis kommt die Erleichterung.",
-        source_de: "Al-Inschirah 94:5",
-        text_ru: "Воистину, за тягостью наступает облегчение.",
-        source_ru: "Аль-Инширах 94:5",
-        text_mk: "Навистина, со секоја тешкотија доаѓа и олеснување.",
-        source_mk: "Инширах 94:5"
+        text_de: "Gewiss, mit der Erschwernis kommt Erleichterung.",
+        source_de: "Asch-Scharh 94:5",
+        text_ru: "Воистину, за тяготой наступает облегчение.",
+        source_ru: "Аш-Шарх 94:5",
+        text_mk: "Навистина, со тешкотијата доаѓа и олеснување.",
+        source_mk: "Еш-Шерх 94:5"
     },
     {
         type: "Ayet",
-        text_tr: "Rabbim! Göğsümü genişlet, işimi kolaylaştır.",
+        text_tr: "Rabbim! Göğsümü genişlet, işimi bana kolaylaştır.",
         source_tr: "Tâhâ, 25-26",
-        text_en: "My Lord, expand for me my breast and ease for me my task.",
+        text_en: "My Lord, expand for me my chest and ease for me my task.",
         source_en: "Ta-Ha 20:25-26",
-        text_de: "Mein Herr, weite mir meine Brust und erleichtere mir meine Aufgabe.",
+        text_de: "Mein Herr, weite mir meine Brust und erleichtere mir meine Angelegenheit.",
         source_de: "Ta-Ha 20:25-26",
         text_ru: "Господи! Раскрой для меня мою грудь и облегчи мою задачу.",
         source_ru: "Та Ха 20:25-26",
-        text_mk: "Господару мој! Прошири ги моите гради и олесни ми ја задачата.",
-        source_mk: "Таха 20:25-26"
+        text_mk: "Господару мој, прошири ми ги градите и олесни ми ја задачата.",
+        source_mk: "Та-Ха 20:25-26"
     },
     {
         type: "Hadis",
         text_tr: "Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.",
-        source_tr: "Buhari, İlim 11",
-        text_en: "Make things easy and do not make them difficult, cheer people up and do not drive them away.",
-        source_en: "Bukhari, Ilm 11",
-        text_de: "Macht die Dinge leicht und erschwert sie nicht; verkündet frohe Botschaft und schreckt nicht ab.",
-        source_de: "Buchari, Ilm 11",
-        text_ru: "Облегчайте и не усложняйте, радуйте благой вестью и не внушайте отвращение.",
-        source_ru: "Бухари, Ильм 11",
+        source_tr: "Buhârî, İlim 11",
+        text_en: "Make things easy and do not make them difficult; give glad tidings and do not drive people away.",
+        source_en: "Sahih al-Bukhari 69",
+        text_de: "Macht es leicht und macht es nicht schwer; verkündet frohe Botschaft und schreckt nicht ab.",
+        source_de: "Sahih al-Buchari 69",
+        text_ru: "Облегчайте, а не усложняйте; радуйте, а не отталкивайте.",
+        source_ru: "Сахих аль-Бухари 69",
         text_mk: "Олеснувајте, а не отежнувајте; радувајте, а не одбивајте.",
-        source_mk: "Бухари, Илм 11"
+        source_mk: "Сахих ел-Бухари 69"
     },
     {
         type: "Ayet",
-        text_tr: "Bana dua edin, size cevap vereyim.",
+        text_tr: "Bana dua edin, duanızı kabul edeyim.",
         source_tr: "Mü'min, 60",
         text_en: "Call upon Me; I will respond to you.",
         source_en: "Ghafir 40:60",
@@ -1639,47 +1640,47 @@ const inspirationalQuotes = [
         source_de: "Ghafir 40:60",
         text_ru: "Взывайте ко Мне, и Я отвечу вам.",
         source_ru: "Гафир 40:60",
-        text_mk: "Повикајте Ме, Јас ќе ви се одѕвијам.",
+        text_mk: "Молете Ми се, и Јас ќе ви одговорам.",
         source_mk: "Гафир 40:60"
     },
     {
         type: "Hadis",
-        text_tr: "İki nimet vardır ki insanların çoğu onlarda aldanmıştır: Sağlık ve boş vakit.",
-        source_tr: "Buhari, Rikak 1",
-        text_en: "There are two blessings which many people lose: health and free time.",
-        source_en: "Bukhari, Riqaq 1",
-        text_de: "Zwei Gaben gibt es, bei denen viele Menschen getäuscht werden: Gesundheit und freie Zeit.",
-        source_de: "Buchari, Riqaq 1",
-        text_ru: "Две милости, в отношении которых обмануты многие люди: здоровье и свободное время.",
-        source_ru: "Бухари, Рикак 1",
-        text_mk: "Има две благодати во кои многу луѓе се измамени: здравјето и слободното време.",
-        source_mk: "Бухари, Рикак 1"
+        text_tr: "İki nimet vardır ki insanların çoğu onlarda aldanmıştır: sağlık ve boş vakit.",
+        source_tr: "Buhârî, Rikāk 1",
+        text_en: "There are two blessings in which many people are at a loss: health and free time.",
+        source_en: "Sahih al-Bukhari 6412",
+        text_de: "Zwei Gaben gibt es, bei denen viele Menschen im Nachteil sind: Gesundheit und freie Zeit.",
+        source_de: "Sahih al-Buchari 6412",
+        text_ru: "Есть две милости, в отношении которых многие люди обмануты: здоровье и свободное время.",
+        source_ru: "Сахих аль-Бухари 6412",
+        text_mk: "Има две благодати во кои многу луѓе се на загуба: здравјето и слободното време.",
+        source_mk: "Сахих ел-Бухари 6412"
     },
     {
         type: "Ayet",
-        text_tr: "Allah, sabredenlerle beraberdir.",
+        text_tr: "Şüphesiz Allah sabredenlerle beraberdir.",
         source_tr: "Bakara, 153",
         text_en: "Indeed, Allah is with the patient.",
         source_en: "Al-Baqarah 2:153",
-        text_de: "Wahrlich, Allah ist mit den Geduldigen.",
+        text_de: "Gewiss, Allah ist mit den Standhaften.",
         source_de: "Al-Baqara 2:153",
         text_ru: "Воистину, Аллах — с терпеливыми.",
         source_ru: "Аль-Бакара 2:153",
         text_mk: "Навистина, Аллах е со трпеливите.",
-        source_mk: "Бекара 2:153"
+        source_mk: "Ел-Бекаре 2:153"
     },
     {
         type: "Hadis",
-        text_tr: "Hayra vesile olan, hayrı yapan gibidir.",
-        source_tr: "Tirmizi, İlim 14",
-        text_en: "Whoever guides someone to goodness will have a reward like one who did it.",
-        source_en: "Tirmidhi, Ilm 14",
-        text_de: "Wer zum Guten anleitet, erhält den gleichen Lohn wie derjenige, der es tut.",
-        source_de: "Tirmidhi, Ilm 14",
+        text_tr: "Hayra vesile olan, onu yapan gibidir.",
+        source_tr: "Tirmizî, İlim 14",
+        text_en: "The one who guides to good is like the one who does it.",
+        source_en: "Jami at-Tirmidhi 2670",
+        text_de: "Wer zum Guten hinführt, ist wie derjenige, der es tut.",
+        source_de: "Dschami at-Tirmidhi 2670",
         text_ru: "Указавший на благое подобен совершившему его.",
-        source_ru: "Тирмизи, Ильм 14",
-        text_mk: "Оној што упатува на добро е како оној што го прави доброто.",
-        source_mk: "Тирмизи, Илм 14"
+        source_ru: "Ат-Тирмизи 2670",
+        text_mk: "Оној што упатува кон добро е како оној што го прави.",
+        source_mk: "Ет-Тирмизи 2670"
     },
     {
         type: "Ayet",
@@ -1692,90 +1693,93 @@ const inspirationalQuotes = [
         text_ru: "Он с вами, где бы вы ни были.",
         source_ru: "Аль-Хадид 57:4",
         text_mk: "И Тој е со вас каде и да сте.",
-        source_mk: "Хадид 57:4"
+        source_mk: "Ел-Хадид 57:4"
     },
     {
         type: "Hadis",
-        text_tr: "Müslüman, elinden ve dilinden insanların emin olduğu kişidir.",
-        source_tr: "Buhari, İman 4",
-        text_en: "A Muslim is the one from whose tongue and hands people are safe.",
-        source_en: "Bukhari, Iman 4",
-        text_de: "Ein Muslim ist derjenige, vor dessen Zunge und Hand die Menschen sicher sind.",
-        source_de: "Buchari, Iman 4",
-        text_ru: "Мусульманин — это тот, от чьего языка и рук защищены люди.",
-        source_ru: "Бухари, Иман 4",
-        text_mk: "Муслиман е оној од чиј јазик и рака луѓето се сигурни.",
-        source_mk: "Бухари, Иман 4"
+        text_tr: "Müslüman, dilinden ve elinden Müslümanların emin olduğu kimsedir.",
+        source_tr: "Buhârî, İman 4",
+        text_en: "A Muslim is the one from whose tongue and hand the Muslims are safe.",
+        source_en: "Sahih al-Bukhari 10",
+        text_de: "Der Muslim ist derjenige, vor dessen Zunge und Hand die Muslime sicher sind.",
+        source_de: "Sahih al-Buchari 10",
+        text_ru: "Мусульманин — тот, от языка и рук которого защищены мусульмане.",
+        source_ru: "Сахих аль-Бухари 10",
+        text_mk: "Муслиман е оној од чиј јазик и рака муслиманите се безбедни.",
+        source_mk: "Сахих ел-Бухари 10"
     },
     {
         type: "Ayet",
-        text_tr: "Şüphesiz Allah adaleti, iyiliği ve akrabaya yardım etmeyi emreder.",
+        text_tr: "Şüphesiz Allah adaleti, iyilik yapmayı ve akrabaya yardım etmeyi emreder.",
         source_tr: "Nahl, 90",
         text_en: "Indeed, Allah orders justice and good conduct and giving to relatives.",
         source_en: "An-Nahl 16:90",
-        text_de: "Wahrlich, Allah gebietet Gerechtigkeit, gütiges Handeln und Zuwendung zu den Verwandten.",
+        text_de: "Gewiss, Allah gebietet Gerechtigkeit, gütiges Handeln und Zuwendung an die Verwandten.",
         source_de: "An-Nahl 16:90",
-        text_ru: "Воистину, Аллах повелевает справедливость, благодеяние и одаривание родственников.",
+        text_ru: "Воистину, Аллах повелевает соблюдать справедливость, творить добро и одаривать родственников.",
         source_ru: "Ан-Нахль 16:90",
-        text_mk: "Навистина, Аллах наредува правда, добродетел и давање на роднините.",
-        source_mk: "Нахл 16:90"
+        text_mk: "Навистина, Аллах наредува правичност, добрина и помагање на роднините.",
+        source_mk: "Ен-Нахл 16:90"
     },
     {
         type: "Hadis",
-        text_tr: "Komşusu açken tok yatan bizden değildir.",
-        source_tr: "Müslim, İman 74",
-        text_en: "He is not one of us who sleeps with a full stomach while his neighbor is hungry.",
-        source_en: "Bukhari Adab 112",
-        text_de: "Derjenige gehört nicht zu uns, der satt zu Bett geht, während sein Nachbar hungert.",
-        source_de: "Buchari Adab 112",
-        text_ru: "Не относится к нам тот, кто засыпает сытым, зная, что его сосед голоден.",
-        source_ru: "Бухари Адаб 112",
-        text_mk: "Не е од нас оној што си легнува сит, додека неговиот сосед е гладен.",
-        source_mk: "Бухари Адаб 112"
+        text_tr: "Komşusu açken tok yatan kimse (kâmil) mümin değildir.",
+        source_tr: "Buhârî, el-Edebü'l-müfred 112",
+        text_en: "He is not a believer whose stomach is filled while his neighbor goes hungry.",
+        source_en: "Al-Adab al-Mufrad 112",
+        text_de: "Der ist kein Gläubiger, der satt ist, während sein Nachbar hungert.",
+        source_de: "Al-Adab al-Mufrad 112",
+        text_ru: "Не является верующим тот, кто насыщается, когда его сосед голоден.",
+        source_ru: "Аль-Адаб аль-Муфрад 112",
+        text_mk: "Не е верник оној што е сит, додека неговиот сосед е гладен.",
+        source_mk: "Ел-Адаб ел-Муфрад 112"
     },
     {
         type: "Ayet",
-        text_tr: "Allah size bir hayır dilerse, onu engelleyecek hiçbir güç yoktur.",
-        source_tr: "Yunus, 107",
-        text_en: "If Allah intends for you any good, there is no repelling His bounty.",
+        text_tr: "Allah sana bir hayır dilerse, O'nun lütfunu geri çevirecek kimse yoktur.",
+        source_tr: "Yûnus, 107",
+        text_en: "And if He intends for you good, then there is no repeller of His bounty.",
         source_en: "Yunus 10:107",
-        text_de: "Wenn Allah dir Gutes will, kann niemand Seine Huld abwenden.",
+        text_de: "Und wenn Er dir Gutes will, so kann niemand Seine Huld zurückweisen.",
         source_de: "Yunus 10:107",
-        text_ru: "Если Аллах желает тебе добра, то никто не отвратит Его милости.",
+        text_ru: "Если же Он пожелает тебе добра, то никто не отвратит Его милости.",
         source_ru: "Юнус 10:107",
-        text_mk: "Ако Аллах ти сака некое добро, никој не може да ја спречи Неговата милост.",
+        text_mk: "А ако Тој ти посака добро, никој не може да ја одврати Неговата благодат.",
         source_mk: "Јунус 10:107"
     },
     {
         type: "Hadis",
-        text_tr: "Sizin en hayırlınız, ahlakı en güzel olanınızdır.",
-        source_tr: "Buhari, Edeb 38",
-        text_en: "The best of you are those with the best character and manners.",
-        source_en: "Bukhari, Adab 38",
-        text_de: "Die Besten unter euch sind diejenigen mit dem edelsten Charakter.",
-        source_de: "Buchari, Adab 38",
-        text_ru: "Лучшие из вас — те, у кого наилучший нрав.",
-        source_ru: "Бухари, Адаб 38",
-        text_mk: "Најдобри меѓу вас се оние со најубав морал и карактер.",
-        source_mk: "Бухари, Едеб 38"
+        text_tr: "Sizin en hayırlılarınız, ahlakı en güzel olanlarınızdır.",
+        source_tr: "Buhârî, Edeb 38",
+        text_en: "The best among you are those who have the best character.",
+        source_en: "Sahih al-Bukhari 6035",
+        text_de: "Die Besten unter euch sind diejenigen mit dem besten Charakter.",
+        source_de: "Sahih al-Buchari 6035",
+        text_ru: "Лучшие из вас — те, чей нрав наилучший.",
+        source_ru: "Сахих аль-Бухари 6035",
+        text_mk: "Најдобрите меѓу вас се оние со најубав карактер.",
+        source_mk: "Сахих ел-Бухари 6035"
     },
     {
         type: "Ayet",
-        text_tr: "Allah, hiç kimseye gücünün yettiğinden fazlasını yüklemez.",
+        text_tr: "Allah hiç kimseye gücünün yeteceğinden fazlasını yüklemez.",
         source_tr: "Bakara, 286",
         text_en: "Allah does not burden a soul beyond that it can bear.",
         source_en: "Al-Baqarah 2:286",
-        text_de: "Allah bürdet keiner Seele mehr auf, als sie zu ertragen vermag.",
+        text_de: "Allah erlegt keiner Seele mehr auf, als sie zu leisten vermag.",
         source_de: "Al-Baqara 2:286",
-        text_ru: "Аллах не возлагает на душу сверх ее возможностей.",
+        text_ru: "Аллах не возлагает на душу сверх её возможностей.",
         source_ru: "Аль-Бакара 2:286",
-        text_mk: "Аллах не оптоварува ниту една душа преку нејзините можности.",
-        source_mk: "Бекара 2:286"
+        text_mk: "Аллах не товари ниту една душа повеќе отколку што може да поднесе.",
+        source_mk: "Ел-Бекаре 2:286"
     }
 ];
 
+// "Of the day": the same item all day for everyone, the next one after midnight
 function initQuoteWidget() {
-    currentQuoteIndex = Math.floor(Math.random() * inspirationalQuotes.length);
+    const now = new Date();
+    const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    currentQuoteIndex = dayNumber % inspirationalQuotes.length;
     renderQuoteWidget();
 }
 
@@ -1924,7 +1928,7 @@ function applyTranslations() {
     }
 
     // Refresh quote display with current language
-    // renderQuoteWidget(); // Günün ayeti/hadisi şimdilik deaktif
+    renderQuoteWidget();
 
     // Refresh calendar month and events if already rendered
     renderCalendarGrid();
