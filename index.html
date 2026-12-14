@@ -1,699 +1,567 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NilTab v3.0 — Yeni Sekmeniz, Günlük Kontrol Merkeziniz</title>
-    <meta name="description" content="NilTab v3.0: Arc/Zen dikey dock, 52px hibrit üst şerit, Oturumlu Mod, Split View, Diyanet & Aladhan namaz vakitleri, hava durumu, Google Takvim canlı iCal eşitleme ve tahta modu sunan %100 yerel yeni sekme eklentisi ve web panosu.">
-    <meta property="og:title" content="NilTab v3.0 — Yeni Sekmeniz, Günlük Kontrol Merkeziniz">
-    <meta property="og:description" content="Açık kaynak, sıfır izleme, %100 yerel Chrome / Edge / Firefox yeni sekme eklentisi ve canlı web demosu.">
-    <meta property="og:image" content="screenshots/dashboard-dark.png">
-    <link rel="icon" type="image/png" href="niltablogo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="landing.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NilTab v3.0 — Yeni sekmeniz, günlük kontrol merkeziniz.</title>
+<meta name="description" content="NilTab v3.0: Saat, hava durumu, Diyanet & Aladhan namaz vakitleri, Google Takvim gizli iCal, Arc/Zen dikey dock, 52px hibrit şerit, Oturumlu Mod ve Tahta Modu sunan %100 yerel yeni sekme eklentisi.">
+<meta property="og:title" content="NilTab v3.0">
+<meta property="og:description" content="Açık kaynak, sıfır izleme, %100 yerel Chrome, Edge ve Firefox yeni sekme eklentisi.">
+<meta property="og:image" content="screenshots/dashboard-dark.png">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="niltablogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-    <div class="ambient-bg" aria-hidden="true"></div>
 
-    <!-- 1. Sticky Navigation -->
-    <header class="navbar">
-        <div class="container nav-inner">
-            <a href="#" class="brand">
-                <img src="niltablogo.png" alt="NilTab">
-                <span>NilTab</span>
-                <span class="ver-pill">v3.0</span>
-            </a>
+<nav class="site-nav" id="site-nav">
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img src="niltablogo.png" alt="NilTab">
+      <span>NilTab</span>
+    </a>
 
-            <ul class="nav-links">
-                <li><a href="#features">Özellikler</a></li>
-                <li><a href="#screenshots">Ekran Görüntüleri</a></li>
-                <li><a href="#compare">Eklenti vs Web</a></li>
-                <li><a href="#install">Kurulum</a></li>
-                <li><a href="#faq">SSS</a></li>
-            </ul>
-
-            <div class="nav-actions">
-                <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" title="GitHub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-                </a>
-                <a href="#install" class="btn btn-secondary">İndir</a>
-                <a href="app.html" class="btn btn-primary">
-                    <span>Demoya Git</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <!-- 2. Hero Section -->
-        <section class="hero">
-            <div class="container">
-                <div class="hero-eyebrow">
-                    <span class="eyebrow-dot"></span>
-                    <span>NilTab v3.0 · Açık Kaynak · %100 Yerel · Sıfır İzleme</span>
-                </div>
-
-                <h1>Yeni sekmeniz, günlük kontrol merkeziniz.</h1>
-
-                <p class="hero-sub">
-                    Saat, detaylı hava durumu, Diyanet &amp; Aladhan namaz vakitleri, Google Takvim canlı iCal eşitleme,
-                    Arc/Zen dikey dock, bölünmüş ekran ve 52px hibrit üst şerit — tek bir hafif, reklamsız ve tamamen yerel yeni sekme eklentisinde.
-                </p>
-
-                <div class="hero-cta-row">
-                    <a href="app.html" class="btn btn-primary btn-lg">
-                        <span>Canlı Web Demosuna Git</span>
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
-                    <a href="#install" class="btn btn-secondary btn-lg">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        <span>Eklentiyi İndir (v3.0.0)</span>
-                    </a>
-                    <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">
-                        <span>GitHub Deposu</span>
-                    </a>
-                </div>
-
-                <!-- Interactive Hero Browser Frame -->
-                <div class="showcase-shell">
-                    <div class="browser-bar">
-                        <div class="browser-dots"><span></span><span></span><span></span></div>
-                        <div class="browser-url">niltab.abdullahnil.com/app.html</div>
-                        <a href="app.html" class="browser-demo-link">
-                            <span>Canlı Aç</span>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        </a>
-                    </div>
-                    <div class="showcase-stage" id="hero-showcase-stage" title="Büyütmek için tıklayın">
-                        <img id="hero-showcase-img" src="screenshots/dashboard-dark.png" alt="NilTab v3.0 Koyu Tema Ana Ekran">
-                        <div id="hero-showcase-caption" class="showcase-caption-bar">NilTab v3.0 — Koyu Tema, Minimal SVG İkonlar ve Canlı Widget'lar</div>
-                    </div>
-                </div>
-
-                <div class="showcase-tabs" role="tablist" aria-label="Ekran görüntüsü önizleme">
-                    <button type="button" class="showcase-tab active" data-src="screenshots/dashboard-dark.png" data-caption="NilTab v3.0 — Koyu Tema, Minimal SVG İkonlar ve Canlı Widget'lar">Koyu Tema</button>
-                    <button type="button" class="showcase-tab" data-src="screenshots/dashboard-light.png" data-caption="Yüksek Kontrastlı Açık Tema — Aydınlık Duvar Kağıtları İçin">Açık Tema</button>
-                    <button type="button" class="showcase-tab" data-src="screenshots/hybrid-dock.png" data-caption="Arc/Zen Dikey Dock, Split View ve 52px NilTab Hibrit Üst Şerit">Hibrit Bar &amp; Split View</button>
-                    <button type="button" class="showcase-tab" data-src="screenshots/weather-modal.png" data-caption="Detaylı Hava Durumu — 24 Saatlik ve 7 Günlük Tahmin (Minimal SVG)">Hava Durumu</button>
-                    <button type="button" class="showcase-tab" data-src="screenshots/settings-v2.png" data-caption="2 Sütunlu Ayarlar Penceresi — 4 Tema, 6 Vurgu Rengi ve 3 Köşe Yarıçapı">Ayarlar</button>
-                    <button type="button" class="showcase-tab" data-src="screenshots/whiteboard.png" data-caption="Tahta Modu — Tek Satır Minimal SVG Araç Çubuğu ve Anlık Çizim">Tahta Modu</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Trust / Stats Strip -->
-        <section class="stats-strip">
-            <div class="container stats-grid">
-                <div class="stat-item">
-                    <strong>0 Framework</strong>
-                    <span>Saf HTML / CSS / JS, anlık açılış</span>
-                </div>
-                <div class="stat-item">
-                    <strong>5 Dil</strong>
-                    <span>TR · EN · DE · RU · MK tam destek</span>
-                </div>
-                <div class="stat-item">
-                    <strong>4 Tema · 6 Vurgu</strong>
-                    <span>Koyu, Şeffaf, Açık ve OLED</span>
-                </div>
-                <div class="stat-item">
-                    <strong>%100 Yerel</strong>
-                    <span>Sıfır izleme, sıfır hesap zorunluluğu</span>
-                </div>
-                <div class="stat-item">
-                    <strong>MV3 Eklenti</strong>
-                    <span>Chrome, Brave, Edge ve Firefox</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Comprehensive Features Bento Grid -->
-        <section class="section" id="features">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Tüm Özellikler</span>
-                    <h2>İhtiyacınız olan her şey, gereksiz hiçbir şey yok.</h2>
-                    <p>NilTab v3.0; yeni sekme deneyiminizi sade, hızlı ve tamamen size özel bir çalışma alanına dönüştürmek için tasarlandı.</p>
-                </div>
-
-                <div class="features-grid">
-                    <!-- 1. Vertical Dock -->
-                    <article class="feature-card span-2">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>Arc / Zen Tarzı Dikey Kenar Dock &amp; Özel Sekmeler</h3>
-                        <p>
-                            Sol veya sağ kenara yaslanan, fareyle yaklaşınca genişleyen ince dikey dock ile sık kullandığınız web sitelerini
-                            doğrudan yeni sekmenize sabitleyin. İstediğiniz herhangi bir siteyi yıldızlayıp varsayılan yeni sekmeniz yapın,
-                            <strong>Alt+1 – Alt+9</strong> kısayollarıyla anında geçiş yapın.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Sol / Sağ Kenar</span>
-                            <span>Otomatik Gizlenme</span>
-                            <span>Alt+1 – Alt+9</span>
-                            <span>Varsayılan Sekme Yıldızı</span>
-                            <span>Sağ Tık Menüsü</span>
-                        </div>
-                    </article>
-
-                    <!-- 2. Hybrid Bar -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>52px NilTab Hibrit Üst Şerit</h3>
-                        <p>
-                            Başka bir web sitesindeyken bile saati, hava durumunu, 6 namaz vaktini, canlı geri sayımı ve hızlı aramayı
-                            ekranın üstündeki ince 52px şeritten takip edin. Tek tıkla gizleyip geri çağırın.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Canlı Saat &amp; Vakitler</span>
-                            <span>Hızlı Arama</span>
-                            <span>Gizle / Göster</span>
-                        </div>
-                    </article>
-
-                    <!-- 3. Native Logged-In Mode -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                            </span>
-                            <span class="feature-tag ext-tag">Eklenti Özel</span>
-                        </div>
-                        <h3>Oturumlu Mod (Native Tab Mode)</h3>
-                        <p>
-                            Claude, Notion, Gmail gibi çerez ve giriş gerektiren siteler iframe kısıtına takılmaz. Oturumlu Mod siteyi doğrudan
-                            gerçek sekmede açar ve izole Shadow DOM üzerinden NilTab üst şeridini ve dock'u güvenle yerleştirir.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Gerçek Tarayıcı Oturumu</span>
-                            <span>Shadow DOM</span>
-                            <span>Trusted Types Uyumlu</span>
-                        </div>
-                    </article>
-
-                    <!-- 4. Split View -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>Bölünmüş Ekran (Split View)</h3>
-                        <p>
-                            Tek bir özel sekmede iki farklı web sitesini yan yana veya alt alta açın. Ortadaki tutamaçla bölme oranını sürükleyerek
-                            ayarlayın, tek tıkla yönü değiştirin veya iki sitenin yerini takas edin.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Yan Yana / Alt Alta</span>
-                            <span>Sürüklenebilir Ayırıcı</span>
-                            <span>Tek Tıkla Takas</span>
-                        </div>
-                    </article>
-
-                    <!-- 5. Prayer Times -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>Diyanet &amp; Aladhan Namaz Vakitleri</h3>
-                        <p>
-                            Türkiye için resmi Diyanet API, yurtdışı için Aladhan hesaplama metotları. Diyanet erişilemediğinde otomatik
-                            olarak Aladhan yedeğine geçer; geri sayım işletim sistemi saniyesiyle birebir senkronize akar.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Resmi Diyanet API</span>
-                            <span>Otomatik Aladhan Yedeği</span>
-                            <span>Saniye Senkronu</span>
-                        </div>
-                    </article>
-
-                    <!-- 6. Weather -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>Detaylı Hava Durumu (Open-Meteo)</h3>
-                        <p>
-                            API anahtarı gerektirmeden anlık sıcaklık, 24 saatlik saatlik tahmin ve 7 günlük öngörü. GPS ile tek tıkla konum
-                            bulma, şehir arama, 5 dakikalık otomatik güncelleme ve minimal vektörel hava ikonları.
-                        </p>
-                        <div class="feature-chips">
-                            <span>24 Saat + 7 Gün</span>
-                            <span>GPS &amp; Şehir Arama</span>
-                            <span>Minimal SVG İkonlar</span>
-                        </div>
-                    </article>
-
-                    <!-- 7. Google Calendar Secret iCal -->
-                    <article class="feature-card span-2">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                            </span>
-                            <span class="feature-tag ext-tag">Doğrudan iCal</span>
-                        </div>
-                        <h3>Google Takvim &amp; Gizli iCal Canlı Eşitleme</h3>
-                        <p>
-                            Takviminizi herkese açık yapmadan ve üçüncü parti sunucularla paylaşmadan Google Takvim'in
-                            <strong>Gizli iCal (.ics)</strong> adresini doğrudan tarayıcınızdan çekin. Tam RFC 5545 desteği sayesinde
-                            tekrarlanan etkinlikler (<code>RRULE</code>), istisnalar (<code>EXDATE</code>) ve saat dilimleri (<code>TZID</code>) doğru hesaplanır;
-                            takvim gününe tıklayarak o güne özel etkinlikleri filtreleyebilirsiniz.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Sıfır Ara Sunucu</span>
-                            <span>15 dk Otomatik Eşitleme</span>
-                            <span>RRULE / TZID / EXDATE</span>
-                            <span>.ics Dosya Yükleme</span>
-                            <span>Gün Filtresi</span>
-                        </div>
-                    </article>
-
-                    <!-- 8. Theme Engine -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>v3 Tema Motoru &amp; Özel Arka Plan</h3>
-                        <p>
-                            <strong>Koyu</strong>, <strong>Koyu Şeffaf</strong>, <strong>Açık</strong> ve <strong>OLED</strong> temaları; 6 vurgu rengi ve
-                            3 köşe yarıçapı. Kendi fotoğraf veya videonuzu IndexedDB'ye yükleyin, bulanıklık ve parlaklığı (`0–100%`) canlı ayarlayın.
-                        </p>
-                        <div class="feature-chips">
-                            <span>4 Tema · 6 Vurgu</span>
-                            <span>Fotoğraf / Video Arka Plan</span>
-                            <span>Canlı Önizleme</span>
-                        </div>
-                    </article>
-
-                    <!-- 9. Whiteboard & Focus -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>Tahta Modu &amp; Odak Modu</h3>
-                        <p>
-                            Fikirlerinizi anında çizmek için tam ekran Tahta Modu (renk paleti, fırça boyutu, metin, silgi, geri alma, PNG kaydetme)
-                            ve sadece saatin göründüğü tam siyah dikkat dağıtmayan Odak Modu.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Anlık Çizim &amp; PNG</span>
-                            <span>Odak Saati</span>
-                            <span>Akıllı Esc Katmanları</span>
-                        </div>
-                    </article>
-
-                    <!-- 10. Search & Shortcuts -->
-                    <article class="feature-card">
-                        <div class="feature-card-top">
-                            <span class="feature-ico">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                            </span>
-                            <span class="feature-tag">Web + Eklenti</span>
-                        </div>
-                        <h3>Hızlı Arama &amp; Akıllı Kısayollar</h3>
-                        <p>
-                            Google, StartPage ve DuckDuckGo arasında tek tıkla geçiş yapın. Sık kullandığınız siteleri otomatik favicon ve
-                            güvenli URL doğrulamasıyla kısayol ızgaranıza ekleyin.
-                        </p>
-                        <div class="feature-chips">
-                            <span>Google / StartPage / DDG</span>
-                            <span>Otomatik Favicon</span>
-                            <span>XSS Korumalı</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. Screenshot Gallery -->
-        <section class="section section-alt" id="screenshots">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Ekran Görüntüleri</span>
-                    <h2>Her detayda netlik ve denge.</h2>
-                    <p>Büyütmek için herhangi bir ekran görüntüsüne tıklayın veya hemen canlı demoda kendiniz deneyimleyin.</p>
-                </div>
-
-                <div class="gallery-grid">
-                    <figure class="gallery-card">
-                        <div class="gallery-thumb">
-                            <img src="screenshots/dashboard-dark.png" alt="NilTab v3.0 Koyu Tema" loading="lazy">
-                        </div>
-                        <figcaption class="gallery-meta">
-                            <h3>Koyu Tema (Varsayılan)</h3>
-                            <p>Cam efektli kartlar, minimal vektörel hava durumu, namaz vakitleri, takvim ve hızlı arama bir arada.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="gallery-card">
-                        <div class="gallery-thumb">
-                            <img src="screenshots/dashboard-light.png" alt="NilTab v3.0 Açık Tema" loading="lazy">
-                        </div>
-                        <figcaption class="gallery-meta">
-                            <h3>Yüksek Kontrastlı Açık Tema</h3>
-                            <p>Aydınlık duvar kağıtları ve gündüz kullanımı için optimize edilmiş kart kontrastı ve vurgu renkleri.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="gallery-card">
-                        <div class="gallery-thumb">
-                            <img src="screenshots/hybrid-dock.png" alt="Hibrit Bar ve Split View" loading="lazy">
-                        </div>
-                        <figcaption class="gallery-meta">
-                            <h3>Hibrit Üst Şerit &amp; Bölünmüş Ekran</h3>
-                            <p>İki web sitesini aynı sekmede yan yana veya alt alta kullanırken üstte NilTab kontrol şeridini koruyun.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="gallery-card">
-                        <div class="gallery-thumb">
-                            <img src="screenshots/weather-modal.png" alt="Detaylı Hava Durumu Modalı" loading="lazy">
-                        </div>
-                        <figcaption class="gallery-meta">
-                            <h3>Detaylı Hava Durumu (24 Saat + 7 Gün)</h3>
-                            <p>Minimal SVG hava ikonları, şehir arama ve tek tıkla GPS konum tespiti.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="gallery-card">
-                        <div class="gallery-thumb">
-                            <img src="screenshots/settings-v2.png" alt="Ayarlar Penceresi" loading="lazy">
-                        </div>
-                        <figcaption class="gallery-meta">
-                            <h3>2 Sütunlu Modern Ayarlar</h3>
-                            <p>Tema, vurgu rengi, köşe yarıçapı, arka plan, sekmeler, bileşenler ve takvim yönetimi tek pencerede.</p>
-                        </figcaption>
-                    </figure>
-
-                    <figure class="gallery-card">
-                        <div class="gallery-thumb">
-                            <img src="screenshots/whiteboard.png" alt="Tahta Modu" loading="lazy">
-                        </div>
-                        <figcaption class="gallery-meta">
-                            <h3>Tam Ekran Tahta Modu</h3>
-                            <p>Yeni sekmenizde anında karalama yapın, metin ekleyin ve çiziminizi PNG olarak indirin.</p>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Extension vs Web Comparison -->
-        <section class="section" id="compare">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Eklenti vs Web Demo</span>
-                    <h2>Web'de anında deneyin, eklentiyle tam gücü açın.</h2>
-                    <p>Canlı web demosu tüm ana widget'ları hemen denemenizi sağlar; tarayıcı eklentisi ise gelişmiş sekme ve takvim özelliklerini yerel olarak açar.</p>
-                </div>
-
-                <div class="compare-wrap">
-                    <table class="compare-table">
-                        <thead>
-                            <tr>
-                                <th>Özellik</th>
-                                <th>Web Demosu (app.html)</th>
-                                <th>Tarayıcı Eklentisi (v3.0)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Saat, Hava Durumu, Diyanet &amp; Aladhan Vakitler</td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                            </tr>
-                            <tr>
-                                <td>4 Tema, 6 Vurgu, Özel Fotoğraf/Video, Tahta &amp; Odak Modu</td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                            </tr>
-                            <tr>
-                                <td>Her Yeni Sekmede İnternetsiz Anlık Açılış</td>
-                                <td><span class="check-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                            </tr>
-                            <tr>
-                                <td>Kısıtlı Siteleri Iframe İçinde Gömme (X-Frame / CSP)</td>
-                                <td><span class="check-partial">Kısmi</span></td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                            </tr>
-                            <tr>
-                                <td>Oturumlu Mod (Claude, Notion, Gmail + Shadow DOM Bar)</td>
-                                <td><span class="check-no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                            </tr>
-                            <tr>
-                                <td>Google Takvim Gizli iCal Canlı Otomatik Eşitleme</td>
-                                <td><span class="check-partial">.ics Yükleme</span></td>
-                                <td><span class="check-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Installation Guide -->
-        <section class="section section-alt" id="install">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Kurulum</span>
-                    <h2>30 saniyede tarayıcınıza kurun.</h2>
-                    <p>Derleme veya ek yazılım gerekmez. İlgili paketi indirin ve tarayıcınıza yükleyin.</p>
-                </div>
-
-                <div class="install-card">
-                    <div class="install-tabs" role="tablist">
-                        <button type="button" class="install-tab-btn active" data-install="chromium">Chrome / Brave / Edge</button>
-                        <button type="button" class="install-tab-btn" data-install="firefox">Firefox</button>
-                    </div>
-
-                    <div id="install-chromium" class="install-pane active">
-                        <div class="install-steps">
-                            <div class="install-step">
-                                <span class="step-num">1</span>
-                                <h4>Paketi İndirin ve Çıkarın</h4>
-                                <p><code>NilTab-v3.0.0-chrome-edge.zip</code> dosyasını indirin ve bilgisayarınızda kalıcı bir klasöre çıkarın.</p>
-                            </div>
-                            <div class="install-step">
-                                <span class="step-num">2</span>
-                                <h4>Geliştirici Modunu Açın</h4>
-                                <p>Tarayıcınızda <code>chrome://extensions</code> (veya <code>edge://extensions</code>) adresine gidin ve sağ üstten <strong>Geliştirici modu</strong>nu açın.</p>
-                            </div>
-                            <div class="install-step">
-                                <span class="step-num">3</span>
-                                <h4>Paketlenmemiş Öğe Yükle</h4>
-                                <p><strong>Paketlenmemiş öğe yükle</strong> butonuna tıklayıp çıkardığınız klasörü seçin. Yeni bir sekme açın — hazır!</p>
-                            </div>
-                        </div>
-                        <div class="install-dl-row">
-                            <span class="install-dl-note">Manifest V3 · ~220 KB · Sıfır harici bağımlılık</span>
-                            <a href="https://github.com/abdullahnil/NilTab-Web/releases/download/v3.0.0/NilTab-v3.0.0-chrome-edge.zip" class="btn btn-primary">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                <span>Chrome / Brave / Edge İndir (v3.0.0)</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div id="install-firefox" class="install-pane">
-                        <div class="install-steps">
-                            <div class="install-step">
-                                <span class="step-num">1</span>
-                                <h4>Firefox Paketini İndirin</h4>
-                                <p><code>NilTab-v3.0.0-firefox.zip</code> dosyasını indirin ve bir klasöre çıkarın.</p>
-                            </div>
-                            <div class="install-step">
-                                <span class="step-num">2</span>
-                                <h4>Hata Ayıklama Sayfasını Açın</h4>
-                                <p>Firefox adres çubuğuna <code>about:debugging#/runtime/this-firefox</code> yazın.</p>
-                            </div>
-                            <div class="install-step">
-                                <span class="step-num">3</span>
-                                <h4>Eklentiyi Yükleyin</h4>
-                                <p><strong>Geçici Eklenti Yükle</strong> butonuna tıklayıp klasördeki <code>manifest.json</code> dosyasını seçin.</p>
-                            </div>
-                        </div>
-                        <div class="install-dl-row">
-                            <span class="install-dl-note">Firefox MV3 (AMO uyumlu) · ~220 KB</span>
-                            <a href="https://github.com/abdullahnil/NilTab-Web/releases/download/v3.0.0/NilTab-v3.0.0-firefox.zip" class="btn btn-primary">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                <span>Firefox İndir (v3.0.0)</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. Privacy & Architecture -->
-        <section class="section" id="privacy">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Gizlilik &amp; Mimari</span>
-                    <h2>Verileriniz yalnızca sizin cihazınızda kalır.</h2>
-                    <p>Analitik yok, reklam yok, zorunlu hesap yok. Tüm ayarlarınız ve takvim verileriniz tarayıcınızın yerel belleğinde işlenir.</p>
-                </div>
-
-                <div class="pillars-grid">
-                    <div class="pillar-card">
-                        <span class="feature-ico">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        </span>
-                        <h3>Sıfır Telemetri &amp; Sıfır Hesap</h3>
-                        <p>Hiçbir kullanım verisi, konum geçmişi, kısayol veya takvim etkinliği harici bir sunucuya gönderilmez.</p>
-                    </div>
-                    <div class="pillar-card">
-                        <span class="feature-ico">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-                        </span>
-                        <h3>%100 Yerel Depolama</h3>
-                        <p>Ayarlar <code>localStorage</code>, arka plan medyaları <code>IndexedDB</code>, eklenti sekme eşitlemesi <code>chrome.storage.local</code> içinde tutulur.</p>
-                    </div>
-                    <div class="pillar-card">
-                        <span class="feature-ico">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                        </span>
-                        <h3>Açık Kaynak &amp; Bağımlılıksız</h3>
-                        <p>Framework veya karmaşık derleme araçları olmadan saf HTML, CSS ve JavaScript. Her satırı GitHub üzerinden incelenebilir.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 9. FAQ -->
-        <section class="section section-alt" id="faq">
-            <div class="container">
-                <div class="section-head">
-                    <span class="section-kicker">Sıkça Sorulan Sorular</span>
-                    <h2>Merak edilenler</h2>
-                </div>
-
-                <div class="faq-list">
-                    <div class="faq-item open">
-                        <button type="button" class="faq-q">
-                            <span>Web demosu ile Chrome/Edge eklentisi arasındaki fark nedir?</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </button>
-                        <div class="faq-a">
-                            Web demosu (<a href="app.html" style="color:var(--accent)">app.html</a>) kurulum yapmadan saat, hava durumu, namaz vakitleri, takvim, temalar, tahta modu ve odak modunu anında denemenizi sağlar. Eklenti ise her yeni sekmede internetsiz anlık açılış, Claude/Notion/Gmail gibi siteler için Oturumlu Mod (Shadow DOM üst şerit) ve Google Takvim gizli iCal canlı eşitleme özelliklerini ekler.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button type="button" class="faq-q">
-                            <span>Google Takvim bağlantım güvenli mi? Takvimimi herkese açmam gerekiyor mu?</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </button>
-                        <div class="faq-a">
-                            Hayır, takviminizi herkese açık yapmanız gerekmez. Google Takvim ayarlarındaki "iCal biçiminde gizli adres" linkini eklentiye eklediğinizde, link yalnızca kendi tarayıcınızda saklanır ve doğrudan Google sunucularından çekilir — arada hiçbir üçüncü parti proxy bulunmaz.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button type="button" class="faq-q">
-                            <span>Namaz vakitleri hangi kaynaktan geliyor?</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </button>
-                        <div class="faq-a">
-                            Türkiye için resmi Diyanet İşleri Başkanlığı vakitleri kullanılır. Yurtdışındaysanız veya Diyanet sunucusuna geçici olarak erişilemezse NilTab otomatik olarak Aladhan hesaplama API'sine geçer ve vakitleri kesintisiz göstermeye devam eder.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button type="button" class="faq-q">
-                            <span>Claude, Notion veya Gmail gibi siteleri yeni sekmem yapabilir miyim?</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </button>
-                        <div class="faq-a">
-                            Evet! Eklentide sekme eklerken <strong>Oturumlu Mod</strong> seçeneğini işaretlediğinizde site doğrudan kendi tarayıcı oturumunuzla açılır; NilTab 52px üst şeridi ve sol/sağ dikey dock izole bir Shadow DOM katmanı olarak ekrana eklenir.
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <button type="button" class="faq-q">
-                            <span>Yeni sürümleri nasıl güncelleyebilirim?</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </button>
-                        <div class="faq-a">
-                            GitHub Releases sayfasından en son ZIP paketini indirip aynı klasörün üzerine çıkarmanız ve <code>chrome://extensions</code> üzerinden eklentinin yenile ikonuna tıklamanız yeterlidir. Ayarlarınız korunur.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 10. Final CTA Banner -->
-        <section class="section">
-            <div class="container">
-                <div class="cta-banner">
-                    <h2>Yeni sekmenizi bugün dönüştürün.</h2>
-                    <p>Hiçbir kurulum yapmadan şimdi canlı web demosunu inceleyin ya da NilTab v3.0.0 eklentisini tarayıcınıza ekleyin.</p>
-                    <div class="hero-cta-row" style="margin-bottom: 0;">
-                        <a href="app.html" class="btn btn-primary btn-lg">
-                            <span>Canlı Web Demosuna Git</span>
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                        </a>
-                        <a href="https://github.com/abdullahnil/NilTab-Web/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-                            <span>GitHub Release (v3.0.0)</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <div class="brand" style="font-size: 0.92rem;">
-                <img src="niltablogo.png" alt="NilTab" style="width: 24px; height: 24px;">
-                <span>NilTab v3.0</span>
-            </div>
-            <div class="footer-links">
-                <a href="app.html">Canlı Demo</a>
-                <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="https://github.com/abdullahnil/NilTab-Web/releases" target="_blank" rel="noopener noreferrer">Sürümler</a>
-                <a href="https://abdullahnil.com" target="_blank" rel="noopener noreferrer">abdullahnil.com</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Screenshot Lightbox Modal -->
-    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme">
-        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Kapat">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-        <img id="lightbox-img" alt="">
-        <div class="lightbox-bar">
-            <span id="lightbox-caption"></span>
-        </div>
+    <div class="navlinks">
+      <a href="#features" data-i18n="nav_features">Özellikler</a>
+      <a href="#screenshots" data-i18n="nav_screenshots">Ekran Görüntüleri</a>
+      <a href="#install" data-i18n="nav_install">Kurulum</a>
+      <a href="#how" data-i18n="nav_how">Nasıl çalışır</a>
+      <a href="#faq" data-i18n="nav_faq">SSS</a>
     </div>
 
-    <script src="landing.js"></script>
+    <div class="nav-tools">
+      <a href="app.html" class="btn primary sm" data-i18n="nav_demo">Demoya Git</a>
+
+      <div class="lang-wrap">
+        <button type="button" id="lang-btn" class="iconbtn" aria-haspopup="listbox" aria-expanded="false" title="Language">
+          <span id="lang-current">TR</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="lang-menu" class="lang-menu hidden" role="listbox">
+          <button type="button" class="lang-opt active" data-lang="tr"><span>Türkçe</span><span class="code">TR</span></button>
+          <button type="button" class="lang-opt" data-lang="en"><span>English</span><span class="code">EN</span></button>
+          <button type="button" class="lang-opt" data-lang="de"><span>Deutsch</span><span class="code">DE</span></button>
+          <button type="button" class="lang-opt" data-lang="ru"><span>Русский</span><span class="code">RU</span></button>
+          <button type="button" class="lang-opt" data-lang="mk"><span>Македонски</span><span class="code">MK</span></button>
+        </div>
+      </div>
+
+      <button type="button" id="theme-toggle" class="iconbtn" aria-label="Tema değiştir" title="Tema">
+        <svg id="theme-ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="theme-ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+
+      <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="iconbtn" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero (Drivux 2-column split) -->
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <div class="badge">
+          <b>v3.0.0</b>
+          <span data-i18n="hero_badge">Manifest V3 · Saf JS · Açık Kaynak</span>
+        </div>
+
+        <h1>
+          <span data-i18n="hero_h1_a">Yeni sekmeniz,</span><br>
+          <span class="grad" data-i18n="hero_h1_b">günlük merkeziniz.</span>
+        </h1>
+
+        <p class="lead" data-i18n="hero_lead">
+          Saat, detaylı hava durumu, Diyanet ve Aladhan namaz vakitleri, Google Takvim canlı iCal eşitleme,
+          Arc/Zen dikey dock ve 52px hibrit üst şerit — sıfır izleme ve %100 yerel çalışan tek bir yeni sekmede.
+        </p>
+
+        <div class="cta">
+          <a href="app.html" class="btn primary">
+            <span data-i18n="cta_demo">Canlı Web Demosu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#install" class="btn ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="cta_download">İndir (v3.0)</span>
+          </a>
+          <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="btn ghost" data-i18n="cta_source">Kaynak kodu</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="meta_local">%100 yerel, sıfır hesap</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="meta_browsers">Chrome, Brave, Edge &amp; Firefox</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="meta_langs">5 dil: TR, EN, DE, RU, MK</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="win">
+          <div class="win-head">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span class="win-url">niltab.abdullahnil.com/app.html</span>
+            <a href="app.html" class="win-open">
+              <span data-i18n="win_open">Demoyu Aç</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="win-stage" id="hero-showcase-stage">
+            <img id="hero-showcase-img" src="screenshots/dashboard-dark.png" alt="NilTab v3.0">
+          </div>
+        </div>
+
+        <div class="hero-toast">
+          <img src="niltablogo.png" alt="">
+          <div>
+            <b data-i18n="toast_title">Anında ve tamamen yerel</b>
+            <span id="hero-showcase-caption" data-i18n="cap_dark">Koyu Tema · Minimal SVG ikonlar</span>
+          </div>
+        </div>
+
+        <div class="showcase-tabs" role="tablist">
+          <button type="button" class="showcase-tab active" data-src="screenshots/dashboard-dark.png" data-cap-key="cap_dark" data-i18n="tab_dark">Koyu</button>
+          <button type="button" class="showcase-tab" data-src="screenshots/dashboard-light.png" data-cap-key="cap_light" data-i18n="tab_light">Açık</button>
+          <button type="button" class="showcase-tab" data-src="screenshots/hybrid-dock.png" data-cap-key="cap_hybrid" data-i18n="tab_hybrid">Hibrit &amp; Split</button>
+          <button type="button" class="showcase-tab" data-src="screenshots/weather-modal.png" data-cap-key="cap_weather" data-i18n="tab_weather">Hava</button>
+          <button type="button" class="showcase-tab" data-src="screenshots/settings-v2.png" data-cap-key="cap_settings" data-i18n="tab_settings">Ayarlar</button>
+          <button type="button" class="showcase-tab" data-src="screenshots/whiteboard.png" data-cap-key="cap_whiteboard" data-i18n="tab_whiteboard">Tahta</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Two Modes (Drivux numbered 1 & 2) -->
+  <section id="what">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow" data-i18n="what_kicker">NE YAPAR</div>
+        <h2 data-i18n="what_h2">İki rol, tek yeni sekme.</h2>
+        <p class="sub" data-i18n="what_sub">İster sakin bir günlük özet ekranı, ister sevdiğiniz web uygulamalarını saran hibrit bir çalışma alanı olarak kullanın.</p>
+      </div>
+
+      <div class="modes">
+        <article class="mode is-blue reveal">
+          <span class="mode-num">1</span>
+          <div class="mode-ico blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          </div>
+          <h3 data-i18n="m1_title">Sade günlük pano</h3>
+          <p data-i18n="m1_desc">Yeni bir sekme açtığınızda gününüzün tüm temel bilgileri anında, internetsiz ve sıfır gecikmeyle karşınızda olur.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m1_b1">Sistem saniyesiyle birebir senkronize dijital saat ve tarih</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m1_b2">Resmi Diyanet API ve otomatik Aladhan yedeği ile namaz vakitleri</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m1_b3">24 saatlik &amp; 7 günlük Open-Meteo hava durumu ve GPS konum</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m1_b4">Google Takvim gizli iCal canlı eşitleme ve gün bazlı filtre</span></li>
+          </ul>
+        </article>
+
+        <article class="mode is-green reveal">
+          <span class="mode-num">2</span>
+          <div class="mode-ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="9" x2="21" y2="9"/></svg>
+          </div>
+          <h3 data-i18n="m2_title">Hibrit çalışma alanı</h3>
+          <p data-i18n="m2_desc">Sık kullandığınız web sitelerini dikey dock'a sabitleyin; üstteki 52px NilTab şeridini kaybetmeden çalışın.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m2_b1">Sol/sağ Arc/Zen dikey dock, otomatik gizlenme ve Alt+1–Alt+9</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m2_b2">Claude, Notion, Gmail için Oturumlu Mod (izole Shadow DOM)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m2_b3">Tek sekmede iki site: yatay/dikey Bölünmüş Ekran ve sürüklenebilir ayırıcı</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="m2_b4">Tek tıkla açılan tam ekran Tahta Modu ve siyah Odak Modu</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 3x3 Thoughtful Details -->
+  <section id="features">
+    <div class="wrap">
+      <div class="head center reveal">
+        <div class="eyebrow" data-i18n="feat_kicker">ÖZELLİKLER</div>
+        <h2 data-i18n="feat_h2">İnce düşünülmüş detaylar.</h2>
+        <p class="sub" data-i18n="feat_sub">Gereksiz eklenti yükü yok; her parça günlük akışınızı hızlandırmak için yerli yerinde.</p>
+      </div>
+
+      <div class="details-grid">
+        <article class="detail-card reveal">
+          <div class="soft-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div>
+          <h3 data-i18n="f1_t">Arc / Zen dikey dock</h3>
+          <p data-i18n="f1_d">Fare yaklaşınca açılan ince kenar çubuğu. İstediğiniz siteyi yıldızlayıp ana yeni sekmeniz yapın, sağ tık menüsüyle yönetin.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 data-i18n="f2_t">Oturumlu Mod (Shadow DOM)</h3>
+          <p data-i18n="f2_d">Giriş gerektiren siteleri doğrudan gerçek sekmede açar, Trusted Types uyumlu izole Shadow DOM ile 52px hibrit şeridi ekler.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
+          <h3 data-i18n="f3_t">Bölünmüş Ekran (Split View)</h3>
+          <p data-i18n="f3_d">Aynı sekmede iki web sitesini yan yana veya alt alta kullanın; sürükleyerek boyutlandırın, tek tıkla yön değiştirin veya takas edin.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+          <h3 data-i18n="f4_t">Diyanet &amp; Aladhan vakitler</h3>
+          <p data-i18n="f4_d">Resmi Diyanet takvimi ve yurtdışı Aladhan metotları. Diyanet erişilemediğinde otomatik Aladhan yedeğiyle kesintisiz geri sayım.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h3 data-i18n="f5_t">Gizli iCal canlı eşitleme</h3>
+          <p data-i18n="f5_d">Takviminizi herkese açmadan doğrudan Google'dan çekin. RFC 5545 tekrarlar (RRULE), istisnalar (EXDATE), saat dilimleri ve gün filtresi.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
+          <h3 data-i18n="f6_t">Detaylı hava durumu</h3>
+          <p data-i18n="f6_d">Open-Meteo ile anahtarsız 24 saatlik ve 7 günlük öngörü, GPS otomatik konum, şehir arama ve minimal vektörel hava ikonları.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z"/></svg></div>
+          <h3 data-i18n="f7_t">4 tema, 6 vurgu, özel medya</h3>
+          <p data-i18n="f7_d">Koyu, Koyu Şeffaf, Açık ve OLED temaları; 6 vurgu rengi, 3 köşe stili, IndexedDB yerel fotoğraf/video, bulanıklık ve 0–100% parlaklık.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+          <h3 data-i18n="f8_t">Tahta ve Odak Modu</h3>
+          <p data-i18n="f8_d">Tam ekran tuvalde anında çizin, metin yazın, geri alın ve PNG indirin. Tek tıkla tam siyah dikkat dağıtmayan Odak Moduna geçin.</p>
+        </article>
+
+        <article class="detail-card reveal">
+          <div class="soft-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3 data-i18n="f9_t">5 dil ve %100 gizlilik</h3>
+          <p data-i18n="f9_d">Türkçe, İngilizce, Almanca, Rusça ve Makedonca. Reklam, izleyici, telemetri veya hesap yok; tüm veriler yalnızca cihazınızda kalır.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Screenshots Gallery -->
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="head center reveal">
+        <div class="eyebrow" data-i18n="gal_kicker">EKRAN GÖRÜNTÜLERİ</div>
+        <h2 data-i18n="gal_h2">Her detayda netlik.</h2>
+        <p class="sub" data-i18n="gal_sub">Yakından incelemek için herhangi bir görsele tıklayın ya da doğrudan canlı demoyu açın.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card reveal">
+          <div class="gallery-thumb"><img src="screenshots/dashboard-dark.png" alt="Dark theme" loading="lazy"></div>
+          <figcaption class="gallery-meta">
+            <h3 data-i18n="g1_t">Koyu Tema (Varsayılan)</h3>
+            <p data-i18n="g1_d">Cam kartlar, minimal SVG hava ikonları, namaz vakitleri, takvim ve kısayollar.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-thumb"><img src="screenshots/dashboard-light.png" alt="Light theme" loading="lazy"></div>
+          <figcaption class="gallery-meta">
+            <h3 data-i18n="g2_t">Yüksek Kontrastlı Açık Tema</h3>
+            <p data-i18n="g2_d">Aydınlık duvar kağıtları ve gündüz kullanımı için net kontrastlı arayüz.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-thumb"><img src="screenshots/hybrid-dock.png" alt="Hybrid Bar and Split View" loading="lazy"></div>
+          <figcaption class="gallery-meta">
+            <h3 data-i18n="g3_t">Hibrit Üst Şerit &amp; Split View</h3>
+            <p data-i18n="g3_d">İki web sitesini yan yana kullanırken üstte 52px NilTab kontrol şeridini koruyun.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-thumb"><img src="screenshots/weather-modal.png" alt="Weather modal" loading="lazy"></div>
+          <figcaption class="gallery-meta">
+            <h3 data-i18n="g4_t">Detaylı Hava Durumu</h3>
+            <p data-i18n="g4_d">24 saatlik ve 7 günlük öngörü, GPS konum tespiti ve şehir arama.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-thumb"><img src="screenshots/settings-v2.png" alt="Settings" loading="lazy"></div>
+          <figcaption class="gallery-meta">
+            <h3 data-i18n="g5_t">2 Sütunlu Ayarlar Penceresi</h3>
+            <p data-i18n="g5_d">Tema, vurgu rengi, köşe stili, arka plan, sekmeler, bileşenler ve takvim tek yerde.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal">
+          <div class="gallery-thumb"><img src="screenshots/whiteboard.png" alt="Whiteboard mode" loading="lazy"></div>
+          <figcaption class="gallery-meta">
+            <h3 data-i18n="g6_t">Tam Ekran Tahta Modu</h3>
+            <p data-i18n="g6_d">Anında çizim yapın, metin ekleyin, geri alın ve PNG olarak kaydedin.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Install + Extension vs Web -->
+  <section id="install">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow" data-i18n="inst_kicker">KURULUM</div>
+        <h2 data-i18n="inst_h2">Bir dakikada hazır.</h2>
+        <p class="sub" data-i18n="inst_sub">Derleme veya hesap gerekmez. Paketi indirin, tarayıcınıza yükleyin veya hemen web demosunu deneyin.</p>
+      </div>
+
+      <div class="install-layout reveal">
+        <div>
+          <div class="req-list">
+            <div class="req-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <b data-i18n="req1_t">Manifest V3 (~220 KB)</b>
+                <span data-i18n="req1_d">Framework ve harici paket bağımlılığı olmadan saf HTML/CSS/JS</span>
+              </div>
+            </div>
+            <div class="req-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <b data-i18n="req2_t">Anında yerel açılış</b>
+                <span data-i18n="req2_d">Her yeni sekmede internet beklemeden sıfır milisaniyede yüklenir</span>
+              </div>
+            </div>
+            <div class="req-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <div>
+                <b data-i18n="req3_t">Tam yetenekli eklenti modu</b>
+                <span data-i18n="req3_d">Oturumlu Mod (Shadow DOM), iframe desteği ve canlı Gizli iCal eşitleme</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="browser-chips">
+            <span>Chrome</span><span>Brave</span><span>Edge</span><span>Vivaldi</span><span>Arc</span><span>Firefox</span>
+          </div>
+        </div>
+
+        <div class="install-panel">
+          <div class="seg-tabs" role="tablist">
+            <button type="button" class="seg-btn active" data-install="chromium">Chrome / Edge</button>
+            <button type="button" class="seg-btn" data-install="firefox">Firefox</button>
+            <button type="button" class="seg-btn" data-install="web" data-i18n="inst_tab_web">Web Demosu</button>
+          </div>
+
+          <div id="install-chromium" class="install-pane active">
+            <ol class="step-list">
+              <li><span class="step-badge">1</span><span data-i18n="cr_s1"><strong>Paketi indirin ve çıkarın:</strong> <code>NilTab-v3.0.0-chrome-edge.zip</code> arşivini kalıcı bir klasöre açın.</span></li>
+              <li><span class="step-badge">2</span><span data-i18n="cr_s2"><strong>Geliştirici modunu açın:</strong> <code>chrome://extensions</code> veya <code>edge://extensions</code> sayfasına gidin.</span></li>
+              <li><span class="step-badge">3</span><span data-i18n="cr_s3"><strong>Paketlenmemiş öğe yükle:</strong> Klasörü seçin ve yeni bir sekme açın — hazır.</span></li>
+            </ol>
+            <div class="install-actions">
+              <span class="install-meta">v3.0.0 · Chrome / Brave / Edge</span>
+              <a href="https://github.com/abdullahnil/NilTab-Web/releases/download/v3.0.0/NilTab-v3.0.0-chrome-edge.zip" class="btn primary sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dl_chromium">ZIP İndir (v3.0.0)</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="install-firefox" class="install-pane">
+            <ol class="step-list">
+              <li><span class="step-badge">1</span><span data-i18n="ff_s1"><strong>Firefox paketini indirin:</strong> <code>NilTab-v3.0.0-firefox.zip</code> dosyasını bir klasöre çıkarın.</span></li>
+              <li><span class="step-badge">2</span><span data-i18n="ff_s2"><strong>Hata ayıklama sayfasını açın:</strong> Adres çubuğuna <code>about:debugging#/runtime/this-firefox</code> yazın.</span></li>
+              <li><span class="step-badge">3</span><span data-i18n="ff_s3"><strong>Geçici Eklenti Yükle:</strong> Çıkardığınız klasördeki <code>manifest.json</code> dosyasını seçin.</span></li>
+            </ol>
+            <div class="install-actions">
+              <span class="install-meta">v3.0.0 · Firefox MV3 (AMO)</span>
+              <a href="https://github.com/abdullahnil/NilTab-Web/releases/download/v3.0.0/NilTab-v3.0.0-firefox.zip" class="btn primary sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dl_firefox">Firefox ZIP İndir</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="install-web" class="install-pane">
+            <ol class="step-list">
+              <li><span class="step-badge">1</span><span data-i18n="wb_s1"><strong>Kurulum gerekmez:</strong> Tüm ana widget'lar, temalar, tahta ve odak modu doğrudan tarayıcınızda çalışır.</span></li>
+              <li><span class="step-badge">2</span><span data-i18n="wb_s2"><strong>Verileriniz yerel kalır:</strong> Ayarlar ve .ics takvim dosyaları yalnızca tarayıcınızın yerel belleğinde saklanır.</span></li>
+            </ol>
+            <div class="install-actions">
+              <span class="install-meta">niltab.abdullahnil.com/app.html</span>
+              <a href="app.html" class="btn primary sm" data-i18n="cta_demo">Canlı Web Demosu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Extension vs Web Table -->
+      <div class="compare-box reveal">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmp_feat">Özellik</th>
+              <th data-i18n="cmp_web">Web Demosu</th>
+              <th data-i18n="cmp_ext">Tarayıcı Eklentisi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="cmp_r1">Saat, Hava Durumu, Diyanet &amp; Aladhan, Temalar, Tahta &amp; Odak</td>
+              <td><span class="ck-y"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="ck-y"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r2">Her yeni sekmede internetsiz anlık açılış</td>
+              <td><span class="ck-n"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+              <td><span class="ck-y"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r3">Oturumlu Mod (Claude, Notion, Gmail + Shadow DOM)</td>
+              <td><span class="ck-n"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></td>
+              <td><span class="ck-y"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            </tr>
+            <tr>
+              <td data-i18n="cmp_r4">Google Takvim Gizli iCal otomatik eşitleme</td>
+              <td><span class="ck-p" data-i18n="cmp_ics">.ics Yükleme</span></td>
+              <td><span class="ck-y"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Architecture ("Three small pieces", just like Drivux) -->
+  <section id="how">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow" data-i18n="how_kicker">NASIL ÇALIŞIR</div>
+        <h2 data-i18n="how_h2">Üç küçük parça.</h2>
+        <p class="sub" data-i18n="how_sub">Framework, derleyici ve harici bağımlılık yok. Açık kaynak kodun tamamı okunabilir ve doğrudan tarayıcıda çalışır.</p>
+      </div>
+
+      <div class="pieces">
+        <article class="piece reveal">
+          <div class="piece-code">app.html + index.js</div>
+          <p data-i18n="p1_d">Yeni sekme panosu, tema motoru, Open-Meteo hava durumu, Diyanet/Aladhan vakitler, RFC 5545 takvim ayrıştırıcısı ve tam ekran tahta tuvali. Tüm ayarlar localStorage ve IndexedDB'de saklanır.</p>
+        </article>
+        <article class="piece reveal">
+          <div class="piece-code">background.js</div>
+          <p data-i18n="p2_d">Manifest V3 servis çalışanı. Yalnızca aktif NilTab sekmeleri için oturum bazlı declarativeNetRequest kuralları yönetir; diğer tarayıcı sekmelerine dokunmaz ve kapanınca temizlenir.</p>
+        </article>
+        <article class="piece reveal">
+          <div class="piece-code">overlay.js</div>
+          <p data-i18n="p3_d">Oturumlu Mod aktifken eşleşen sitelere sıfır innerHTML (Trusted Types uyumlu) ve izole Shadow DOM kullanarak 52px NilTab üst şeridini ve dikey dock'u yerleştirir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head center reveal">
+        <div class="eyebrow" data-i18n="faq_kicker">SSS</div>
+        <h2 data-i18n="faq_h2">Bilmekte fayda var.</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open reveal">
+          <button type="button" class="faq-q">
+            <span data-i18n="q1">Web demosu ile tarayıcı eklentisi arasındaki fark nedir?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" data-i18n="a1">Web demosu kurulumsuz olarak saat, hava durumu, namaz vakitleri, takvim, temalar, tahta ve odak modunu hemen denemenizi sağlar. Eklenti ise her yeni sekmede internetsiz anlık açılış, Claude/Notion/Gmail için Oturumlu Mod ve Google Takvim gizli iCal canlı eşitlemeyi açar.</div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q">
+            <span data-i18n="q2">Google Takvim bağlantım güvenli mi? Takvimimi herkese açmalı mıyım?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" data-i18n="a2">Hayır, takviminiz gizli kalır. "iCal biçiminde gizli adres" linki yalnızca sizin tarayıcınızda saklanır ve doğrudan Google sunucularından çekilir; arada hiçbir üçüncü parti proxy yoktur.</div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q">
+            <span data-i18n="q3">Namaz vakitleri hangi kaynaktan alınıyor?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" data-i18n="a3">Türkiye için resmi Diyanet İşleri Başkanlığı vakitleri kullanılır. Yurtdışı konumlarda veya Diyanet sunucusu geçici olarak erişilemez olduğunda otomatik olarak Aladhan hesaplama API'sine geçer.</div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q">
+            <span data-i18n="q4">Claude, Notion veya Gmail gibi siteleri yeni sekmem yapabilir miyim?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" data-i18n="a4">Evet. Eklentide sekme eklerken Oturumlu Mod'u işaretlediğinizde site gerçek tarayıcı oturumunuzla açılır; NilTab 52px üst şeridi ve kenar dock'u izole Shadow DOM olarak ekranda kalır.</div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q">
+            <span data-i18n="q5">Yeni sürümlere nasıl güncellerim?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" data-i18n="a5">GitHub Releases sayfasından en yeni ZIP paketini aynı klasöre çıkarıp chrome://extensions üzerinden Yenile ikonuna tıklamanız yeterli; tüm ayarlarınız korunur.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="final-card reveal">
+        <h2 data-i18n="end_h2">Yeni sekmeni bugün değiştir.</h2>
+        <p data-i18n="end_p">Kurulum yapmadan canlı web demosunu hemen dene ya da NilTab v3.0.0 eklentisini tarayıcına ekle.</p>
+        <div class="cta">
+          <a href="app.html" class="btn primary">
+            <span data-i18n="cta_demo">Canlı Web Demosu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="https://github.com/abdullahnil/NilTab-Web/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer" class="btn ghost" data-i18n="end_release">GitHub Release (v3.0.0)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="font-size:15px;">
+      <img src="niltablogo.png" alt="NilTab" style="width:24px;height:24px;border-radius:7px;">
+      <span>NilTab v3.0</span>
+    </div>
+    <div class="foot-links">
+      <a href="app.html" data-i18n="nav_demo">Demoya Git</a>
+      <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/abdullahnil/NilTab-Web/releases" target="_blank" rel="noopener noreferrer" data-i18n="foot_releases">Sürümler</a>
+      <a href="https://abdullahnil.com" target="_blank" rel="noopener noreferrer">abdullahnil.com</a>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Preview">
+  <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <img id="lightbox-img" alt="">
+  <div id="lightbox-caption" class="lightbox-cap"></div>
+</div>
+
+<script src="landing.js"></script>
 </body>
 </html>
