@@ -301,11 +301,20 @@
             if (valEl) valEl.textContent = item.val || '--:--';
         });
 
-        let diff = list[nextIdx].sec - currSec;
-        if (activeIdx === 5 && currSec > list[nextIdx].sec) {
-            diff = (86400 - currSec) + list[nextIdx].sec;
+        const nextParts = String(list[nextIdx].val || '00:00').split(':');
+        const targetDate = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            now.getDate(),
+            parseInt(nextParts[0], 10) || 0,
+            parseInt(nextParts[1], 10) || 0,
+            0,
+            0
+        );
+        if (targetDate.getTime() <= now.getTime()) {
+            targetDate.setDate(targetDate.getDate() + 1);
         }
-        if (diff < 0) diff = 0;
+        const diff = Math.max(0, Math.floor((targetDate.getTime() - now.getTime()) / 1000));
 
         const dh = Math.floor(diff / 3600);
         const dm = Math.floor((diff % 3600) / 60);

@@ -2011,15 +2011,21 @@ function updateActivePrayerTime(prayers, nowOverride) {
     const activeHybridEl = document.getElementById(`hpt-${times[activeIdx].id}`);
     if (activeHybridEl) activeHybridEl.classList.add('active');
 
-    // Calculate time left to next vakit
-    let nextTimeSec = times[nextIdx].sec;
-    let diff;
-    if (activeIdx === 5 && currTimeSec > nextTimeSec) {
-        // Next is imsak tomorrow (86400 seconds in a day)
-        diff = (86400 - currTimeSec) + nextTimeSec;
-    } else {
-        diff = nextTimeSec - currTimeSec;
+    // Calculate exact remaining seconds using millisecond delta (matches OS/Waybar floor countdown)
+    const nextParts = String(prayers[times[nextIdx].id] || '00:00').split(':');
+    const targetDate = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        parseInt(nextParts[0], 10) || 0,
+        parseInt(nextParts[1], 10) || 0,
+        0,
+        0
+    );
+    if (targetDate.getTime() <= now.getTime()) {
+        targetDate.setDate(targetDate.getDate() + 1);
     }
+    const diff = Math.max(0, Math.floor((targetDate.getTime() - now.getTime()) / 1000));
 
     const diffHrs = Math.floor(diff / 3600);
     const diffMins = Math.floor((diff % 3600) / 60);
