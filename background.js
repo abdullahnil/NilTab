@@ -94,6 +94,42 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         }
         sendResponse({ ok: false });
     }
+
+    if (message.type === 'NILTAB_FETCH_ICAL') {
+        const rawUrl = typeof message.url === 'string' ? message.url.trim() : '';
+        let parsedUrl;
+        try {
+            parsedUrl = new URL(rawUrl);
+        } catch (e) {
+            sendResponse({ ok: false, error: 'invalid_url' });
+            return;
+        }
+        if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+            sendResponse({ ok: false, error: 'invalid_protocol' });
+            return;
+        }
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        fetch(parsedUrl.href, { cache: 'no-store', signal: controller.signal })
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.text();
+            })
+            .then((text) => {
+                clearTimeout(timer);
+                if (!text || !text.includes('BEGIN:VCALENDAR')) {
+                    sendResponse({ ok: false, error: 'not_ics' });
+                    return;
+                }
+                sendResponse({ ok: true, text });
+            })
+            .catch((err) => {
+                clearTimeout(timer);
+                sendResponse({ ok: false, error: err && err.name === 'AbortError' ? 'timeout' : String(err.message || err) });
+            });
+        return true;
+    }
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {

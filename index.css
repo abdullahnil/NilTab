@@ -3677,3 +3677,72 @@ body.is-extension .desktop-promo-link {
     background: rgba(255, 255, 255, 0.97);
     color: #0f172a;
 }
+
+/* Settings: Direct Secret iCal Sync UI */
+.ical-add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.ical-name-input {
+    width: 140px !important;
+    flex-shrink: 0;
+}
+
+.ical-url-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.ical-feeds-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ical-feed-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ical-feed-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.ical-feed-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ical-feed-meta {
+    font-size: 0.74rem;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.ical-feed-meta.is-error {
+    color: #ff8a85;
+}
+
+.ical-feed-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.ical-empty-row {
+    padding: 12px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}

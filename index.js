@@ -135,10 +135,22 @@ const i18n = {
         lbl_cal_sync: "Takvim İçe Aktarma (.ics)",
         lbl_cal_help: "Takvim uygulamanızdan dışa aktardığınız .ics dosyasını yükleyin. Dosya yalnızca bu tarayıcıda saklanır.",
         lbl_cal_upload: "ICS Dosyası Yükle",
-        lbl_cal_gcal_title: "Google Takvim Nasıl Aktarılır?",
-        lbl_cal_gcal_step1: "1. Google Takvim'de sağ üstteki ⚙️ simgesinden \"Ayarlar\"ı açıp \"İçe ve dışa aktar\" bölümüne gidin.",
-        lbl_cal_gcal_step2: "2. \"Dışa aktar\" butonuna basın; .ics dosyalarını içeren bir .zip indirilir. Zip dosyasını açın.",
-        lbl_cal_gcal_step3: "3. Yukarıdaki \"ICS Dosyası Yükle\" butonuyla istediğiniz .ics dosyasını seçin.",
+        lbl_cal_gcal_title: "Google Takvim Gizli iCal Adresi Nasıl Alınır?",
+        lbl_cal_gcal_step1: "1. Google Takvim'de sol listeden takviminizin yanındaki ⋮ → \"Ayarlar ve paylaşım\"a girin.",
+        lbl_cal_gcal_step2: "2. Aşağıda \"Takvimi entegre et\" bölümünden \"iCal biçiminde gizli adres\" linkini kopyalayın.",
+        lbl_cal_gcal_step3: "3. Linki yukarıya yapıştırıp \"Ekle\"ye basın (takviminiz gizli kalır, otomatik eşitlenir).",
+        lbl_ical_live_title: "Google Takvim / iCal Canlı Eşitleme",
+        lbl_ical_live_desc: "Takviminizi herkese açık yapmadan \"iCal biçiminde gizli adres\" linkini ekleyin. Link yalnızca tarayıcınızda saklanır ve doğrudan Google'dan çekilir.",
+        lbl_ical_ext_only: "Not: Canlı iCal eşitleme yalnızca Chrome Eklentisi modunda çalışır.",
+        lbl_ical_sync_now: "↻ Eşitle",
+        ph_ical_name: "Takvim adı (ör. Okul)",
+        ph_ical_url: "https://calendar.google.com/calendar/ical/.../basic.ics",
+        lbl_ical_empty: "Henüz bağlı takvim yok.",
+        lbl_ical_syncing: "Eşitleniyor...",
+        lbl_ical_events_count: "etkinlik",
+        lbl_ical_invalid_url: "Geçerli bir http:// veya https:// iCal adresi girin.",
+        lbl_cal_clear_uploaded: "Yüklenenleri Temizle",
+        lbl_cal_cleared: "Yüklenen takvim etkinlikleri temizlendi.",
         lbl_ai_key_title: "Gemini API Anahtarı (API Key)",
         lbl_ai_key_placeholder: "AI cevapları için Gemini API Key girin",
         lbl_ai_key_desc: "API anahtarı girildiğinde asistanınız genel sorulara Gemini üzerinden cevap verebilir. Anahtar girilmezse yalnızca yerel komutları çalıştırır.",
@@ -359,10 +371,22 @@ const i18n = {
         lbl_cal_sync: "Calendar Import (.ics)",
         lbl_cal_help: "Upload an .ics file exported from your calendar app. The file is stored only in this browser.",
         lbl_cal_upload: "Upload ICS File",
-        lbl_cal_gcal_title: "How to Export Google Calendar?",
-        lbl_cal_gcal_step1: "1. In Google Calendar, click the ⚙️ icon at the top right, open 'Settings' and go to 'Import & export'.",
-        lbl_cal_gcal_step2: "2. Click 'Export'; a .zip containing .ics files is downloaded. Extract the zip.",
-        lbl_cal_gcal_step3: "3. Use the 'Upload ICS File' button above to select the .ics file you want.",
+        lbl_cal_gcal_title: "How to Get Your Google Calendar Secret iCal URL",
+        lbl_cal_gcal_step1: "1. In Google Calendar, click ⋮ next to your calendar on the left → 'Settings and sharing'.",
+        lbl_cal_gcal_step2: "2. Scroll to 'Integrate calendar' and copy the 'Secret address in iCal format' link.",
+        lbl_cal_gcal_step3: "3. Paste it above and click Add (your calendar stays private and syncs automatically).",
+        lbl_ical_live_title: "Google Calendar / iCal Live Sync",
+        lbl_ical_live_desc: "Add your 'Secret address in iCal format' without making your calendar public. The URL stays in your browser and fetches directly from Google.",
+        lbl_ical_ext_only: "Note: Live iCal sync is available in the Chrome Extension.",
+        lbl_ical_sync_now: "↻ Sync",
+        ph_ical_name: "Name (e.g. School)",
+        ph_ical_url: "https://calendar.google.com/calendar/ical/.../basic.ics",
+        lbl_ical_empty: "No connected calendars yet.",
+        lbl_ical_syncing: "Syncing...",
+        lbl_ical_events_count: "events",
+        lbl_ical_invalid_url: "Please enter a valid http:// or https:// iCal URL.",
+        lbl_cal_clear_uploaded: "Clear Uploaded",
+        lbl_cal_cleared: "Uploaded calendar events cleared.",
         lbl_ai_key_title: "Gemini API Key",
         lbl_ai_key_placeholder: "Enter Gemini API Key for AI responses",
         lbl_ai_key_desc: "When the API key is entered, your assistant can answer general questions via Gemini. If no key is entered, it only executes local commands.",
@@ -583,10 +607,22 @@ const i18n = {
         lbl_cal_sync: "Kalenderimport (.ics)",
         lbl_cal_help: "Laden Sie eine aus Ihrer Kalender-App exportierte .ics-Datei hoch. Die Datei wird nur in diesem Browser gespeichert.",
         lbl_cal_upload: "ICS-Datei hochladen",
-        lbl_cal_gcal_title: "Wie exportiere ich Google Kalender?",
-        lbl_cal_gcal_step1: "1. Klicken Sie in Google Kalender oben rechts auf ⚙️, öffnen Sie 'Einstellungen' und gehen Sie zu 'Importieren und exportieren'.",
-        lbl_cal_gcal_step2: "2. Klicken Sie auf 'Exportieren'; eine .zip-Datei mit .ics-Dateien wird heruntergeladen. Entpacken Sie sie.",
-        lbl_cal_gcal_step3: "3. Wählen Sie die gewünschte .ics-Datei über die Schaltfläche 'ICS-Datei hochladen' oben aus.",
+        lbl_cal_gcal_title: "Geheime iCal-Adresse von Google Kalender abrufen",
+        lbl_cal_gcal_step1: "1. In Google Kalender links neben Ihrem Kalender auf ⋮ → 'Einstellungen und Freigabe' klicken.",
+        lbl_cal_gcal_step2: "2. Unter 'Kalender integrieren' die 'Privatadresse im iCal-Format' kopieren.",
+        lbl_cal_gcal_step3: "3. Oben einfügen und Hinzufügen klicken (Kalender bleibt privat und synchronisiert automatisch).",
+        lbl_ical_live_title: "Google Kalender / iCal Live-Sync",
+        lbl_ical_live_desc: "Fügen Sie Ihre private iCal-Adresse hinzu, ohne den Kalender öffentlich zu machen. Der Link bleibt lokal im Browser.",
+        lbl_ical_ext_only: "Hinweis: Live-iCal-Sync funktioniert nur in der Chrome-Erweiterung.",
+        lbl_ical_sync_now: "↻ Sync",
+        ph_ical_name: "Name (z. B. Uni)",
+        ph_ical_url: "https://calendar.google.com/calendar/ical/.../basic.ics",
+        lbl_ical_empty: "Noch keine verbundenen Kalender.",
+        lbl_ical_syncing: "Synchronisiere...",
+        lbl_ical_events_count: "Termine",
+        lbl_ical_invalid_url: "Bitte geben Sie eine gültige http://- oder https://-iCal-URL ein.",
+        lbl_cal_clear_uploaded: "Hochgeladene löschen",
+        lbl_cal_cleared: "Hochgeladene Kalendertermine gelöscht.",
         lbl_ai_key_title: "Gemini API-Schlüssel",
         lbl_ai_key_placeholder: "Geben Sie den Gemini API-Schlüssel für KI-Antworten ein",
         lbl_ai_key_desc: "Wenn der API-Schlüssel eingegeben wird, kann Ihr Assistent allgemeine Fragen über Gemini beantworten. Wenn kein Schlüssel eingegeben wird, führt er nur lokale Befehle aus.",
@@ -807,10 +843,22 @@ const i18n = {
         lbl_cal_sync: "Импорт календаря (.ics)",
         lbl_cal_help: "Загрузите файл .ics, экспортированный из вашего календаря. Файл хранится только в этом браузере.",
         lbl_cal_upload: "Загрузить файл ICS",
-        lbl_cal_gcal_title: "Как экспортировать Google Календарь?",
-        lbl_cal_gcal_step1: "1. В Google Календаре нажмите ⚙️ в правом верхнем углу, откройте 'Настройки' и перейдите в 'Импорт и экспорт'.",
-        lbl_cal_gcal_step2: "2. Нажмите 'Экспортировать'; будет загружен .zip с файлами .ics. Распакуйте архив.",
-        lbl_cal_gcal_step3: "3. Выберите нужный файл .ics с помощью кнопки 'Загрузить файл ICS' выше.",
+        lbl_cal_gcal_title: "Как получить секретный iCal-адрес Google Календаря",
+        lbl_cal_gcal_step1: "1. В Google Календаре нажмите ⋮ рядом с календарём слева → 'Настройки и общий доступ'.",
+        lbl_cal_gcal_step2: "2. В разделе 'Интеграция календаря' скопируйте 'Секретный адрес в формате iCal'.",
+        lbl_cal_gcal_step3: "3. Вставьте ссылку выше и нажмите 'Добавить' (календарь останется приватным).",
+        lbl_ical_live_title: "Google Календарь / iCal синхронизация",
+        lbl_ical_live_desc: "Добавьте секретный iCal-адрес без публикации календаря. Ссылка хранится только в браузере и загружается напрямую.",
+        lbl_ical_ext_only: "Примечание: живая синхронизация iCal работает только в расширении Chrome.",
+        lbl_ical_sync_now: "↻ Обновить",
+        ph_ical_name: "Название (напр. Учёба)",
+        ph_ical_url: "https://calendar.google.com/calendar/ical/.../basic.ics",
+        lbl_ical_empty: "Подключённых календарей пока нет.",
+        lbl_ical_syncing: "Синхронизация...",
+        lbl_ical_events_count: "событий",
+        lbl_ical_invalid_url: "Введите корректный http:// или https:// адрес iCal.",
+        lbl_cal_clear_uploaded: "Очистить загруженные",
+        lbl_cal_cleared: "Загруженные события удалены.",
         lbl_ai_key_title: "Ключ Gemini API",
         lbl_ai_key_placeholder: "Введите ключ Gemini API для ответов ИИ",
         lbl_ai_key_desc: "При указании ключа API ассистент сможет отвечать на общие вопросы через Gemini. Без ключа будут выполняться только локальные команды.",
@@ -1031,10 +1079,22 @@ const i18n = {
         lbl_cal_sync: "Увоз на календар (.ics)",
         lbl_cal_help: "Прикачете .ics датотека извезена од вашата апликација за календар. Датотеката се чува само во овој прелистувач.",
         lbl_cal_upload: "Прикачи ICS датотека",
-        lbl_cal_gcal_title: "Како да извезете Google Календар?",
-        lbl_cal_gcal_step1: "1. Во Google Календар кликнете на ⚙️ горе десно, отворете 'Поставки' и одете на 'Увоз и извоз'.",
-        lbl_cal_gcal_step2: "2. Кликнете 'Извези'; ќе се преземе .zip со .ics датотеки. Распакувајте ја.",
-        lbl_cal_gcal_step3: "3. Изберете ја саканата .ics датотека со копчето 'Прикачи ICS датотека' погоре.",
+        lbl_cal_gcal_title: "Како да добиете тајна iCal адреса од Google Календар",
+        lbl_cal_gcal_step1: "1. Во Google Календар кликнете ⋮ покрај вашиот календар лево → 'Поставки и споделување'.",
+        lbl_cal_gcal_step2: "2. Во 'Интегрирај календар' копирајте ја 'Тајната адреса во iCal формат'.",
+        lbl_cal_gcal_step3: "3. Залепете ја горе и кликнете Додај (календарот останува приватен и се освежува автоматски).",
+        lbl_ical_live_title: "Google Календар / iCal синхронизација",
+        lbl_ical_live_desc: "Додадете тајна iCal адреса без да го правите календарот јавен. Врската останува локално во прелистувачот.",
+        lbl_ical_ext_only: "Забелешка: Жива iCal синхронизација работи само во Chrome екстензијата.",
+        lbl_ical_sync_now: "↻ Освежи",
+        ph_ical_name: "Име (пр. Факултет)",
+        ph_ical_url: "https://calendar.google.com/calendar/ical/.../basic.ics",
+        lbl_ical_empty: "Сè уште нема поврзани календари.",
+        lbl_ical_syncing: "Синхронизација...",
+        lbl_ical_events_count: "настани",
+        lbl_ical_invalid_url: "Внесете валидна http:// или https:// iCal адреса.",
+        lbl_cal_clear_uploaded: "Исчисти качени",
+        lbl_cal_cleared: "Качените настани се исчистени.",
         lbl_ai_key_title: "Клуч за Gemini API",
         lbl_ai_key_placeholder: "Внесете Gemini API клуч за одговори од ВЕ",
         lbl_ai_key_desc: "Кога е внесен API клучот, вашиот асистент може да одговара на општи прашања преку Gemini. Ако не е внесен клуч, извршува само локални команди.",
@@ -1265,6 +1325,7 @@ async function loadSettingsAndInit() {
         "calendar_local_events": [
             { "summary": "Örnek Etkinlik", "start": "2026-08-06T19:00:00", "end": "2026-08-06T20:00:00", "source": "Local" }
         ],
+        "calendar_ical_feeds": [],
         "shortcuts": [
             { "name": "YouTube", "url": "https://youtube.com", "icon": "📺" },
             { "name": "Google", "url": "https://google.com", "icon": "🔍" }
@@ -2528,18 +2589,193 @@ function initShortcuts() {
 }
 
 // --- Calendar Widget ---
-async function initCalendar() {
-    // Web mode: combine local events + uploaded web events
+const ICAL_SYNC_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+let icalSyncInFlight = false;
+
+async function initCalendar(forceIcalSync = false) {
+    // Combine local events + uploaded .ics events + cached live iCal feed events
     calendarEvents = [...(appSettings.calendar_local_events || [])];
     const storedWebEvents = localStorage.getItem('niltab_web_events') || localStorage.getItem('nilsaver_web_events');
     if (storedWebEvents) {
         try {
             const parsed = JSON.parse(storedWebEvents);
-            calendarEvents.push(...parsed);
+            if (Array.isArray(parsed)) calendarEvents.push(...parsed);
         } catch (e) { }
     }
+
+    const feeds = Array.isArray(appSettings.calendar_ical_feeds) ? appSettings.calendar_ical_feeds : [];
+    feeds.forEach((feed) => {
+        if (!feed || !feed.id) return;
+        const raw = localStorage.getItem(`niltab_ical_cache_${feed.id}`);
+        if (raw) {
+            try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) calendarEvents.push(...parsed);
+            } catch (e) { }
+        }
+    });
+
     renderCalendarGrid();
     renderUpcomingEvents();
+
+    // Auto-sync live Secret iCal feeds in Chrome Extension mode if stale (>15 min)
+    if (IS_EXTENSION && feeds.length > 0 && !icalSyncInFlight) {
+        const now = Date.now();
+        const needsSync = forceIcalSync || feeds.some((f) => !f.lastSync || (now - f.lastSync) >= ICAL_SYNC_INTERVAL_MS);
+        if (needsSync) {
+            syncAllIcalFeeds(forceIcalSync);
+        }
+    }
+}
+
+function fetchIcalViaExtension(url) {
+    return new Promise((resolve) => {
+        if (!IS_EXTENSION) {
+            resolve({ ok: false, error: 'extension_required' });
+            return;
+        }
+        try {
+            chrome.runtime.sendMessage({ type: 'NILTAB_FETCH_ICAL', url }, (res) => {
+                if (chrome.runtime.lastError) {
+                    resolve({ ok: false, error: chrome.runtime.lastError.message });
+                    return;
+                }
+                resolve(res || { ok: false, error: 'no_response' });
+            });
+        } catch (err) {
+            resolve({ ok: false, error: String(err) });
+        }
+    });
+}
+
+async function syncSingleIcalFeed(feed) {
+    if (!feed || !feed.url) return false;
+    const res = await fetchIcalViaExtension(feed.url);
+    if (res && res.ok && res.text) {
+        const parsed = parseIcsContentJS(res.text, feed.name || 'Google Calendar');
+        localStorage.setItem(`niltab_ical_cache_${feed.id}`, JSON.stringify(parsed));
+        feed.lastSync = Date.now();
+        feed.count = parsed.length;
+        feed.error = '';
+        return true;
+    } else {
+        feed.error = (res && res.error) ? String(res.error) : 'sync_failed';
+        return false;
+    }
+}
+
+async function syncAllIcalFeeds(force = false) {
+    const feeds = Array.isArray(appSettings.calendar_ical_feeds) ? appSettings.calendar_ical_feeds : [];
+    if (!IS_EXTENSION || feeds.length === 0 || icalSyncInFlight) return;
+    icalSyncInFlight = true;
+
+    const feedback = document.getElementById('ical-sync-feedback');
+    if (feedback && force) {
+        feedback.style.color = 'var(--color-text-muted)';
+        feedback.textContent = T().lbl_ical_syncing;
+    }
+
+    const now = Date.now();
+    let anyUpdated = false;
+    for (const feed of feeds) {
+        if (force || !feed.lastSync || (now - feed.lastSync) >= ICAL_SYNC_INTERVAL_MS) {
+            const ok = await syncSingleIcalFeed(feed);
+            if (ok) anyUpdated = true;
+        }
+    }
+
+    icalSyncInFlight = false;
+    saveSettingsQuietly();
+    renderSettingsIcalFeeds();
+
+    if (feedback && force) {
+        feedback.textContent = '';
+    }
+    if (anyUpdated) {
+        initCalendar(false);
+    }
+}
+
+function renderSettingsIcalFeeds() {
+    const listEl = document.getElementById('ical-feeds-list');
+    const hintEl = document.getElementById('ical-ext-only-hint');
+    if (!listEl) return;
+
+    if (hintEl) hintEl.classList.toggle('hidden', IS_EXTENSION);
+
+    const t = T();
+    const feeds = Array.isArray(appSettings.calendar_ical_feeds) ? appSettings.calendar_ical_feeds : [];
+    listEl.innerHTML = '';
+
+    if (feeds.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'ical-empty-row';
+        empty.textContent = t.lbl_ical_empty;
+        listEl.appendChild(empty);
+        return;
+    }
+
+    feeds.forEach((feed) => {
+        const row = document.createElement('div');
+        row.className = 'ical-feed-item';
+
+        const info = document.createElement('div');
+        info.className = 'ical-feed-info';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'ical-feed-name';
+        nameEl.textContent = feed.name || 'iCal';
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'ical-feed-meta' + (feed.error ? ' is-error' : '');
+        if (feed.error) {
+            metaEl.textContent = `⚠ ${feed.error}`;
+        } else if (feed.lastSync) {
+            const timeStr = new Date(feed.lastSync).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            metaEl.textContent = `${feed.count || 0} ${t.lbl_ical_events_count} · ${timeStr}`;
+        } else {
+            metaEl.textContent = t.lbl_ical_syncing;
+        }
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+
+        const acts = document.createElement('div');
+        acts.className = 'ical-feed-actions';
+
+        const syncBtn = document.createElement('button');
+        syncBtn.type = 'button';
+        syncBtn.className = 'tab-row-btn';
+        syncBtn.textContent = '↻';
+        syncBtn.title = t.lbl_ical_sync_now;
+        syncBtn.addEventListener('click', async () => {
+            syncBtn.disabled = true;
+            await syncSingleIcalFeed(feed);
+            saveSettingsQuietly();
+            renderSettingsIcalFeeds();
+            initCalendar(false);
+            syncBtn.disabled = false;
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-row-btn';
+        delBtn.textContent = '🗑️';
+        delBtn.addEventListener('click', () => {
+            appSettings.calendar_ical_feeds = (appSettings.calendar_ical_feeds || []).filter((f) => f.id !== feed.id);
+            localStorage.removeItem(`niltab_ical_cache_${feed.id}`);
+            saveSettingsQuietly();
+            renderSettingsIcalFeeds();
+            initCalendar(false);
+        });
+
+        acts.appendChild(syncBtn);
+        acts.appendChild(delBtn);
+
+        row.appendChild(info);
+        row.appendChild(acts);
+        listEl.appendChild(row);
+    });
 }
 
 function renderCalendarGrid() {
@@ -3278,6 +3514,7 @@ function openSettingsModal() {
 
     renderSettingsShortcutsTable();
     renderSettingsCustomTabs();
+    renderSettingsIcalFeeds();
     renderBackgroundPresets();
 }
 
@@ -3666,6 +3903,85 @@ function setupEventListeners() {
         input.click();
     });
 
+    const clearIcsBtn = document.getElementById('btn-clear-ics-web');
+    if (clearIcsBtn) {
+        clearIcsBtn.addEventListener('click', () => {
+            localStorage.removeItem('niltab_web_events');
+            localStorage.removeItem('nilsaver_web_events');
+            initCalendar(false);
+            alert(T().lbl_cal_cleared);
+        });
+    }
+
+    const addIcalBtn = document.getElementById('btn-ical-add');
+    if (addIcalBtn) {
+        addIcalBtn.addEventListener('click', async () => {
+            const nameInput = document.getElementById('input-ical-name');
+            const urlInput = document.getElementById('input-ical-url');
+            const feedback = document.getElementById('ical-sync-feedback');
+            const t = T();
+
+            const validUrl = safeHttpUrl(urlInput ? urlInput.value.trim() : '');
+            if (!validUrl) {
+                if (feedback) {
+                    feedback.style.color = '#ff8a85';
+                    feedback.textContent = t.lbl_ical_invalid_url;
+                }
+                return;
+            }
+            if (!IS_EXTENSION) {
+                if (feedback) {
+                    feedback.style.color = '#ff8a85';
+                    feedback.textContent = t.lbl_ical_ext_only;
+                }
+                return;
+            }
+
+            const name = (nameInput && nameInput.value.trim()) || 'Google Calendar';
+            if (!Array.isArray(appSettings.calendar_ical_feeds)) {
+                appSettings.calendar_ical_feeds = [];
+            }
+            const feed = {
+                id: `ical_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+                name,
+                url: validUrl,
+                lastSync: 0,
+                count: 0,
+                error: ''
+            };
+            appSettings.calendar_ical_feeds.push(feed);
+            if (nameInput) nameInput.value = '';
+            if (urlInput) urlInput.value = '';
+
+            if (feedback) {
+                feedback.style.color = 'var(--color-text-muted)';
+                feedback.textContent = t.lbl_ical_syncing;
+            }
+            addIcalBtn.disabled = true;
+            const ok = await syncSingleIcalFeed(feed);
+            addIcalBtn.disabled = false;
+
+            saveSettingsQuietly();
+            renderSettingsIcalFeeds();
+            initCalendar(false);
+
+            if (feedback) {
+                if (ok) {
+                    feedback.style.color = 'var(--color-success)';
+                    feedback.textContent = `${feed.count} ${t.lbl_ical_events_count}`;
+                } else {
+                    feedback.style.color = '#ff8a85';
+                    feedback.textContent = `⚠ ${feed.error}`;
+                }
+            }
+        });
+    }
+
+    const syncAllIcalBtn = document.getElementById('btn-ical-sync-all');
+    if (syncAllIcalBtn) {
+        syncAllIcalBtn.addEventListener('click', () => syncAllIcalFeeds(true));
+    }
+
     // Add Shortcut row in settings editor
     document.getElementById('btn-editor-add-shortcut').addEventListener('click', () => {
         if (!appSettings.shortcuts) appSettings.shortcuts = [];
@@ -3913,47 +4229,226 @@ function syncExtensionStorage() {
     });
 }
 
-// Client-side ICS parsing for Web Mode
+// RFC 5545 ICS parser with line unfolding, UTC/TZID local conversion, and RRULE expansion
 function parseIcsContentJS(content, sourceName) {
     const events = [];
-    const rawEvents = content.split('BEGIN:VEVENT');
-    for (let i = 1; i < rawEvents.length; i++) {
-        const lines = rawEvents[i].split('\n');
-        const eDict = { source: sourceName };
-        for (let line of lines) {
-            line = line.trim();
-            if (line.includes(':')) {
-                const idx = line.indexOf(':');
-                const k = line.substring(0, idx).split(';')[0].toUpperCase();
-                const v = line.substring(idx + 1);
-                if (k === 'DTSTART') eDict.start = formatIcsDateJS(v);
-                else if (k === 'DTEND') eDict.end = formatIcsDateJS(v);
-                else if (k === 'SUMMARY') eDict.summary = v.replace(/\\,/g, ',').replace(/\\;/g, ';');
-                else if (k === 'DESCRIPTION') eDict.description = v.replace(/\\n/g, '\n').replace(/\\,/g, ',');
+    // Unfold RFC 5545 folded lines (CRLF/LF followed by space or tab)
+    const unfolded = String(content || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').replace(/\r\n/g, '\n');
+    const rawBlocks = unfolded.split('BEGIN:VEVENT');
+
+    const now = new Date();
+    const windowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30, 0, 0, 0);
+    const windowEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 120, 23, 59, 59);
+
+    for (let i = 1; i < rawBlocks.length; i++) {
+        const block = rawBlocks[i].split('END:VEVENT')[0];
+        const lines = block.split('\n');
+        let summary = '';
+        let description = '';
+        let status = '';
+        let dtStart = null;
+        let dtEnd = null;
+        let rruleStr = '';
+        const exdates = new Set();
+
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            const colonIdx = line.indexOf(':');
+            if (colonIdx <= 0) continue;
+
+            const left = line.substring(0, colonIdx);
+            const val = line.substring(colonIdx + 1);
+            const parts = left.split(';');
+            const prop = parts[0].toUpperCase();
+            let tzid = null;
+            for (let p = 1; p < parts.length; p++) {
+                const kv = parts[p].split('=');
+                if (kv[0] && kv[0].toUpperCase() === 'TZID' && kv[1]) {
+                    tzid = kv[1].replace(/^"|"$/g, '');
+                }
+            }
+
+            if (prop === 'DTSTART') dtStart = parseIcsDateToLocal(val, tzid);
+            else if (prop === 'DTEND') dtEnd = parseIcsDateToLocal(val, tzid);
+            else if (prop === 'SUMMARY') summary = unescapeIcsText(val);
+            else if (prop === 'DESCRIPTION') description = unescapeIcsText(val);
+            else if (prop === 'STATUS') status = val.toUpperCase();
+            else if (prop === 'RRULE') rruleStr = val;
+            else if (prop === 'EXDATE') {
+                val.split(',').forEach((item) => {
+                    const ex = parseIcsDateToLocal(item.trim(), tzid);
+                    if (ex) exdates.add(formatLocalIsoDateOnly(ex));
+                });
             }
         }
-        if (eDict.summary && eDict.start) {
-            events.push(eDict);
+
+        if (!summary || !dtStart || status === 'CANCELLED') continue;
+
+        const durationMs = (dtEnd && dtEnd.getTime() > dtStart.getTime())
+            ? (dtEnd.getTime() - dtStart.getTime())
+            : 3600000;
+
+        if (rruleStr) {
+            const occurrences = expandIcsRrule(dtStart, rruleStr, windowStart, windowEnd, exdates);
+            occurrences.forEach((occStart) => {
+                const occEnd = new Date(occStart.getTime() + durationMs);
+                events.push({
+                    summary,
+                    description,
+                    start: formatDateToLocalIso(occStart),
+                    end: formatDateToLocalIso(occEnd),
+                    source: sourceName
+                });
+            });
+        } else if (dtStart >= windowStart && dtStart <= windowEnd) {
+            events.push({
+                summary,
+                description,
+                start: formatDateToLocalIso(dtStart),
+                end: formatDateToLocalIso(dtEnd || new Date(dtStart.getTime() + durationMs)),
+                source: sourceName
+            });
         }
     }
     return events;
 }
 
-function formatIcsDateJS(rawVal) {
-    rawVal = rawVal.trim();
-    if (rawVal.length >= 8) {
-        const year = rawVal.substring(0, 4);
-        const month = rawVal.substring(4, 6);
-        const day = rawVal.substring(6, 8);
-        if (rawVal.includes('T') && rawVal.length >= 15) {
-            const hour = rawVal.substring(9, 11);
-            const minute = rawVal.substring(11, 13);
-            const second = rawVal.substring(13, 15);
-            return `${year}-${month}-${day}T${hour}:${minute}:${second}`;
-        }
-        return `${year}-${month}-${day}T00:00:00`;
+function unescapeIcsText(text) {
+    return String(text || '')
+        .replace(/\\n/gi, '\n')
+        .replace(/\\,/g, ',')
+        .replace(/\\;/g, ';')
+        .replace(/\\\\/g, '\\');
+}
+
+function formatDateToLocalIso(d) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function formatLocalIsoDateOnly(d) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function parseIcsDateToLocal(rawVal, tzid) {
+    const v = String(rawVal || '').trim();
+    if (v.length < 8) return null;
+    const year = parseInt(v.substring(0, 4), 10);
+    const month = parseInt(v.substring(4, 6), 10) - 1;
+    const day = parseInt(v.substring(6, 8), 10);
+    if (Number.isNaN(year) || Number.isNaN(month) || Number.isNaN(day)) return null;
+
+    if (!v.includes('T') || v.length < 15) {
+        return new Date(year, month, day, 0, 0, 0);
     }
-    return rawVal;
+
+    const hour = parseInt(v.substring(9, 11), 10) || 0;
+    const minute = parseInt(v.substring(11, 13), 10) || 0;
+    const second = parseInt(v.substring(13, 15), 10) || 0;
+
+    if (v.endsWith('Z')) {
+        return new Date(Date.UTC(year, month, day, hour, minute, second));
+    }
+
+    if (tzid) {
+        try {
+            // Convert wall-clock time in IANA tzid to exact UTC instant -> local Date
+            const guessUtc = new Date(Date.UTC(year, month, day, hour, minute, second));
+            const parts = new Intl.DateTimeFormat('en-US', {
+                timeZone: tzid,
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit',
+                hour12: false
+            }).formatToParts(guessUtc);
+            const map = {};
+            parts.forEach((p) => { map[p.type] = p.value; });
+            const asTzUtc = Date.UTC(
+                parseInt(map.year, 10),
+                parseInt(map.month, 10) - 1,
+                parseInt(map.day, 10),
+                parseInt(map.hour === '24' ? '0' : map.hour, 10),
+                parseInt(map.minute, 10),
+                parseInt(map.second, 10)
+            );
+            const offsetMs = asTzUtc - guessUtc.getTime();
+            return new Date(guessUtc.getTime() - offsetMs);
+        } catch (e) {
+            // Fallback to local wall-clock if unknown TZID
+        }
+    }
+
+    return new Date(year, month, day, hour, minute, second);
+}
+
+function expandIcsRrule(dtStart, rruleStr, windowStart, windowEnd, exdates) {
+    const rule = {};
+    rruleStr.split(';').forEach((part) => {
+        const [k, v] = part.split('=');
+        if (k && v) rule[k.toUpperCase()] = v.toUpperCase();
+    });
+
+    const freq = rule.FREQ;
+    if (!freq) return [dtStart];
+    const interval = Math.max(1, parseInt(rule.INTERVAL || '1', 10) || 1);
+    const countLimit = rule.COUNT ? parseInt(rule.COUNT, 10) : Infinity;
+    const untilDate = rule.UNTIL ? parseIcsDateToLocal(rule.UNTIL, null) : null;
+    const hardEnd = (untilDate && untilDate < windowEnd) ? untilDate : windowEnd;
+
+    const results = [];
+    const MAX_ITER = 600;
+    let totalGenerated = 0;
+
+    const pushIfValid = (candidate) => {
+        if (candidate < dtStart) return;
+        if (candidate > hardEnd) return;
+        totalGenerated++;
+        if (totalGenerated > countLimit) return;
+        if (candidate >= windowStart && !exdates.has(formatLocalIsoDateOnly(candidate))) {
+            results.push(candidate);
+        }
+    };
+
+    const dayMap = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
+
+    if (freq === 'WEEKLY' && rule.BYDAY) {
+        const targetDays = rule.BYDAY.split(',')
+            .map((d) => dayMap[d.slice(-2)])
+            .filter((d) => d !== undefined)
+            .sort((a, b) => a - b);
+
+        if (targetDays.length > 0) {
+            const weekCursor = new Date(dtStart);
+            weekCursor.setDate(weekCursor.getDate() - weekCursor.getDay()); // Sunday of start week
+            for (let w = 0; w < MAX_ITER && weekCursor <= hardEnd && totalGenerated < countLimit; w++) {
+                for (const dow of targetDays) {
+                    const cand = new Date(
+                        weekCursor.getFullYear(),
+                        weekCursor.getMonth(),
+                        weekCursor.getDate() + dow,
+                        dtStart.getHours(),
+                        dtStart.getMinutes(),
+                        dtStart.getSeconds()
+                    );
+                    pushIfValid(cand);
+                }
+                weekCursor.setDate(weekCursor.getDate() + 7 * interval);
+            }
+            return results;
+        }
+    }
+
+    const cursor = new Date(dtStart);
+    for (let i = 0; i < MAX_ITER && cursor <= hardEnd && totalGenerated < countLimit; i++) {
+        pushIfValid(new Date(cursor));
+        if (freq === 'DAILY') cursor.setDate(cursor.getDate() + interval);
+        else if (freq === 'WEEKLY') cursor.setDate(cursor.getDate() + 7 * interval);
+        else if (freq === 'MONTHLY') cursor.setMonth(cursor.getMonth() + interval);
+        else if (freq === 'YEARLY') cursor.setFullYear(cursor.getFullYear() + interval);
+        else break;
+    }
+
+    return results;
 }
 
 // --- Search Bar Widget ---

@@ -870,25 +870,48 @@
 
                     <!-- 6. Calendar Tab -->
                     <div id="tab-calendar" class="tab-pane">
+                        <!-- Direct Extension Secret iCal Sync -->
+                        <div class="settings-section" id="ical-sync-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="lbl_ical_live_title">Google Takvim / iCal Canlı Eşitleme</h3>
+                                <button type="button" id="btn-ical-sync-all" class="action-btn btn-sm" data-i18n="lbl_ical_sync_now">↻ Eşitle</button>
+                            </div>
+                            <div class="setting-block">
+                                <p class="help-text" data-i18n="lbl_ical_live_desc">Takviminizi herkese açık yapmadan "iCal biçiminde gizli adres" linkini ekleyin. Link yalnızca tarayıcınızda saklanır ve doğrudan Google'dan çekilir.</p>
+                                <p id="ical-ext-only-hint" class="help-text hidden" data-i18n="lbl_ical_ext_only" style="color: var(--color-accent); margin-top: 6px;">
+                                    Not: Canlı iCal eşitleme yalnızca Chrome Eklentisi modunda çalışır.
+                                </p>
+                                <div class="ical-add-row">
+                                    <input type="text" id="input-ical-name" class="ical-name-input" data-i18n-placeholder="ph_ical_name" placeholder="Takvim adı (ör. Okul)">
+                                    <input type="text" id="input-ical-url" class="ical-url-input" data-i18n-placeholder="ph_ical_url" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics">
+                                    <button type="button" id="btn-ical-add" class="action-btn success btn-sm" data-i18n="lbl_add_btn">Ekle</button>
+                                </div>
+                                <span id="ical-sync-feedback" class="help-text"></span>
+                            </div>
+                            <div id="ical-feeds-list" class="ical-feeds-list"></div>
+                        </div>
+
+                        <div class="settings-info-card">
+                            <h4 id="lbl_cal_gcal_title" data-i18n="lbl_cal_gcal_title">Google Takvim Gizli iCal Adresi Nasıl Alınır?</h4>
+                            <ul class="settings-guide-list">
+                                <li id="lbl_cal_gcal_step1" data-i18n="lbl_cal_gcal_step1">1. Google Takvim'de sol listeden takviminizin yanındaki ⋮ → "Ayarlar ve paylaşım"a girin.</li>
+                                <li id="lbl_cal_gcal_step2" data-i18n="lbl_cal_gcal_step2">2. Aşağıda "Takvimi entegre et" bölümünden "iCal biçiminde gizli adres" linkini kopyalayın.</li>
+                                <li id="lbl_cal_gcal_step3" data-i18n="lbl_cal_gcal_step3">3. Linki yukarıya yapıştırıp "Ekle"ye basın (takviminiz gizli kalır, otomatik eşitlenir).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Manual Local .ics Upload Fallback -->
                         <div class="settings-section">
                             <div class="settings-section-head">
-                                <h3 data-i18n="lbl_cal_sync">Takvim İçe Aktarma (.ics)</h3>
+                                <h3 data-i18n="lbl_cal_sync">Yerel Dosya İçe Aktarma (.ics)</h3>
                             </div>
                             <div class="setting-block">
                                 <p class="help-text" data-i18n="lbl_cal_help">Takvim uygulamanızdan dışa aktardığınız .ics dosyasını yükleyin. Dosya yalnızca bu tarayıcıda saklanır.</p>
                                 <div class="flex-row" style="margin-top: 12px;">
                                     <button type="button" id="btn-upload-ics-web" class="action-btn info" data-i18n="lbl_cal_upload">ICS Dosyası Yükle</button>
+                                    <button type="button" id="btn-clear-ics-web" class="action-btn btn-ghost" data-i18n="lbl_cal_clear_uploaded">Yüklenenleri Temizle</button>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="settings-info-card">
-                            <h4 id="lbl_cal_gcal_title" data-i18n="lbl_cal_gcal_title">Google Takvim Nasıl Aktarılır?</h4>
-                            <ul class="settings-guide-list">
-                                <li id="lbl_cal_gcal_step1" data-i18n="lbl_cal_gcal_step1">1. Google Takvim'de sağ üstteki ⚙️ simgesinden "Ayarlar"ı açıp "İçe ve dışa aktar" bölümüne gidin.</li>
-                                <li id="lbl_cal_gcal_step2" data-i18n="lbl_cal_gcal_step2">2. "Dışa aktar" butonuna basın; .ics dosyalarını içeren bir .zip indirilir. Zip dosyasını açın.</li>
-                                <li id="lbl_cal_gcal_step3" data-i18n="lbl_cal_gcal_step3">3. Yukarıdaki "ICS Dosyası Yükle" butonuyla istediğiniz .ics dosyasını seçin.</li>
-                            </ul>
                         </div>
                     </div>
 
