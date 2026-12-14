@@ -51,8 +51,8 @@ Başka bir web sitesini (ör. paylaşılmış bir Claude Artifact, Notion sayfas
 
 1. Depoyu klonlayın veya ZIP olarak indirin:
    ```bash
-   git clone https://github.com/abdullahnil/NilTab-Web.git
-   cd NilTab-Web
+   git clone https://github.com/abdullahnil/NilTab.git
+   cd NilTab
    ```
 2. Tarayıcınızda `chrome://extensions` (Brave için `brave://extensions`) adresini açın.
 3. Sağ üstten **Geliştirici modu (Developer mode)** seçeneğini açın.
