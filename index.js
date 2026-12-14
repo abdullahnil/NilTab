@@ -2237,19 +2237,28 @@ function applyTranslations() {
     const brushLbl = document.getElementById('brush-size-lbl');
     if (brushLbl) brushLbl.textContent = `${t.lbl_tb_brush}:`;
 
-    // Settings navigation links
-    const tabGen = document.querySelector('[data-tab="tab-general"]');
-    if (tabGen) tabGen.textContent = t.tab_general;
-    const tabCustom = document.querySelector('[data-tab="tab-custom-tabs"]');
-    if (tabCustom) tabCustom.textContent = t.tab_custom_tabs;
-    const tabWid = document.querySelector('[data-tab="tab-widgets"]');
-    if (tabWid) tabWid.textContent = t.tab_widgets;
-    const tabSho = document.querySelector('[data-tab="tab-shortcuts"]');
-    if (tabSho) tabSho.textContent = t.tab_shortcuts;
-    const tabCal = document.querySelector('[data-tab="tab-calendar"]');
-    if (tabCal) tabCal.textContent = t.tab_calendar;
-    const tabAi = document.querySelector('[data-tab="tab-ai"]');
-    if (tabAi) tabAi.textContent = t.tab_ai;
+    // Settings navigation links (preserve SVG icons inside .tab-btn)
+    const setTabLabel = (tabId, text) => {
+        const btn = document.querySelector(`[data-tab="${tabId}"]`);
+        if (!btn || !text) return;
+        const lbl = btn.querySelector('.tab-btn-label');
+        if (lbl) lbl.textContent = text;
+        else btn.textContent = text;
+    };
+    setTabLabel('tab-general', t.tab_general);
+    setTabLabel('tab-custom-tabs', t.tab_custom_tabs);
+    setTabLabel('tab-bg', t.tab_bg);
+    setTabLabel('tab-widgets', t.tab_widgets);
+    setTabLabel('tab-shortcuts', t.tab_shortcuts);
+    setTabLabel('tab-calendar', t.tab_calendar);
+    setTabLabel('tab-ai', t.tab_ai);
+
+    const activeSettingsBtn = document.querySelector('.settings-tabs .tab-btn.active');
+    const activeSettingsTitle = document.getElementById('settings-active-title');
+    if (activeSettingsBtn && activeSettingsTitle) {
+        const lbl = activeSettingsBtn.querySelector('.tab-btn-label');
+        activeSettingsTitle.textContent = lbl ? lbl.textContent : activeSettingsBtn.textContent;
+    }
 
     // Focus info
     const focusInst = document.querySelector('.focus-instructions');
@@ -3460,13 +3469,20 @@ function setupEventListeners() {
 
     // Settings Modal Tab Navigation
     document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
 
-            e.target.classList.add('active');
-            const tabId = e.target.getAttribute('data-tab');
-            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+            const tabId = btn.getAttribute('data-tab');
+            const pane = document.getElementById(tabId);
+            if (pane) pane.classList.add('active');
+
+            const titleEl = document.getElementById('settings-active-title');
+            if (titleEl) {
+                const lbl = btn.querySelector('.tab-btn-label');
+                titleEl.textContent = lbl ? lbl.textContent : btn.textContent;
+            }
         });
     });
 

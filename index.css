@@ -1102,232 +1102,521 @@ input[type="range"] {
 
 /* Settings Overlay */
 #settings-overlay {
-    background-color: rgba(5, 5, 8, 0.4);
-    backdrop-filter: blur(10px);
+    background-color: rgba(4, 6, 12, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     justify-content: center;
     align-items: center;
     z-index: 1000;
 }
 
+/* Shared dialog shell (also used by Weather Forecast modal) */
 .settings-dialog {
-    width: 800px;
-    height: 570px;
-    max-height: 90vh;
+    width: min(860px, 94vw);
+    max-height: 88vh;
     display: flex;
     flex-direction: column;
-    border-radius: 24px;
+    border-radius: 18px;
     overflow: hidden;
-    background: rgba(14, 16, 26, 0.95);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    background: rgba(12, 15, 24, 0.96);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.settings-header {
-    padding: 20px 25px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+/* v2 Redesigned Two-Column Settings Window */
+#settings-overlay .settings-dialog {
+    width: min(920px, 94vw);
+    height: min(650px, 88vh);
+    flex-direction: row;
+}
+
+.settings-sidebar {
+    width: 222px;
+    flex-shrink: 0;
+    background: rgba(7, 10, 18, 0.78);
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    padding: 18px 12px;
+    gap: 16px;
+}
+
+.settings-brand {
+    display: flex;
     align-items: center;
+    gap: 10px;
+    padding: 4px 10px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.settings-header h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
+.settings-brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    object-fit: cover;
 }
 
-.settings-close-x {
-    background: transparent;
-    border: none;
-    color: var(--color-text-muted);
-    font-size: 1.8rem;
-    cursor: pointer;
-    transition: color 0.15s ease;
-}
-
-.settings-close-x:hover {
-    color: var(--color-alert);
-}
-
-.settings-body {
-    flex-grow: 1;
+.settings-brand-meta {
     display: flex;
-    overflow: hidden;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.settings-brand-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+}
+
+.settings-brand-ver {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border: 1px solid var(--color-accent-border);
+    padding: 1px 6px;
+    border-radius: 99px;
 }
 
 .settings-tabs {
-    width: 180px;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    padding: 15px 10px;
-    gap: 6px;
+    gap: 4px;
     overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.settings-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .tab-btn {
-    background: transparent;
-    border: none;
-    color: var(--color-text-muted);
-    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
     border-radius: 10px;
-    cursor: pointer;
-    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-text-muted);
     font-family: var(--font-primary);
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 500;
-    transition: all 0.2s ease;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.tab-nav-ico {
+    flex-shrink: 0;
+    opacity: 0.72;
+    transition: opacity 0.16s ease, color 0.16s ease;
 }
 
 .tab-btn:hover {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--color-text-main);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+.tab-btn:hover .tab-nav-ico {
+    opacity: 1;
 }
 
 .tab-btn.active {
-    background: var(--color-accent);
-    color: #000000;
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.tab-btn.active .tab-nav-ico {
+    color: var(--color-accent);
+    opacity: 1;
+}
+
+.settings-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.settings-header {
+    padding: 16px 26px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.settings-header h2 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.settings-close-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text-muted);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.settings-close-x:hover {
+    background: rgba(255, 94, 87, 0.16);
+    border-color: rgba(255, 94, 87, 0.35);
+    color: #ff8a85;
 }
 
 .settings-tab-content {
-    flex-grow: 1;
-    padding: 25px;
+    flex: 1;
+    padding: 22px 26px;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .tab-pane {
     display: none;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .tab-pane.active {
-    display: block;
+    display: flex;
 }
 
-.tab-pane h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin-bottom: 18px;
+.settings-lead {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* Grouped Settings Section Cards */
+.settings-section {
+    background: rgba(255, 255, 255, 0.028);
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.settings-section-head {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+    background: rgba(255, 255, 255, 0.018);
 }
 
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.92);
-    margin-bottom: 8px;
+.settings-section-head h3,
+.tab-pane h3 {
+    font-size: 0.82rem;
     font-weight: 600;
-    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-text-muted);
+    margin: 0;
 }
 
-.form-group input[type="text"],
-.form-group input[type="password"],
-.forecast-location-section input {
-    width: 100%;
-    background: #151828;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    padding: 11px 14px;
-    color: #ffffff;
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    outline: none;
-    transition: all 0.2s ease;
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
 }
 
-.form-group select {
-    width: 100%;
-    background-color: #151828;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    padding: 11px 42px 11px 14px;
-    color: #ffffff !important;
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
+.setting-row:last-child,
+.setting-block:last-child {
+    border-bottom: none;
+}
+
+.setting-row-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.setting-row-info label,
+.setting-block-label {
+    display: block;
+    font-size: 0.88rem;
     font-weight: 500;
-    outline: none;
+    color: rgba(255, 255, 255, 0.94);
+    margin-bottom: 0;
+}
+
+.setting-row-control {
+    width: 240px;
+    flex-shrink: 0;
+}
+
+.setting-row-control.control-fit {
+    width: auto;
+}
+
+.setting-block {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.setting-block-label {
+    margin-bottom: 9px;
+}
+
+.setting-range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.setting-range-wrap input[type="range"] {
+    flex: 1;
+    accent-color: var(--color-accent);
     cursor: pointer;
-    transition: all 0.2s ease;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2354a0ff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-    background-size: 16px;
 }
 
-.form-group select option {
-    background-color: #151828 !important;
-    color: #ffffff !important;
-    padding: 12px 14px;
-    font-size: 0.95rem;
-    font-weight: 400;
+.range-val-badge {
+    min-width: 42px;
+    text-align: right;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
 }
 
-.form-group select:hover,
-.form-group input:hover,
-.forecast-location-section input:hover {
-    border-color: rgba(84, 160, 255, 0.5);
-    background-color: #1c2035;
+/* Pure CSS iOS/macOS Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.forecast-location-section input:focus {
+.toggle-switch input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-track {
+    width: 42px;
+    height: 24px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle-switch input:checked + .toggle-track {
+    background: var(--color-accent);
     border-color: var(--color-accent);
-    background-color: #1c2035;
-    box-shadow: 0 0 0 3px rgba(84, 160, 255, 0.25);
 }
 
-.form-group select:disabled,
-.form-group input:disabled {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-    color: rgba(255, 255, 255, 0.5) !important;
-    -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
-    cursor: not-allowed;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.25)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+.toggle-switch input:checked + .toggle-track::after {
+    transform: translateX(18px);
 }
 
-#diyanet-selectors-group,
-#aladhan-selectors-group {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 18px 18px 4px 18px;
-    margin-top: 14px;
-    margin-bottom: 16px;
+/* Info / Privacy / Guide Cards */
+.settings-info-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 13px;
+    padding: 16px 18px;
+}
+
+.settings-info-card h4 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    margin-bottom: 8px;
+}
+
+.settings-info-card p {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}
+
+.settings-guide-list {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    line-height: 1.5;
+}
+
+/* Background Presets Grid inside Settings */
+.bg-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+/* Tables inside Settings */
+.settings-table-section .editor-table {
+    margin: 0;
+    border-radius: 0;
+    border: none;
+}
+
+.settings-table-section .editor-table th,
+.settings-table-section .editor-table td {
+    padding: 10px 14px;
+}
+
+/* Sub-cards for Diyanet / Aladhan selectors */
+.sub-card {
+    background: rgba(0, 0, 0, 0.22);
+    border-top: 1px solid rgba(255, 255, 255, 0.065);
 }
 
 .selector-group-title {
-    font-size: 0.95rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--color-accent);
-    margin-bottom: 14px;
+    padding: 12px 18px 4px;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
+/* Unified Inputs & Selects (Settings + Modals) */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.settings-section input[type="text"],
+.settings-section input[type="password"],
+.forecast-location-section input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    padding: 9px 12px;
+    color: #ffffff;
+    font-family: var(--font-primary);
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.form-group select,
+.settings-section select {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    padding: 9px 36px 9px 12px;
+    color: #ffffff !important;
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+}
+
+.form-group select option,
+.settings-section select option {
+    background-color: #111524 !important;
+    color: #ffffff !important;
+}
+
+.form-group select:hover,
+.form-group input:hover,
+.settings-section select:hover,
+.settings-section input:hover,
+.forecast-location-section input:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background-color: rgba(255, 255, 255, 0.075);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.settings-section input:focus,
+.settings-section select:focus,
+.forecast-location-section input:focus {
+    border-color: var(--color-accent);
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.form-group select:disabled,
+.form-group input:disabled,
+.settings-section select:disabled,
+.settings-section input:disabled {
+    background-color: rgba(255, 255, 255, 0.025) !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.4) !important;
+    cursor: not-allowed;
+}
+
 .warning-text-box {
-    background: rgba(255, 159, 67, 0.15) !important;
-    border: 1px solid rgba(255, 159, 67, 0.35) !important;
-    color: #ffd180 !important;
-    font-size: 0.82rem !important;
-    padding: 12px 14px !important;
-    border-radius: 8px !important;
+    background: rgba(245, 158, 11, 0.12) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    color: #fde68a !important;
+    font-size: 0.8rem !important;
+    padding: 11px 14px !important;
+    border-radius: 9px !important;
     line-height: 1.45 !important;
-    margin-top: 10px !important;
+    margin: 8px 18px 14px !important;
 }
 
 .checkbox-label {
@@ -1335,23 +1624,23 @@ input[type="range"] {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    font-size: 0.9rem !important;
+    font-size: 0.88rem !important;
     color: #ffffff !important;
 }
 
 .checkbox-label input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     cursor: pointer;
     accent-color: var(--color-accent);
 }
 
 .help-text {
     display: block;
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.6);
-    margin-top: 6px;
-    line-height: 1.4;
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    margin-top: 4px;
+    line-height: 1.45;
 }
 
 .text-success {
@@ -1369,44 +1658,111 @@ input[type="range"] {
 
 .divider {
     height: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    margin: 25px 0;
+    background: rgba(255, 255, 255, 0.07);
+    margin: 18px 0;
 }
 
 .settings-footer {
-    padding: 15px 25px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(7, 10, 18, 0.55);
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.settings-footer-hint {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-dim);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 2px 7px;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+}
+
+.settings-footer-actions {
+    display: flex;
+    align-items: center;
     gap: 10px;
 }
 
 .action-btn {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--color-text-main);
     font-family: var(--font-primary);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 500;
-    padding: 10px 20px;
-    border-radius: 10px;
+    padding: 9px 18px;
+    border-radius: 9px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
     white-space: nowrap;
 }
 
+.action-btn.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+}
+
+.action-btn.btn-ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-muted);
+}
+
+.action-btn.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+
 .action-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .action-btn.success {
     background: var(--color-accent);
-    color: #000000;
+    color: #060912;
+    font-weight: 600;
     border-color: var(--color-accent);
 }
 
 .action-btn.success:hover {
-    background: #488fd8;
+    filter: brightness(1.08);
+}
+
+@media (max-width: 760px) {
+    #settings-overlay .settings-dialog {
+        flex-direction: column;
+        height: 92vh;
+    }
+    .settings-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        padding: 12px;
+        gap: 10px;
+    }
+    .settings-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    .tab-btn {
+        width: auto;
+        white-space: nowrap;
+    }
+    .setting-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .setting-row-control {
+        width: 100%;
+    }
 }
 
 .action-btn.alert {
