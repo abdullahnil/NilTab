@@ -1783,10 +1783,15 @@ input[type="range"] {
     pointer-events: none;
 }
 
-.dialog-box {
-    width: 380px;
-    padding: 25px;
-    border-radius: 20px;
+.dialog-box,
+.dialog-box:hover {
+    width: 420px;
+    max-width: 92vw;
+    padding: 24px;
+    border-radius: 12px;
+    background: rgba(14, 18, 30, 0.96);
+    border-color: rgba(255, 255, 255, 0.13);
+    color: #f4f7fb;
 }
 
 .dialog-box h3 {
@@ -1919,6 +1924,7 @@ input[type="range"] {
     overflow-x: auto;
     padding-bottom: 10px;
     scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
 }
 
 .forecast-hour-card {
@@ -3027,12 +3033,48 @@ body.web-tab-active .site-version {
     display: none !important;
 }
 
-/* Ensure full-screen overlays sit above the dock */
+/* Ensure full-screen overlays sit above the dock & use native dark controls */
+#settings-overlay,
+#whiteboard-overlay,
+#focus-overlay,
+#voice-overlay,
+#weather-modal,
+#shortcut-dialog,
+#event-dialog,
+#tab-dialog,
+#web-extension-notice-modal,
+#niltab-hybrid-bar {
+    color-scheme: dark;
+}
+
 #whiteboard-overlay,
 #focus-overlay,
 #voice-overlay,
 #weather-modal {
     z-index: 1000;
+}
+
+#paint-toolbar,
+#paint-toolbar:hover,
+.voice-card,
+.voice-card:hover {
+    background: rgba(14, 18, 30, 0.94);
+    border-color: rgba(255, 255, 255, 0.13);
+    color: #f4f7fb;
+}
+
+#weather-modal {
+    background-color: rgba(4, 6, 12, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    justify-content: center;
+    align-items: center;
+}
+
+#weather-modal .weather-modal-content,
+#weather-modal .weather-modal-content:hover {
+    background: rgba(12, 15, 24, 0.96);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Settings custom tabs row action buttons */
@@ -3632,6 +3674,11 @@ body.is-extension .desktop-promo-link {
     color: #0f172a;
 }
 
+:root[data-theme="light"] .niltab-tab-more:hover {
+    background: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+}
+
 :root[data-theme="light"] .dock-divider {
     background: rgba(15, 23, 42, 0.1);
 }
@@ -3648,6 +3695,19 @@ body.is-extension .desktop-promo-link {
 
 :root[data-theme="light"] .tab-ctx-item:hover {
     background: rgba(15, 23, 42, 0.07);
+}
+
+:root[data-theme="light"] .tab-ctx-item.is-active {
+    color: #b45309;
+}
+
+:root[data-theme="light"] .tab-ctx-item.danger:hover {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+}
+
+:root[data-theme="light"] .tab-ctx-sep {
+    background: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .site-version {
@@ -3667,6 +3727,107 @@ body.is-extension .desktop-promo-link {
     background: rgba(255, 255, 255, 0.84);
     border-color: rgba(15, 23, 42, 0.12);
     color: #0f172a;
+}
+
+/* Universal Dark-Surface Token Isolation for Light Theme:
+ * All modals, dialogs, toolbars, and overlays remain crisp dark surfaces
+ * and must NEVER inherit Light-theme dark-ink text, dark accents, or white .glass hover!
+ */
+:root[data-theme="light"] #settings-overlay,
+:root[data-theme="light"] #weather-modal,
+:root[data-theme="light"] #shortcut-dialog,
+:root[data-theme="light"] #event-dialog,
+:root[data-theme="light"] #tab-dialog,
+:root[data-theme="light"] #web-extension-notice-modal,
+:root[data-theme="light"] #whiteboard-overlay,
+:root[data-theme="light"] #focus-overlay,
+:root[data-theme="light"] #voice-overlay,
+:root[data-theme="light"] #niltab-hybrid-bar,
+:root[data-theme="light"] #btn-hybrid-reveal {
+    --color-text-main: #f4f7fb;
+    --color-text-muted: rgba(235, 241, 250, 0.68);
+    --color-text-dim: rgba(235, 241, 250, 0.44);
+    --glass-bg: rgba(14, 18, 30, 0.96);
+    --glass-bg-hover: rgba(18, 22, 36, 0.98);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-border-focus: rgba(255, 255, 255, 0.22);
+    --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    --color-accent: #54a0ff;
+    --color-accent-glow: rgba(84, 160, 255, 0.4);
+    --color-accent-soft: rgba(84, 160, 255, 0.16);
+    --color-accent-border: rgba(84, 160, 255, 0.45);
+    color: #f4f7fb;
+}
+
+/* Restore luminous dark-surface accent palettes inside dark modals when Light theme is active */
+:root[data-theme="light"][data-accent="coral"] #settings-overlay,
+:root[data-theme="light"][data-accent="coral"] #weather-modal,
+:root[data-theme="light"][data-accent="coral"] #shortcut-dialog,
+:root[data-theme="light"][data-accent="coral"] #event-dialog,
+:root[data-theme="light"][data-accent="coral"] #tab-dialog,
+:root[data-theme="light"][data-accent="coral"] #web-extension-notice-modal,
+:root[data-theme="light"][data-accent="coral"] #whiteboard-overlay,
+:root[data-theme="light"][data-accent="coral"] #niltab-hybrid-bar {
+    --color-accent: #fb7185;
+    --color-accent-glow: rgba(251, 113, 133, 0.38);
+    --color-accent-soft: rgba(251, 113, 133, 0.16);
+    --color-accent-border: rgba(251, 113, 133, 0.45);
+}
+
+:root[data-theme="light"][data-accent="emerald"] #settings-overlay,
+:root[data-theme="light"][data-accent="emerald"] #weather-modal,
+:root[data-theme="light"][data-accent="emerald"] #shortcut-dialog,
+:root[data-theme="light"][data-accent="emerald"] #event-dialog,
+:root[data-theme="light"][data-accent="emerald"] #tab-dialog,
+:root[data-theme="light"][data-accent="emerald"] #web-extension-notice-modal,
+:root[data-theme="light"][data-accent="emerald"] #whiteboard-overlay,
+:root[data-theme="light"][data-accent="emerald"] #niltab-hybrid-bar {
+    --color-accent: #34d399;
+    --color-accent-glow: rgba(52, 211, 153, 0.35);
+    --color-accent-soft: rgba(52, 211, 153, 0.15);
+    --color-accent-border: rgba(52, 211, 153, 0.42);
+}
+
+:root[data-theme="light"][data-accent="amber"] #settings-overlay,
+:root[data-theme="light"][data-accent="amber"] #weather-modal,
+:root[data-theme="light"][data-accent="amber"] #shortcut-dialog,
+:root[data-theme="light"][data-accent="amber"] #event-dialog,
+:root[data-theme="light"][data-accent="amber"] #tab-dialog,
+:root[data-theme="light"][data-accent="amber"] #web-extension-notice-modal,
+:root[data-theme="light"][data-accent="amber"] #whiteboard-overlay,
+:root[data-theme="light"][data-accent="amber"] #niltab-hybrid-bar {
+    --color-accent: #fbbf24;
+    --color-accent-glow: rgba(251, 191, 36, 0.35);
+    --color-accent-soft: rgba(251, 191, 36, 0.15);
+    --color-accent-border: rgba(251, 191, 36, 0.45);
+}
+
+:root[data-theme="light"][data-accent="violet"] #settings-overlay,
+:root[data-theme="light"][data-accent="violet"] #weather-modal,
+:root[data-theme="light"][data-accent="violet"] #shortcut-dialog,
+:root[data-theme="light"][data-accent="violet"] #event-dialog,
+:root[data-theme="light"][data-accent="violet"] #tab-dialog,
+:root[data-theme="light"][data-accent="violet"] #web-extension-notice-modal,
+:root[data-theme="light"][data-accent="violet"] #whiteboard-overlay,
+:root[data-theme="light"][data-accent="violet"] #niltab-hybrid-bar {
+    --color-accent: #a78bfa;
+    --color-accent-glow: rgba(167, 139, 250, 0.38);
+    --color-accent-soft: rgba(167, 139, 250, 0.16);
+    --color-accent-border: rgba(167, 139, 250, 0.45);
+}
+
+:root[data-theme="light"][data-accent="mono"] #settings-overlay,
+:root[data-theme="light"][data-accent="mono"] #weather-modal,
+:root[data-theme="light"][data-accent="mono"] #shortcut-dialog,
+:root[data-theme="light"][data-accent="mono"] #event-dialog,
+:root[data-theme="light"][data-accent="mono"] #tab-dialog,
+:root[data-theme="light"][data-accent="mono"] #web-extension-notice-modal,
+:root[data-theme="light"][data-accent="mono"] #whiteboard-overlay,
+:root[data-theme="light"][data-accent="mono"] #niltab-hybrid-bar {
+    --color-accent: #e2e8f0;
+    --color-accent-glow: rgba(226, 232, 240, 0.28);
+    --color-accent-soft: rgba(226, 232, 240, 0.14);
+    --color-accent-border: rgba(226, 232, 240, 0.42);
 }
 
 :root[data-theme="light"] .desktop-promo-link:hover {
@@ -3775,6 +3936,10 @@ body.is-extension .desktop-promo-link {
     color: #ffffff !important;
     font-weight: 600;
     border-radius: var(--radius-sm);
+}
+
+:root[data-theme="light"] .calendar-day-cell:not(.other-month):hover {
+    background: rgba(15, 23, 42, 0.08);
 }
 
 :root[data-theme="light"] .calendar-day-cell.selected {
