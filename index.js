@@ -49,6 +49,44 @@ function safeHttpUrl(value) {
     }
 }
 
+// --- Minimal SVG Icon System (v3: zero UI emojis) ---
+const UI_ICON_PATHS = {
+    'w-sun': { stroke: '#f59e0b', d: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>' },
+    'w-partly': { stroke: 'currentColor', d: '<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 11.65a4 4 0 0 0-6.82-2.6" stroke="#f59e0b"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>' },
+    'w-cloud': { stroke: 'currentColor', d: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>' },
+    'w-fog': { stroke: 'currentColor', d: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7M17 21H9"/>' },
+    'w-rain': { stroke: '#60a5fa', d: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" stroke="currentColor"/><path d="M16 14v6M8 14v6M12 16v6"/>' },
+    'w-snow': { stroke: '#93c5fd', d: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" stroke="currentColor"/><path d="M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01" stroke-width="2.6"/>' },
+    'w-storm': { stroke: '#fbbf24', d: '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" stroke="currentColor"/><path d="m13 12-3 5h4l-3 5"/>' },
+    'globe': { d: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' },
+    'shield': { d: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+    'compass': { d: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>' },
+    'arrow-left': { d: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>' },
+    'type': { d: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>' },
+    'eraser': { d: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>' },
+    'undo': { d: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>' },
+    'trash': { d: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' },
+    'save': { d: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>' },
+    'star': { d: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+    'star-fill': { fill: 'currentColor', d: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+    'panel-top': { d: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>' },
+    'square': { d: '<rect x="3" y="3" width="18" height="18" rx="2"/>' },
+    'window': { d: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+    'lock': { d: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
+    'split': { d: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/>' },
+    'swap': { d: '<polyline points="16 3 21 8 16 13"/><line x1="21" y1="8" x2="3" y2="8"/><polyline points="8 21 3 16 8 11"/><line x1="3" y1="16" x2="21" y2="16"/>' },
+    'refresh': { d: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>' },
+    'external': { d: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>' },
+    'edit': { d: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>' }
+};
+
+function svgIcon(name, size = 15) {
+    const def = UI_ICON_PATHS[name] || UI_ICON_PATHS.globe;
+    const stroke = def.stroke || 'currentColor';
+    const fill = def.fill || 'none';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="${stroke}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${def.d}</svg>`;
+}
+
 // --- i18n Translation Dictionary ---
 const i18n = {
     tr: {
@@ -112,13 +150,13 @@ const i18n = {
         lbl_prayer_source: "Veri Kaynağı",
         lbl_prayer_src_diyanet: "Resmi Diyanet API (Türkiye için önerilir)",
         lbl_prayer_src_aladhan: "Aladhan API (Yurtdışı için önerilir)",
-        lbl_diyanet_loc: "📍 Diyanet Konum Seçimi",
+        lbl_diyanet_loc: "Diyanet Konum Seçimi",
         lbl_country: "Ülke",
         lbl_state: "İl / Bölge",
         lbl_city: "İlçe / Şehir",
-        lbl_aladhan_method: "⚙️ Aladhan Metod Seçimi",
+        lbl_aladhan_method: "Aladhan Metod Seçimi",
         lbl_prayer_method: "Hesaplama Metodu",
-        lbl_aladhan_warning: "⚠️ Uyarı: Bu yöntem matematiksel hesaplama kullanır, resmi Diyanet takvimiyle ufak sapmalar (1-2 dakika) gösterebilir.",
+        lbl_aladhan_warning: "Uyarı: Bu yöntem matematiksel hesaplama kullanır, resmi Diyanet takvimiyle ufak sapmalar (1-2 dakika) gösterebilir.",
         lbl_tbl_icon: "İkon",
         lbl_tbl_name: "İsim",
         lbl_tbl_path: "Yol / URL",
@@ -223,7 +261,7 @@ const i18n = {
         ph_city: "Örn: İstanbul",
         ph_shortcut_name: "Örn: YouTube",
         ph_shortcut_path: "Örn: https://youtube.com",
-        ph_icon: "Örn: 📺",
+        ph_icon: "Örn: https://... (isteğe bağlı)",
         ph_event: "Örn: Toplantı",
         tab_home_title: "NilTab",
         tab_custom_tabs: "Sekmeler",
@@ -348,13 +386,13 @@ const i18n = {
         lbl_prayer_source: "Data Source",
         lbl_prayer_src_diyanet: "Official Diyanet API (Recommended for Turkey)",
         lbl_prayer_src_aladhan: "Aladhan API (Recommended worldwide)",
-        lbl_diyanet_loc: "📍 Diyanet Location Selection",
+        lbl_diyanet_loc: "Diyanet Location Selection",
         lbl_country: "Country",
         lbl_state: "State / Region",
         lbl_city: "City / District",
-        lbl_aladhan_method: "⚙️ Aladhan Method Selection",
+        lbl_aladhan_method: "Aladhan Method Selection",
         lbl_prayer_method: "Calculation Method",
-        lbl_aladhan_warning: "⚠️ Note: This method uses mathematical calculations; minor deviations (1-2 minutes) from official local calendars may occur.",
+        lbl_aladhan_warning: "Note: This method uses mathematical calculations; minor deviations (1-2 minutes) from official local calendars may occur.",
         lbl_tbl_icon: "Icon",
         lbl_tbl_name: "Name",
         lbl_tbl_path: "Path / URL",
@@ -459,7 +497,7 @@ const i18n = {
         ph_city: "e.g. London",
         ph_shortcut_name: "e.g. YouTube",
         ph_shortcut_path: "e.g. https://youtube.com",
-        ph_icon: "e.g. 📺",
+        ph_icon: "e.g. https://... (optional)",
         ph_event: "e.g. Meeting",
         tab_home_title: "NilTab",
         tab_custom_tabs: "Tabs",
@@ -584,13 +622,13 @@ const i18n = {
         lbl_prayer_source: "Datenquelle",
         lbl_prayer_src_diyanet: "Offizielle Diyanet-API (Empfohlen für die Türkei)",
         lbl_prayer_src_aladhan: "Aladhan-API (Weltweit empfohlen)",
-        lbl_diyanet_loc: "📍 Diyanet Standortauswahl",
+        lbl_diyanet_loc: "Diyanet Standortauswahl",
         lbl_country: "Land",
         lbl_state: "Bundesland / Region",
         lbl_city: "Bezirk / Stadt",
-        lbl_aladhan_method: "⚙️ Aladhan Berechnungsmethode",
+        lbl_aladhan_method: "Aladhan Berechnungsmethode",
         lbl_prayer_method: "Berechnungsmethode",
-        lbl_aladhan_warning: "⚠️ Hinweis: Diese Methode verwendet mathematische Berechnungen; es können geringfügige Abweichungen (1-2 Minuten) von lokalen offiziellen Kalendern auftreten.",
+        lbl_aladhan_warning: "Hinweis: Diese Methode verwendet mathematische Berechnungen; es können geringfügige Abweichungen (1-2 Minuten) von lokalen offiziellen Kalendern auftreten.",
         lbl_tbl_icon: "Symbol",
         lbl_tbl_name: "Name",
         lbl_tbl_path: "Pfad / URL",
@@ -695,7 +733,7 @@ const i18n = {
         ph_city: "z. B. Berlin",
         ph_shortcut_name: "z. B. YouTube",
         ph_shortcut_path: "z. B. https://youtube.com",
-        ph_icon: "z. B. 📺",
+        ph_icon: "z. B. https://... (optional)",
         ph_event: "z. B. Besprechung",
         tab_home_title: "NilTab",
         tab_custom_tabs: "Tabs",
@@ -820,13 +858,13 @@ const i18n = {
         lbl_prayer_source: "Источник данных",
         lbl_prayer_src_diyanet: "Официальный Diyanet API (Рекомендуется для Турции)",
         lbl_prayer_src_aladhan: "Aladhan API (Рекомендуется по всему миру)",
-        lbl_diyanet_loc: "📍 Выбор местоположения Diyanet",
+        lbl_diyanet_loc: "Выбор местоположения Diyanet",
         lbl_country: "Страна",
         lbl_state: "Область / Регион",
         lbl_city: "Район / Город",
-        lbl_aladhan_method: "⚙️ Выбор метода Aladhan",
+        lbl_aladhan_method: "Выбор метода Aladhan",
         lbl_prayer_method: "Метод расчета",
-        lbl_aladhan_warning: "⚠️ Внимание: Этот метод использует математические расчеты; возможны небольшие расхождения (1-2 минуты) с официальным расписанием.",
+        lbl_aladhan_warning: "Внимание: Этот метод использует математические расчеты; возможны небольшие расхождения (1-2 минуты) с официальным расписанием.",
         lbl_tbl_icon: "Иконка",
         lbl_tbl_name: "Имя",
         lbl_tbl_path: "Путь / URL",
@@ -931,7 +969,7 @@ const i18n = {
         ph_city: "Напр.: Москва",
         ph_shortcut_name: "Напр.: YouTube",
         ph_shortcut_path: "Напр.: https://youtube.com",
-        ph_icon: "Напр.: 📺",
+        ph_icon: "Напр.: https://... (необязательно)",
         ph_event: "Напр.: Встреча",
         tab_home_title: "NilTab",
         tab_custom_tabs: "Вкладки",
@@ -1056,13 +1094,13 @@ const i18n = {
         lbl_prayer_source: "Извор на податоци",
         lbl_prayer_src_diyanet: "Официјален Дијанет API (Препорачано за Турција)",
         lbl_prayer_src_aladhan: "Aladhan API (Препорачано за целиот свет)",
-        lbl_diyanet_loc: "📍 Дијанет избор на локација",
+        lbl_diyanet_loc: "Дијанет избор на локација",
         lbl_country: "Држава",
         lbl_state: "Регион",
         lbl_city: "Град",
-        lbl_aladhan_method: "⚙️ Избор на метода Aladhan",
+        lbl_aladhan_method: "Избор на метода Aladhan",
         lbl_prayer_method: "Метод на пресметка",
-        lbl_aladhan_warning: "⚠️ Внимание: Овој метод користи математички пресметки; можни се мали отстапувања (1-2 минути) од официјалните календари.",
+        lbl_aladhan_warning: "Внимание: Овој метод користи математички пресметки; можни се мали отстапувања (1-2 минути) од официјалните календари.",
         lbl_tbl_icon: "Икона",
         lbl_tbl_name: "Име",
         lbl_tbl_path: "Патека / URL",
@@ -1167,7 +1205,7 @@ const i18n = {
         ph_city: "Пр.: Скопје",
         ph_shortcut_name: "Пр.: YouTube",
         ph_shortcut_path: "Пр.: https://youtube.com",
-        ph_icon: "Пр.: 📺",
+        ph_icon: "Пр.: https://... (опционално)",
         ph_event: "Пр.: Состанок",
         tab_home_title: "NilTab",
         tab_custom_tabs: "Јазичиња",
@@ -1327,8 +1365,8 @@ async function loadSettingsAndInit() {
         ],
         "calendar_ical_feeds": [],
         "shortcuts": [
-            { "name": "YouTube", "url": "https://youtube.com", "icon": "📺" },
-            { "name": "Google", "url": "https://google.com", "icon": "🔍" }
+            { "name": "YouTube", "url": "https://youtube.com", "icon": "" },
+            { "name": "Google", "url": "https://google.com", "icon": "" }
         ],
         "focus_clock_enabled": true,
         "gemini_api_key": "",
@@ -1616,7 +1654,11 @@ async function initWeather() {
 
         // Code translation
         const codeMap = getWeatherCodeDetails(cw.weathercode);
-        document.getElementById('weather-icon').textContent = codeMap.icon;
+        const wIconEl = document.getElementById('weather-icon');
+        if (wIconEl) {
+            wIconEl.dataset.iconKey = codeMap.iconKey;
+            wIconEl.innerHTML = svgIcon(codeMap.iconKey, 34);
+        }
         document.getElementById('weather-desc').textContent = codeMap.desc;
         syncHybridWeather();
 
@@ -1647,7 +1689,11 @@ function syncHybridWeather() {
     const mainIcon = document.getElementById('weather-icon');
     const mainTemp = document.getElementById('weather-temp');
     const mainCity = document.getElementById('weather-location');
-    if (iconEl && mainIcon) iconEl.textContent = mainIcon.textContent;
+    if (iconEl && mainIcon) {
+        const key = mainIcon.dataset.iconKey || 'w-sun';
+        iconEl.dataset.iconKey = key;
+        iconEl.innerHTML = svgIcon(key, 16);
+    }
     if (tempEl && mainTemp) tempEl.textContent = mainTemp.textContent;
     if (cityEl && mainCity) cityEl.textContent = mainCity.textContent;
     syncExtensionStorage();
@@ -1656,30 +1702,30 @@ function syncHybridWeather() {
 function getWeatherCodeDetails(code) {
     const lang = appSettings.language || 'tr';
     const codes = {
-        0: { icon: "☀️", tr: "Açık Gökyüzü", en: "Clear Sky", de: "Klarer Himmel", ru: "Ясно", mk: "Ведро небо" },
-        1: { icon: "🌤️", tr: "Çoğunlukla Açık", en: "Mainly Clear", de: "Überwiegend klar", ru: "Преимущественно ясно", mk: "Главно ведро" },
-        2: { icon: "⛅", tr: "Parçalı Bulutlu", en: "Partly Cloudy", de: "Teilweise bewölkt", ru: "Переменная облачность", mk: "Делумно облачно" },
-        3: { icon: "☁️", tr: "Bulutlu", en: "Overcast", de: "Bedeckt", ru: "Пасмурно", mk: "Облачно" },
-        45: { icon: "🌫️", tr: "Sisli", en: "Foggy", de: "Nebelig", ru: "Туман", mk: "Магливо" },
-        48: { icon: "🌫️", tr: "Kırağı Sisi", en: "Depositing Rime Fog", de: "Raureifnebel", ru: "Изморозь", mk: "Иње магла" },
-        51: { icon: "🌧️", tr: "Hafif Çiseleme", en: "Light Drizzle", de: "Leichter Nieselregen", ru: "Легкая морось", mk: "Слаб росеж" },
-        53: { icon: "🌧️", tr: "Orta Çiseleme", en: "Moderate Drizzle", de: "Mäßiger Nieselregen", ru: "Умеренная морось", mk: "Умерен росеж" },
-        55: { icon: "🌧️", tr: "Yoğun Çiseleme", en: "Dense Drizzle", de: "Dichter Nieselregen", ru: "Густая морось", mk: "Густ росеж" },
-        61: { icon: "🌧️", tr: "Hafif Yağmur", en: "Slight Rain", de: "Leichter Regen", ru: "Небольшой дождь", mk: "Слаб дожд" },
-        63: { icon: "🌧️", tr: "Yağmurlu", en: "Rainy", de: "Regnerisch", ru: "Дождь", mk: "Дождливо" },
-        65: { icon: "🌧️", tr: "Şiddetli Yağmur", en: "Heavy Rain", de: "Starker Regen", ru: "Сильный дождь", mk: "Силен дожд" },
-        71: { icon: "❄️", tr: "Hafif Kar", en: "Slight Snow", de: "Leichter Schneefall", ru: "Небольшой снег", mk: "Слаб снег" },
-        73: { icon: "❄️", tr: "Kar Yağışlı", en: "Snowy", de: "Schneefall", ru: "Снегопад", mk: "Снежно" },
-        75: { icon: "❄️", tr: "Yoğun Kar", en: "Heavy Snow", de: "Starker Schneefall", ru: "Сильный снегопад", mk: "Силен снег" },
-        80: { icon: "🌦️", tr: "Hafif Sağanak", en: "Slight Rain Shower", de: "Leichte Regenschauer", ru: "Слабый ливень", mk: "Слаб пороен дожд" },
-        81: { icon: "🌦️", tr: "Sağanak Yağış", en: "Rain Showers", de: "Regenschauer", ru: "Ливень", mk: "Пороен дожд" },
-        82: { icon: "🌦️", tr: "Şiddetli Sağanak", en: "Heavy Rain Showers", de: "Starke Regenschauer", ru: "Сильный ливень", mk: "Силен пороен дожд" },
-        95: { icon: "⛈️", tr: "Fırtına", en: "Thunderstorm", de: "Gewitter", ru: "Гроза", mk: "Грмотевична бура" },
-        96: { icon: "⛈️", tr: "Dolu Fırtınası", en: "Thunderstorm with Hail", de: "Gewitter mit Hagel", ru: "Гроза с градом", mk: "Бура со град" },
-        99: { icon: "⛈️", tr: "Şiddetli Fırtına", en: "Heavy Thunderstorm", de: "Schweres Gewitter", ru: "Сильная гроза", mk: "Силна грмотевична бура" }
+        0: { iconKey: "w-sun", tr: "Açık Gökyüzü", en: "Clear Sky", de: "Klarer Himmel", ru: "Ясно", mk: "Ведро небо" },
+        1: { iconKey: "w-partly", tr: "Çoğunlukla Açık", en: "Mainly Clear", de: "Überwiegend klar", ru: "Преимущественно ясно", mk: "Главно ведро" },
+        2: { iconKey: "w-partly", tr: "Parçalı Bulutlu", en: "Partly Cloudy", de: "Teilweise bewölkt", ru: "Переменная облачность", mk: "Делумно облачно" },
+        3: { iconKey: "w-cloud", tr: "Bulutlu", en: "Overcast", de: "Bedeckt", ru: "Пасмурно", mk: "Облачно" },
+        45: { iconKey: "w-fog", tr: "Sisli", en: "Foggy", de: "Nebelig", ru: "Туман", mk: "Магливо" },
+        48: { iconKey: "w-fog", tr: "Kırağı Sisi", en: "Depositing Rime Fog", de: "Raureifnebel", ru: "Изморозь", mk: "Иње магла" },
+        51: { iconKey: "w-rain", tr: "Hafif Çiseleme", en: "Light Drizzle", de: "Leichter Nieselregen", ru: "Легкая морось", mk: "Слаб росеж" },
+        53: { iconKey: "w-rain", tr: "Orta Çiseleme", en: "Moderate Drizzle", de: "Mäßiger Nieselregen", ru: "Умеренная морось", mk: "Умерен росеж" },
+        55: { iconKey: "w-rain", tr: "Yoğun Çiseleme", en: "Dense Drizzle", de: "Dichter Nieselregen", ru: "Густая морось", mk: "Густ росеж" },
+        61: { iconKey: "w-rain", tr: "Hafif Yağmur", en: "Slight Rain", de: "Leichter Regen", ru: "Небольшой дождь", mk: "Слаб дожд" },
+        63: { iconKey: "w-rain", tr: "Yağmurlu", en: "Rainy", de: "Regnerisch", ru: "Дождь", mk: "Дождливо" },
+        65: { iconKey: "w-rain", tr: "Şiddetli Yağmur", en: "Heavy Rain", de: "Starker Regen", ru: "Сильный дождь", mk: "Силен дожд" },
+        71: { iconKey: "w-snow", tr: "Hafif Kar", en: "Slight Snow", de: "Leichter Schneefall", ru: "Небольшой снег", mk: "Слаб снег" },
+        73: { iconKey: "w-snow", tr: "Kar Yağışlı", en: "Snowy", de: "Schneefall", ru: "Снегопад", mk: "Снежно" },
+        75: { iconKey: "w-snow", tr: "Yoğun Kar", en: "Heavy Snow", de: "Starker Schneefall", ru: "Сильный снегопад", mk: "Силен снег" },
+        80: { iconKey: "w-rain", tr: "Hafif Sağanak", en: "Slight Rain Shower", de: "Leichte Regenschauer", ru: "Слабый ливень", mk: "Слаб пороен дожд" },
+        81: { iconKey: "w-rain", tr: "Sağanak Yağış", en: "Rain Showers", de: "Regenschauer", ru: "Ливень", mk: "Пороен дожд" },
+        82: { iconKey: "w-rain", tr: "Şiddetli Sağanak", en: "Heavy Rain Showers", de: "Starke Regenschauer", ru: "Сильный ливень", mk: "Силен пороен дожд" },
+        95: { iconKey: "w-storm", tr: "Fırtına", en: "Thunderstorm", de: "Gewitter", ru: "Гроза", mk: "Грмотевична бура" },
+        96: { iconKey: "w-storm", tr: "Dolu Fırtınası", en: "Thunderstorm with Hail", de: "Gewitter mit Hagel", ru: "Гроза с градом", mk: "Бура со град" },
+        99: { iconKey: "w-storm", tr: "Şiddetli Fırtına", en: "Heavy Thunderstorm", de: "Schweres Gewitter", ru: "Сильная гроза", mk: "Силна грмотевична бура" }
     };
-    const c = codes[code] || { icon: "⛅", tr: "Bulutlu", en: "Cloudy", de: "Bewölkt", ru: "Облачно", mk: "Облачно" };
-    return { icon: c.icon, desc: c[lang] || c.en || c.tr };
+    const c = codes[code] || { iconKey: "w-partly", tr: "Bulutlu", en: "Cloudy", de: "Bewölkt", ru: "Облачно", mk: "Облачно" };
+    return { iconKey: c.iconKey, icon: svgIcon(c.iconKey, 20), desc: c[lang] || c.en || c.tr };
 }
 
 function togglePrayerSourceUI(source) {
@@ -1908,52 +1954,65 @@ async function initPrayerTimes() {
             updateActivePrayerTime(prayers);
             syncExtensionStorage();
         } catch (e) {
-            console.error("Failed to fetch Diyanet prayer times:", e);
-            document.getElementById('prayer-next').textContent = T().no_prayer;
+            console.warn("Diyanet prayer times unavailable, falling back to Aladhan:", e);
+            const fallbackOk = await loadAladhanPrayerTimes(true);
+            if (!fallbackOk) {
+                document.getElementById('prayer-next').textContent = T().no_prayer;
+            }
             prayerRetryTimer = setTimeout(initPrayerTimes, 5 * 60 * 1000);
         }
     } else {
-        const city = appSettings.weather_city || 'Istanbul';
-        const lat = appSettings.weather_lat || 41.0082;
-        const lon = appSettings.weather_lon || 28.9784;
-        const method = appSettings.prayer_method || 13;
-
-        const cityEl = document.getElementById('prayer-city');
-        if (cityEl) {
-            cityEl.textContent = `${city} (${T().prayer_calc_suffix}) ⚠️`;
-            cityEl.title = T().lbl_aladhan_warning;
-        }
-
-        try {
-            // Ask for today's local date explicitly (without it the API picks "today" itself)
-            const today = getFormattedTodayDate().replace(/\./g, '-');
-            const response = await fetch(`https://api.aladhan.com/v1/timings/${today}?latitude=${lat}&longitude=${lon}&method=${method}`);
-            if (!response.ok) throw new Error("HTTP error");
-            const data = await response.json();
-            const timings = data.data.timings;
-
-            const prayers = {
-                imsak: timings.Fajr,
-                gunes: timings.Sunrise,
-                ogle: timings.Dhuhr,
-                ikindi: timings.Asr,
-                aksam: timings.Maghrib,
-                yatsi: timings.Isha
-            };
-
-            for (const [id, val] of Object.entries(prayers)) {
-                const el = document.querySelector(`#pt-${id} .pt-val`);
-                if (el) el.textContent = val;
-            }
-
-            loadedPrayers = prayers;
-            updateActivePrayerTime(prayers);
-            syncExtensionStorage();
-        } catch (e) {
-            console.error("Failed to fetch Aladhan prayer times:", e);
-            document.getElementById('prayer-next').textContent = T().no_prayer;
+        const ok = await loadAladhanPrayerTimes(false);
+        if (!ok) {
             prayerRetryTimer = setTimeout(initPrayerTimes, 5 * 60 * 1000);
         }
+    }
+}
+
+async function loadAladhanPrayerTimes(isFallback) {
+    const city = appSettings.weather_city || 'Istanbul';
+    const lat = appSettings.weather_lat || 41.0082;
+    const lon = appSettings.weather_lon || 28.9784;
+    const method = appSettings.prayer_method || 13;
+
+    const cityEl = document.getElementById('prayer-city');
+    if (cityEl) {
+        cityEl.textContent = `${city} (${T().prayer_calc_suffix})`;
+        cityEl.title = T().lbl_aladhan_warning;
+    }
+
+    try {
+        // Ask for today's local date explicitly (without it the API picks "today" itself)
+        const today = getFormattedTodayDate().replace(/\./g, '-');
+        const response = await fetch(`https://api.aladhan.com/v1/timings/${today}?latitude=${lat}&longitude=${lon}&method=${method}`);
+        if (!response.ok) throw new Error("HTTP error");
+        const data = await response.json();
+        const timings = data.data.timings;
+
+        const prayers = {
+            imsak: timings.Fajr,
+            gunes: timings.Sunrise,
+            ogle: timings.Dhuhr,
+            ikindi: timings.Asr,
+            aksam: timings.Maghrib,
+            yatsi: timings.Isha
+        };
+
+        for (const [id, val] of Object.entries(prayers)) {
+            const el = document.querySelector(`#pt-${id} .pt-val`);
+            if (el) el.textContent = val;
+        }
+
+        loadedPrayers = prayers;
+        updateActivePrayerTime(prayers);
+        syncExtensionStorage();
+        return true;
+    } catch (e) {
+        if (!isFallback) {
+            console.error("Failed to fetch Aladhan prayer times:", e);
+            document.getElementById('prayer-next').textContent = T().no_prayer;
+        }
+        return false;
     }
 }
 
@@ -2339,18 +2398,21 @@ function applyTranslations() {
     const btnFsEl = document.getElementById('btn-fullscreen');
     if (btnFsEl) btnFsEl.title = t.fullscreen_btn || 'Fullscreen';
 
-    // Whiteboard actions
+    // Whiteboard actions (minimal SVG icons)
     const paintButtons = [
-        ['btn-paint-back', '⬅️', t.tb_exit, t.tb_exit_title],
-        ['btn-paint-text', '🔤', t.lbl_tb_text, t.lbl_tb_text],
-        ['btn-paint-eraser', '🧽', t.lbl_tb_eraser, t.lbl_tb_eraser],
-        ['btn-paint-undo', '↩️', t.lbl_tb_undo, t.lbl_tb_undo],
-        ['btn-paint-clear', '🗑️', t.lbl_tb_clear, t.lbl_tb_clear],
-        ['btn-paint-save', '💾', t.lbl_tb_save, t.lbl_tb_save]
+        ['btn-paint-back', 'arrow-left', t.tb_exit, t.tb_exit_title],
+        ['btn-paint-text', 'type', t.lbl_tb_text, t.lbl_tb_text],
+        ['btn-paint-eraser', 'eraser', t.lbl_tb_eraser, t.lbl_tb_eraser],
+        ['btn-paint-undo', 'undo', t.lbl_tb_undo, t.lbl_tb_undo],
+        ['btn-paint-clear', 'trash', t.lbl_tb_clear, t.lbl_tb_clear],
+        ['btn-paint-save', 'save', t.lbl_tb_save, t.lbl_tb_save]
     ];
-    paintButtons.forEach(([id, icon, label, title]) => {
+    paintButtons.forEach(([id, iconName, label, title]) => {
         const b = document.getElementById(id);
-        if (b) { b.textContent = `${icon} ${label}`; b.title = title; }
+        if (b) {
+            b.innerHTML = `${svgIcon(iconName, 14)}<span>${escapeHtml(label)}</span>`;
+            b.title = title;
+        }
     });
     const brushLbl = document.getElementById('brush-size-lbl');
     if (brushLbl) brushLbl.textContent = `${t.lbl_tb_brush}:`;
@@ -2538,7 +2600,7 @@ function requestGeolocationAndSave(feedbackElId) {
 function createShortcutIconEl(item) {
     const fallback = document.createElement('span');
     fallback.className = 'shortcut-tile-icon-emoji';
-    fallback.textContent = '🌐';
+    fallback.innerHTML = svgIcon('globe', 20);
 
     const frag = document.createDocumentFragment();
     const pageUrl = safeHttpUrl(item.url);
@@ -2549,13 +2611,13 @@ function createShortcutIconEl(item) {
         fallback.style.display = 'none';
         img.addEventListener('error', () => {
             img.style.display = 'none';
-            fallback.style.display = 'block';
+            fallback.style.display = 'inline-flex';
         });
         frag.append(img, fallback);
         return frag;
     }
 
-    const icon = String(item.icon || '🌐');
+    const icon = String(item.icon || '').trim();
     const iconUrl = safeHttpUrl(icon);
     if (iconUrl) {
         const img = document.createElement('img');
@@ -2563,7 +2625,7 @@ function createShortcutIconEl(item) {
         img.src = iconUrl;
         return img;
     }
-    fallback.textContent = icon;
+    if (icon) fallback.textContent = icon;
     return fallback;
 }
 
@@ -2742,7 +2804,7 @@ function renderSettingsIcalFeeds() {
         const metaEl = document.createElement('div');
         metaEl.className = 'ical-feed-meta' + (feed.error ? ' is-error' : '');
         if (feed.error) {
-            metaEl.textContent = `⚠ ${feed.error}`;
+            metaEl.textContent = feed.error;
         } else if (feed.lastSync) {
             const timeStr = new Date(feed.lastSync).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             metaEl.textContent = `${feed.count || 0} ${t.lbl_ical_events_count} · ${timeStr}`;
@@ -2759,7 +2821,7 @@ function renderSettingsIcalFeeds() {
         const syncBtn = document.createElement('button');
         syncBtn.type = 'button';
         syncBtn.className = 'tab-row-btn';
-        syncBtn.textContent = '↻';
+        syncBtn.innerHTML = svgIcon('refresh', 13);
         syncBtn.title = t.lbl_ical_sync_now;
         syncBtn.addEventListener('click', async () => {
             syncBtn.disabled = true;
@@ -2773,7 +2835,7 @@ function renderSettingsIcalFeeds() {
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'delete-row-btn';
-        delBtn.textContent = '🗑️';
+        delBtn.innerHTML = svgIcon('trash', 14);
         delBtn.addEventListener('click', () => {
             appSettings.calendar_ical_feeds = (appSettings.calendar_ical_feeds || []).filter((f) => f.id !== feed.id);
             localStorage.removeItem(`niltab_ical_cache_${feed.id}`);
@@ -3582,7 +3644,7 @@ function renderSettingsShortcutsTable() {
             <td><input type="text" class="icon-input" value="${escapeHtml(item.icon)}" data-idx="${idx}" data-field="icon"></td>
             <td><input type="text" class="name-input" value="${escapeHtml(item.name)}" data-idx="${idx}" data-field="name"></td>
             <td><input type="text" class="path-input" value="${escapeHtml(item.url)}" data-idx="${idx}" data-field="url"></td>
-            <td><button class="delete-row-btn" data-idx="${idx}">🗑️</button></td>
+            <td><button class="delete-row-btn" data-idx="${idx}" aria-label="Delete">${svgIcon('trash', 14)}</button></td>
         `;
         tbody.appendChild(tr);
     });
@@ -3865,7 +3927,7 @@ function setupEventListeners() {
         e.stopPropagation();
         document.getElementById('diag-shortcut-name').value = '';
         document.getElementById('diag-shortcut-path').value = 'https://';
-        document.getElementById('diag-shortcut-icon').value = '🌐';
+        document.getElementById('diag-shortcut-icon').value = '';
         document.getElementById('shortcut-dialog').classList.remove('hidden');
     });
 
@@ -3876,22 +3938,27 @@ function setupEventListeners() {
     document.getElementById('btn-dialog-shortcut-save').addEventListener('click', () => {
         const name = document.getElementById('diag-shortcut-name').value.trim();
         const url = document.getElementById('diag-shortcut-path').value.trim();
-        const icon = document.getElementById('diag-shortcut-icon').value.trim() || '🌐';
+        const icon = document.getElementById('diag-shortcut-icon').value.trim();
         const t = i18n[appSettings.language] || i18n.tr;
 
-        if (name && url) {
-            if (!appSettings.shortcuts) appSettings.shortcuts = [];
-            appSettings.shortcuts.push({ name, url, icon });
-            initShortcuts();
-            document.getElementById('shortcut-dialog').classList.add('hidden');
-            // Clear fields
-            document.getElementById('diag-shortcut-name').value = '';
-            document.getElementById('diag-shortcut-path').value = 'https://';
-            document.getElementById('diag-shortcut-icon').value = '🌐';
-            saveSettingsQuietly();
-        } else {
+        if (!name || !url) {
             alert(t.field_required);
+            return;
         }
+        const cleanUrl = safeHttpUrl(url);
+        if (!cleanUrl) {
+            alert(t.lbl_tab_invalid_url || t.field_required);
+            return;
+        }
+        if (!appSettings.shortcuts) appSettings.shortcuts = [];
+        appSettings.shortcuts.push({ name, url: cleanUrl, icon });
+        initShortcuts();
+        document.getElementById('shortcut-dialog').classList.add('hidden');
+        // Clear fields
+        document.getElementById('diag-shortcut-name').value = '';
+        document.getElementById('diag-shortcut-path').value = 'https://';
+        document.getElementById('diag-shortcut-icon').value = '';
+        saveSettingsQuietly();
     });
 
     // Add Custom Calendar Event Button & Dialog (guarded since header now uses Google Calendar icon)
@@ -4027,7 +4094,7 @@ function setupEventListeners() {
                     feedback.textContent = `${feed.count} ${t.lbl_ical_events_count}`;
                 } else {
                     feedback.style.color = '#ff8a85';
-                    feedback.textContent = `⚠ ${feed.error}`;
+                    feedback.textContent = feed.error;
                 }
             }
         });
@@ -4041,7 +4108,7 @@ function setupEventListeners() {
     // Add Shortcut row in settings editor
     document.getElementById('btn-editor-add-shortcut').addEventListener('click', () => {
         if (!appSettings.shortcuts) appSettings.shortcuts = [];
-        appSettings.shortcuts.push({ name: T().new_shortcut_name, url: '', icon: '🌐' });
+        appSettings.shortcuts.push({ name: T().new_shortcut_name, url: '', icon: '' });
         renderSettingsShortcutsTable();
     });
 
@@ -4266,7 +4333,7 @@ function syncExtensionStorage() {
             accent: appSettings.accent || 'blue'
         },
         weather: {
-            icon: wIcon ? wIcon.textContent : '☀️',
+            iconKey: (wIcon && wIcon.dataset.iconKey) || 'w-sun',
             temp: wTemp ? wTemp.textContent : '--°C',
             city: wCity ? wCity.textContent : (appSettings.weather_city || ''),
             updatedAt: Date.now()
@@ -4577,21 +4644,21 @@ function setSearchEngine(engine) {
     if (!iconEl || !nameEl || !inputField || !dropdown) return;
 
     const t = i18n[appSettings.language] || i18n.tr;
-    let icon = '🌐';
+    let iconName = 'globe';
     let name = 'Google';
     let placeholder = t.search_google;
 
     if (engine === 'startpage') {
-        icon = '🛡️';
+        iconName = 'shield';
         name = 'StartPage';
         placeholder = t.search_startpage;
     } else if (engine === 'duckduckgo') {
-        icon = '🦆';
+        iconName = 'compass';
         name = 'DuckDuckGo';
         placeholder = t.search_duckduckgo;
     }
 
-    iconEl.textContent = icon;
+    iconEl.innerHTML = svgIcon(iconName, 14);
     nameEl.textContent = name;
     inputField.placeholder = placeholder;
 
@@ -4833,7 +4900,7 @@ function buildTopTabElement({ id, title, url, isHome, isDefault, isActive }) {
     } else {
         const fallback = document.createElement('span');
         fallback.className = 'niltab-tab-fallback-icon hidden';
-        fallback.textContent = '🌐';
+        fallback.innerHTML = svgIcon('globe', 16);
 
         const img = document.createElement('img');
         img.alt = '';
@@ -4902,12 +4969,13 @@ function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
     const t = T();
     menu.innerHTML = '';
 
-    const addItem = (icon, label, onClick, opts = {}) => {
+    const addItem = (iconName, label, onClick, opts = {}) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tab-ctx-item' + (opts.danger ? ' danger' : '') + (opts.active ? ' is-active' : '');
         const ico = document.createElement('span');
-        ico.textContent = icon;
+        ico.className = 'tab-ctx-ico';
+        ico.innerHTML = svgIcon(iconName, 14);
         const txt = document.createElement('span');
         txt.textContent = label;
         btn.appendChild(ico);
@@ -4927,7 +4995,7 @@ function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
     };
 
     addItem(
-        isDefault ? '★' : '☆',
+        isDefault ? 'star-fill' : 'star',
         isDefault ? t.lbl_tab_is_default : t.lbl_tab_make_default,
         () => setDefaultTab(id),
         { active: isDefault }
@@ -4939,33 +5007,33 @@ function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
         const isNative = tabObj && tabObj.open_mode === 'native';
         addSep();
         addItem(
-            hybridOn ? '▤' : '▢',
+            hybridOn ? 'panel-top' : 'square',
             hybridOn ? t.lbl_hybrid_hide : t.lbl_hybrid_show,
             () => setTabHybridBar(id, !hybridOn)
         );
         if (IS_EXTENSION && !(tabObj && tabObj.split_url)) {
             addItem(
-                isNative ? '🪟' : '🔐',
+                isNative ? 'window' : 'lock',
                 isNative ? t.lbl_tab_switch_iframe : t.lbl_tab_switch_native,
                 () => setTabOpenMode(id, isNative ? 'iframe' : 'native')
             );
         }
         if (tabObj && tabObj.split_url) {
-            addItem('◫', t.lbl_split_flip, () => flipTabSplitDirection(id));
-            addItem('⇄', t.lbl_split_swap, () => swapTabSplitUrls(id));
+            addItem('split', t.lbl_split_flip, () => flipTabSplitDirection(id));
+            addItem('swap', t.lbl_split_swap, () => swapTabSplitUrls(id));
         }
-        addItem('↻', t.lbl_tab_reload, () => {
+        addItem('refresh', t.lbl_tab_reload, () => {
             switchToTab(id).then(() => reloadCustomTabFrame(id));
         });
         if (url) {
-            addItem('↗', t.lbl_tab_open_external, () => {
+            addItem('external', t.lbl_tab_open_external, () => {
                 const safe = safeHttpUrl(url);
                 if (safe) window.open(safe, '_blank', 'noopener,noreferrer');
             });
         }
-        addItem('✎', t.lbl_tab_edit, () => openTabDialog(id));
+        addItem('edit', t.lbl_tab_edit, () => openTabDialog(id));
         addSep();
-        addItem('🗑️', t.lbl_tab_delete, () => deleteCustomTab(id), { danger: true });
+        addItem('trash', t.lbl_tab_delete, () => deleteCustomTab(id), { danger: true });
     }
 
     menu.classList.remove('hidden');
@@ -5462,14 +5530,14 @@ function renderSettingsCustomTabs() {
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'tab-row-btn';
-        editBtn.textContent = '✎';
+        editBtn.innerHTML = svgIcon('edit', 13);
         editBtn.title = t.lbl_tab_edit;
         editBtn.addEventListener('click', () => openTabDialog(tab.id));
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'delete-row-btn';
-        delBtn.textContent = '🗑️';
+        delBtn.innerHTML = svgIcon('trash', 14);
         delBtn.title = t.lbl_tab_delete;
         delBtn.addEventListener('click', () => deleteCustomTab(tab.id));
 

@@ -1,15 +1,15 @@
-# NilTab v2.0 🌙
+# NilTab v3.0
 
 Modern, yerel odaklı **Chrome / Brave Yeni Sekme (New Tab) eklentisi** ve özelleştirilebilir başlangıç paneli.  
 Framework yok, build adımı yok, takip/analitik yok — tamamen saf HTML, CSS ve JavaScript.
 
-![NilTab v2.0 Ana Ekran — Koyu Tema](screenshots/dashboard-dark.png)
+![NilTab v3.0 Ana Ekran — Koyu Tema](screenshots/dashboard-dark.png)
 
 ---
 
 ## 📸 Ekran Görüntüleri
 
-| Açık Tema (Açık Duvar Kağıtları İçin) | Yeni Ayarlar Sayfası (v2.0) |
+| Açık Tema (Açık Duvar Kağıtları İçin) | Yeni Ayarlar Sayfası (v3.0) |
 | :---: | :---: |
 | ![NilTab Açık Tema](screenshots/dashboard-light.png) | ![NilTab v2 Ayarlar](screenshots/settings-v2.png) |
 
@@ -57,7 +57,7 @@ Başka bir web sitesini (ör. paylaşılmış bir Claude Artifact, Notion sayfas
 2. Tarayıcınızda `chrome://extensions` (Brave için `brave://extensions`) adresini açın.
 3. Sağ üstten **Geliştirici modu (Developer mode)** seçeneğini açın.
 4. **Paketlenmemiş öğe yükle (Load unpacked)** butonuna tıklayıp proje klasörünü seçin.
-5. Yeni bir sekme açın — NilTab v2.0 anında ve tamamen yerel olarak yüklenir!
+5. Yeni bir sekme açın — NilTab v3.0 anında ve tamamen yerel olarak yüklenir!
 
 > **İpucu (Brave Alt Çubuğu):** Brave yeni sekmede eklenti adını gösteren bir alt şerit açarsa sağ alttaki **Customize Brave** butonundan veya `brave://flags/#ntp-footer` ayarından kapatabilirsiniz.
 

@@ -120,7 +120,7 @@
                 <div class="hybrid-sep"></div>
 
                 <button type="button" id="hybrid-weather" class="hybrid-weather-pill" data-i18n-title="lbl_weather_forecast" title="Detaylı Hava Durumu">
-                    <span id="hybrid-weather-icon" class="hybrid-weather-icon">☀️</span>
+                    <span id="hybrid-weather-icon" class="hybrid-weather-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
                     <span id="hybrid-weather-temp" class="hybrid-weather-temp">--°C</span>
                     <span id="hybrid-weather-city" class="hybrid-weather-city">…</span>
                 </button>
@@ -199,7 +199,7 @@
                 </div>
                 <div class="widget-content weather-main">
                     <span id="weather-temp" class="temp-display">--°C</span>
-                    <span id="weather-icon" class="weather-icon">☀️</span>
+                    <span id="weather-icon" class="weather-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
                 </div>
                 <div id="weather-desc" class="widget-footer">…</div>
             </div>
@@ -232,13 +232,16 @@
             <div id="calendar-widget" class="widget-card glass">
                 <div class="widget-header">
                     <span class="widget-title" data-i18n="calendar">Takvim & Etkinlikler</span>
-                    <a id="btn-open-gcal" class="calendar-action-btn gcal-icon-btn" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" title="Google Takvim" aria-label="Google Calendar">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="3" y="4" width="18" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-                            <path d="M8 2.5V5.5M16 2.5V5.5M3 9H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            <path d="M9.5 14.5H11.5V17.5M14.5 14.5V17.5" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </a>
+                    <div class="calendar-header-actions">
+                        <a id="btn-open-gcal" class="calendar-action-btn gcal-icon-btn" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" title="Google Takvim" aria-label="Google Calendar">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M8 2.5V5.5M16 2.5V5.5M3 9H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M9.5 14.5H11.5V17.5M14.5 14.5V17.5" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <button id="add-event-btn" class="calendar-action-btn" data-i18n-title="lbl_event_diag_title" title="Etkinlik Ekle" aria-label="Etkinlik Ekle">+</button>
+                    </div>
                 </div>
                 <div class="widget-content calendar-split">
                     <!-- Month Grid -->
@@ -279,7 +282,7 @@
                     <!-- Custom engine selector -->
                     <div class="search-engine-selector">
                         <button id="engine-select-btn" class="engine-select-btn" data-i18n-title="select_engine" title="Arama Motoru Seçin">
-                            <span id="current-engine-icon">🌐</span>
+                            <span id="current-engine-icon" class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
                             <span id="current-engine-name">Google</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -288,14 +291,14 @@
                             </svg>
                         </button>
                         <div id="engine-dropdown-list" class="engine-dropdown-list">
-                            <div class="engine-opt selected" data-engine="google" data-icon="🌐">
-                                <span>🌐</span> Google
+                            <div class="engine-opt selected" data-engine="google">
+                                <span class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> Google
                             </div>
-                            <div class="engine-opt" data-engine="startpage" data-icon="🛡️">
-                                <span>🛡️</span> StartPage
+                            <div class="engine-opt" data-engine="startpage">
+                                <span class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> StartPage
                             </div>
-                            <div class="engine-opt" data-engine="duckduckgo" data-icon="🦆">
-                                <span>🦆</span> DuckDuckGo
+                            <div class="engine-opt" data-engine="duckduckgo">
+                                <span class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span> DuckDuckGo
                             </div>
                         </div>
                     </div>
@@ -427,7 +430,7 @@
         <input type="text" id="canvas-text-input" class="hidden" data-i18n-placeholder="text_placeholder" placeholder="Metin yazın ve Enter'a basın..."
             style="position: absolute; background: rgba(17, 17, 22, 0.9); border: 1px dashed var(--color-accent); color: white; font-family: var(--font-primary); font-size: 20px; outline: none; padding: 6px 12px; border-radius: 6px; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
         <div id="paint-toolbar" class="paint-toolbar glass">
-            <button id="btn-paint-back" class="paint-tool-btn" title="Panodan Çık">⬅️ Çık</button>
+            <button id="btn-paint-back" class="paint-tool-btn" title="Panodan Çık">Çık</button>
             <div class="toolbar-separator"></div>
             <!-- Colors -->
             <div class="tool-group">
@@ -449,11 +452,11 @@
             </div>
             <div class="toolbar-separator"></div>
             <!-- Actions -->
-            <button id="btn-paint-text" class="paint-tool-btn" title="Metin Yaz">🔤 Metin</button>
-            <button id="btn-paint-eraser" class="paint-tool-btn" title="Silgi">🧽 Silgi</button>
-            <button id="btn-paint-undo" class="paint-tool-btn" title="Geri Al">↩️ Geri</button>
-            <button id="btn-paint-clear" class="paint-tool-btn alert" title="Tümünü Temizle">🗑️ Temizle</button>
-            <button id="btn-paint-save" class="paint-tool-btn success" title="Resmi Kaydet">💾 Kaydet</button>
+            <button id="btn-paint-text" class="paint-tool-btn" title="Metin Yaz">Metin</button>
+            <button id="btn-paint-eraser" class="paint-tool-btn" title="Silgi">Silgi</button>
+            <button id="btn-paint-undo" class="paint-tool-btn" title="Geri Al">Geri Al</button>
+            <button id="btn-paint-clear" class="paint-tool-btn alert" title="Tümünü Temizle">Temizle</button>
+            <button id="btn-paint-save" class="paint-tool-btn success" title="Resmi Kaydet">Kaydet</button>
         </div>
     </div>
 
@@ -486,7 +489,7 @@
                     <img src="niltablogo.png" alt="NilTab" class="settings-brand-logo">
                     <div class="settings-brand-meta">
                         <span class="settings-brand-name">NilTab</span>
-                        <span class="settings-brand-ver">v2.0</span>
+                        <span class="settings-brand-ver">v3.0</span>
                     </div>
                 </div>
 
@@ -747,7 +750,7 @@
                                     <label for="setting-bg-brightness"><span data-i18n="lbl_bg_brightness">Arkaplan Parlaklığı</span></label>
                                 </div>
                                 <div class="setting-row-control setting-range-wrap">
-                                    <input type="range" id="setting-bg-brightness" min="10" max="100" value="70">
+                                    <input type="range" id="setting-bg-brightness" min="0" max="100" value="70">
                                     <span id="bg-brightness-val" class="range-val-badge">70%</span>
                                 </div>
                             </div>
@@ -810,7 +813,7 @@
 
                             <!-- Diyanet selectors group -->
                             <div id="diyanet-selectors-group" class="sub-card">
-                                <div class="selector-group-title" data-i18n="lbl_diyanet_loc">📍 Diyanet Konum Seçimi</div>
+                                <div class="selector-group-title" data-i18n="lbl_diyanet_loc">Diyanet Konum Seçimi</div>
                                 <div class="setting-row">
                                     <div class="setting-row-info"><label for="setting-prayer-country" data-i18n="lbl_country">Ülke</label></div>
                                     <div class="setting-row-control">
@@ -833,7 +836,7 @@
 
                             <!-- Aladhan selectors group -->
                             <div id="aladhan-selectors-group" class="sub-card hidden">
-                                <div class="selector-group-title" data-i18n="lbl_aladhan_method">⚙️ Aladhan Metod Seçimi</div>
+                                <div class="selector-group-title" data-i18n="lbl_aladhan_method">Aladhan Metod Seçimi</div>
                                 <div class="setting-row">
                                     <div class="setting-row-info"><label for="setting-prayer-method" data-i18n="lbl_prayer_method">Hesaplama Metodu</label></div>
                                     <div class="setting-row-control">
@@ -847,7 +850,7 @@
                                     </div>
                                 </div>
                                 <div class="warning-text-box" data-i18n="lbl_aladhan_warning">
-                                    ⚠️ <strong>Uyarı:</strong> Bu yöntem matematiksel hesaplama kullanır, resmi Diyanet takvimiyle ufak sapmalar (1-2 dakika) gösterebilir.
+                                    Uyarı: Bu yöntem matematiksel hesaplama kullanır, resmi Diyanet takvimiyle ufak sapmalar (1-2 dakika) gösterebilir.
                                 </div>
                             </div>
                         </div>
@@ -961,7 +964,7 @@
             </div>
             <div class="form-group">
                 <label for="diag-shortcut-icon" data-i18n="lbl_shortcut_diag_icon">Emoji İkonu</label>
-                <input type="text" id="diag-shortcut-icon" data-i18n-placeholder="ph_icon" placeholder="Örn: 📺" value="🌐">
+                <input type="text" id="diag-shortcut-icon" data-i18n-placeholder="ph_icon" placeholder="Örn: https://... veya boş bırakın" value="">
             </div>
             <div class="dialog-actions">
                 <button id="btn-dialog-shortcut-save" class="action-btn success" data-i18n="lbl_add_btn">Ekle</button>
@@ -1123,7 +1126,7 @@
 
     <!-- Floating Global Site Version Info -->
     <div class="site-version">
-        <span>NilTab v2.0</span>
+        <span>NilTab v3.0</span>
         <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="version-github-link" title="GitHub - NilTab" aria-label="GitHub Repository">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>

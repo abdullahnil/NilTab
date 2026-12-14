@@ -353,9 +353,53 @@
         const ico = shadow.getElementById('nt-w-icon');
         const tmp = shadow.getElementById('nt-w-temp');
         const city = shadow.getElementById('nt-w-city');
-        if (ico) ico.textContent = weather.icon || '☀️';
+        if (ico) ico.replaceChildren(makeWeatherSvg(weather.iconKey || 'w-sun', 16));
         if (tmp) tmp.textContent = weather.temp || '--°C';
         if (city) city.textContent = weather.city || settings.weather_city || '';
+    }
+
+    function makeWeatherSvg(key, size) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', key === 'w-sun' ? '#f59e0b' : key === 'w-rain' ? '#60a5fa' : key === 'w-snow' ? '#93c5fd' : key === 'w-storm' ? '#fbbf24' : 'currentColor');
+        svg.setAttribute('stroke-width', '1.9');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        const add = (tag, attrs) => {
+            const node = document.createElementNS(ns, tag);
+            Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+            svg.appendChild(node);
+        };
+        if (key === 'globe') {
+            add('circle', { cx: '12', cy: '12', r: '10' });
+            add('line', { x1: '2', y1: '12', x2: '22', y2: '12' });
+            add('path', { d: 'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z' });
+        } else if (key === 'w-sun') {
+            add('circle', { cx: '12', cy: '12', r: '4' });
+            add('path', { d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41' });
+        } else if (key === 'w-partly') {
+            add('path', { d: 'M12 2v2M4.93 4.93l1.41 1.41M20 12h2M15.95 11.65a4 4 0 0 0-6.82-2.6', stroke: '#f59e0b' });
+            add('path', { d: 'M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z', stroke: 'currentColor' });
+        } else if (key === 'w-rain') {
+            add('path', { d: 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242', stroke: 'currentColor' });
+            add('path', { d: 'M16 14v6M8 14v6M12 16v6' });
+        } else if (key === 'w-snow') {
+            add('path', { d: 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242', stroke: 'currentColor' });
+            add('path', { d: 'M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01', 'stroke-width': '2.6' });
+        } else if (key === 'w-storm') {
+            add('path', { d: 'M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973', stroke: 'currentColor' });
+            add('path', { d: 'm13 12-3 5h4l-3 5' });
+        } else if (key === 'w-fog') {
+            add('path', { d: 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242' });
+            add('path', { d: 'M16 17H7M17 21H9' });
+        } else {
+            add('path', { d: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z' });
+        }
+        return svg;
     }
 
     function renderDock() {
@@ -393,7 +437,7 @@
         tabs.forEach((tab) => {
             const isCurrent = matchedTab && tab.id === matchedTab.id;
             const img = el('img', { alt: '', className: 'ico' });
-            const fb = el('span', { className: 'fb hidden', text: '🌐' });
+            const fb = el('span', { className: 'fb hidden' }, [makeWeatherSvg('globe', 15)]);
             try {
                 const host = new URL(tab.url).hostname;
                 img.src = `https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(host)}`;
@@ -589,7 +633,7 @@
         ]);
 
         const weatherBtn = el('button', { type: 'button', id: 'nt-weather', className: 'weather' }, [
-            el('span', { id: 'nt-w-icon', className: 'w-ico', text: '☀️' }),
+            el('span', { id: 'nt-w-icon', className: 'w-ico' }, [makeWeatherSvg('w-sun', 16)]),
             el('span', { id: 'nt-w-temp', className: 'w-tmp', text: '--°C' }),
             el('span', { id: 'nt-w-city', className: 'w-city', text: '' })
         ]);
