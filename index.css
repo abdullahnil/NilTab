@@ -1358,7 +1358,7 @@ input[type="range"] {
 }
 
 .setting-row-control {
-    width: 240px;
+    width: 276px;
     flex-shrink: 0;
 }
 
@@ -3573,7 +3573,7 @@ body.is-extension .desktop-promo-link {
     border-color: var(--color-accent-border);
 }
 
-:root[data-theme="light"] .shortcut-name {
+:root[data-theme="light"] .shortcut-tile-label {
     color: #0f172a;
 }
 

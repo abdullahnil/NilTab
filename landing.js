@@ -5,11 +5,12 @@ if (window.location.protocol === 'chrome-extension:' || window.location.protocol
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Hero interactive screenshot switcher
+    // 1. Hero interactive screenshot switcher (cancel overlapping fade timers)
     const heroImg = document.getElementById('hero-showcase-img');
     const heroCap = document.getElementById('hero-showcase-caption');
     const showcaseTabs = document.querySelectorAll('.showcase-tab');
     const showcaseStage = document.getElementById('hero-showcase-stage');
+    let showcaseTimer = null;
 
     showcaseTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
@@ -18,8 +19,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const src = tab.getAttribute('data-src');
             const cap = tab.getAttribute('data-caption');
             if (heroImg && src) {
+                clearTimeout(showcaseTimer);
                 heroImg.style.opacity = '0.25';
-                setTimeout(() => {
+                showcaseTimer = setTimeout(() => {
                     heroImg.src = src;
                     heroImg.alt = cap || 'NilTab v3.0';
                     if (heroCap && cap) heroCap.textContent = cap;

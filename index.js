@@ -1454,8 +1454,8 @@ function initApp() {
     initMediaController();
     initCustomTabs();
 
-    // Show prominent Chrome Extension recommendation modal ONLY when opened from the web
-    if (!IS_EXTENSION && !webNoticeShown) {
+    // Show prominent Chrome Extension recommendation modal ONLY once per browser on the web
+    if (!IS_EXTENSION && !webNoticeShown && localStorage.getItem('niltab_web_notice_dismissed') !== '1') {
         webNoticeShown = true;
         const webModal = document.getElementById('web-extension-notice-modal');
         if (webModal) webModal.classList.remove('hidden');
@@ -2338,6 +2338,7 @@ async function updateMediaStatus() {
 
 function updatePlayPauseIcon(isPlaying) {
     const btn = document.getElementById('btn-media-play');
+    if (!btn) return;
     if (isPlaying) {
         btn.innerHTML = `<svg id="svg-pause-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" fill="currentColor"/><rect x="6" y="4" width="4" height="16" fill="currentColor"/></svg>`;
     } else {
@@ -3650,16 +3651,29 @@ function renderSettingsShortcutsTable() {
     // Listen to changes in cells
     tbody.querySelectorAll('input').forEach(input => {
         input.addEventListener('change', (e) => {
-            const idx = e.target.getAttribute('data-idx');
-            const field = e.target.getAttribute('data-field');
-            appSettings.shortcuts[idx][field] = e.target.value;
+            const idx = Number(e.currentTarget.getAttribute('data-idx'));
+            const field = e.currentTarget.getAttribute('data-field');
+            if (Number.isNaN(idx) || !appSettings.shortcuts[idx]) return;
+            if (field === 'url') {
+                const raw = e.currentTarget.value.trim();
+                const safe = safeHttpUrl(raw);
+                if (raw && !safe) {
+                    alert(T().lbl_tab_invalid_url || T().field_required);
+                    e.currentTarget.value = appSettings.shortcuts[idx].url || '';
+                    return;
+                }
+                appSettings.shortcuts[idx][field] = safe || '';
+            } else {
+                appSettings.shortcuts[idx][field] = e.currentTarget.value;
+            }
         });
     });
 
-    // Listen to delete row
+    // Listen to delete row (use currentTarget because button contains SVG icon)
     tbody.querySelectorAll('.delete-row-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
-            const idx = e.target.getAttribute('data-idx');
+            const idx = Number(e.currentTarget.getAttribute('data-idx'));
+            if (Number.isNaN(idx) || idx < 0 || idx >= appSettings.shortcuts.length) return;
             appSettings.shortcuts.splice(idx, 1);
             renderSettingsShortcutsTable();
         });
@@ -3915,7 +3929,7 @@ function setupEventListeners() {
             }
         } catch (e) {
             console.error("Geocoding fetch error:", e);
-            feedback.textContent = t.weather_fetch_error;
+            feedback.textContent = t.weather_error;
             feedback.className = 'help-text text-alert';
         }
     });
@@ -4238,7 +4252,7 @@ function setupEventListeners() {
         } catch (e) {
             console.error("Geocoding failed:", e);
             feedback.style.color = '#e74c3c';
-            feedback.textContent = t.weather_fetch_error;
+            feedback.textContent = t.weather_error;
         }
     });
 
@@ -5664,6 +5678,7 @@ function setupCustomTabListeners() {
     const webExtContinueBtn = document.getElementById('btn-web-ext-continue');
     if (webExtContinueBtn) {
         webExtContinueBtn.addEventListener('click', () => {
+            localStorage.setItem('niltab_web_notice_dismissed', '1');
             const modal = document.getElementById('web-extension-notice-modal');
             if (modal) modal.classList.add('hidden');
         });
