@@ -256,7 +256,8 @@ const i18n = {
         web_ext_continue_btn: "Web'de Devam Et",
         lbl_appearance_heading: "Tema & Görünüm",
         lbl_theme_style: "Tema Stili",
-        theme_glass: "Glass",
+        theme_glass: "Koyu",
+        theme_light: "Açık",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
         lbl_accent_color: "Vurgu Rengi",
@@ -470,7 +471,8 @@ const i18n = {
         web_ext_continue_btn: "Continue on Web",
         lbl_appearance_heading: "Theme & Appearance",
         lbl_theme_style: "Theme Style",
-        theme_glass: "Glass",
+        theme_glass: "Dark",
+        theme_light: "Light",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
         lbl_accent_color: "Accent Color",
@@ -684,7 +686,8 @@ const i18n = {
         web_ext_continue_btn: "Im Web fortfahren",
         lbl_appearance_heading: "Design & Darstellung",
         lbl_theme_style: "Design-Stil",
-        theme_glass: "Glass",
+        theme_glass: "Dunkel",
+        theme_light: "Hell",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
         lbl_accent_color: "Akzentfarbe",
@@ -898,7 +901,8 @@ const i18n = {
         web_ext_continue_btn: "Продолжить в браузере",
         lbl_appearance_heading: "Тема и внешний вид",
         lbl_theme_style: "Стиль темы",
-        theme_glass: "Glass",
+        theme_glass: "Тёмная",
+        theme_light: "Светлая",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
         lbl_accent_color: "Акцентный цвет",
@@ -1112,7 +1116,8 @@ const i18n = {
         web_ext_continue_btn: "Продолжи на веб",
         lbl_appearance_heading: "Тема и изглед",
         lbl_theme_style: "Стил на тема",
-        theme_glass: "Glass",
+        theme_glass: "Темна",
+        theme_light: "Светла",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
         lbl_accent_color: "Боја на акцент",
@@ -1265,11 +1270,12 @@ async function loadSettingsAndInit() {
 }
 
 function applyThemeSettings() {
-    const validThemes = ['glass', 'editorial', 'oled'];
+    const validThemes = ['glass', 'light', 'oled', 'editorial'];
     const validAccents = ['blue', 'coral', 'emerald', 'amber', 'violet', 'mono'];
     const validRadii = ['balanced', 'sharp', 'round'];
 
-    const theme = validThemes.includes(appSettings.theme) ? appSettings.theme : 'glass';
+    let theme = validThemes.includes(appSettings.theme) ? appSettings.theme : 'glass';
+    if (theme === 'editorial') theme = 'glass';
     const accent = validAccents.includes(appSettings.accent) ? appSettings.accent : 'blue';
     const radius = validRadii.includes(appSettings.radius) ? appSettings.radius : 'balanced';
 

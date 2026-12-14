@@ -16,18 +16,18 @@
     --color-success: #0be881;
     --color-alert: #ff5e57;
     
-    /* Radius Tokens (Balanced v2 Default) */
-    --radius-card: 13px;
-    --radius-sm: 8px;
-    --radius-pill: 10px;
+    /* Radius Tokens (Modern Crisp Default — Zero Oval) */
+    --radius-card: 8px;
+    --radius-sm: 5px;
+    --radius-pill: 8px;
     
     /* Glassmorphism Design Tokens (Refined v2) */
-    --glass-bg: rgba(13, 17, 29, 0.58);
-    --glass-bg-hover: rgba(20, 25, 42, 0.72);
-    --glass-border: rgba(255, 255, 255, 0.085);
-    --glass-border-focus: rgba(255, 255, 255, 0.16);
-    --glass-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.32);
-    --glass-blur: blur(18px) saturate(155%);
+    --glass-bg: rgba(12, 15, 24, 0.72);
+    --glass-bg-hover: rgba(18, 22, 36, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-border-focus: rgba(255, 255, 255, 0.22);
+    --glass-shadow: 0 10px 28px 0 rgba(0, 0, 0, 0.28);
+    --glass-blur: blur(20px) saturate(150%);
 }
 
 /* Accent Color Palettes */
@@ -68,21 +68,21 @@
 
 /* Corner Radius Presets */
 :root[data-radius="sharp"] {
-    --radius-card: 6px;
-    --radius-sm: 4px;
-    --radius-pill: 6px;
+    --radius-card: 3px;
+    --radius-sm: 2px;
+    --radius-pill: 3px;
 }
 
 :root[data-radius="balanced"] {
-    --radius-card: 13px;
-    --radius-sm: 8px;
-    --radius-pill: 10px;
+    --radius-card: 8px;
+    --radius-sm: 5px;
+    --radius-pill: 8px;
 }
 
 :root[data-radius="round"] {
-    --radius-card: 20px;
-    --radius-sm: 12px;
-    --radius-pill: 16px;
+    --radius-card: 14px;
+    --radius-sm: 9px;
+    --radius-pill: 14px;
 }
 
 * {
@@ -647,8 +647,8 @@ body.dock-pinned-right .dashboard-layout {
     justify-content: space-around;
     align-items: center;
     gap: 4px;
-    padding: 8px;
-    border-radius: 20px;
+    padding: 6px;
+    border-radius: var(--radius-card);
     z-index: 10;
     margin-bottom: auto;
 }
@@ -656,7 +656,7 @@ body.dock-pinned-right .dashboard-layout {
 .control-btn {
     background: transparent;
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-sm);
     width: 40px;
     height: 40px;
     display: flex;
@@ -665,7 +665,7 @@ body.dock-pinned-right .dashboard-layout {
     cursor: pointer;
     color: var(--color-text-main);
     position: relative;
-    transition: all 0.2s ease;
+    transition: background 0.16s ease, color 0.16s ease;
     text-decoration: none; /* for <a> elements */
     flex-direction: column;
     gap: 0;
@@ -673,7 +673,6 @@ body.dock-pinned-right .dashboard-layout {
 
 .control-btn:hover {
     background: rgba(255, 255, 255, 0.1);
-    transform: scale(1.08);
 }
 
 .control-btn.pulse-button {
@@ -745,10 +744,10 @@ a.control-btn:hover {
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
-    border-radius: 30px;
-    padding: 5px 5px 5px 16px;
+    border-radius: var(--radius-card);
+    padding: 5px 5px 5px 10px;
     box-shadow: var(--glass-shadow);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .search-bar-wrapper:hover {
@@ -758,16 +757,15 @@ a.control-btn:hover {
 
 .search-bar-wrapper:focus-within {
     background: var(--glass-bg-hover);
-    border-color: rgba(84, 160, 255, 0.4);
-    box-shadow: 0 8px 32px 0 rgba(84, 160, 255, 0.15), 0 0 0 3px rgba(84, 160, 255, 0.1);
-    transform: scale(1.01);
+    border-color: var(--color-accent-border);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
 
 .search-engine-selector {
     position: relative;
     display: flex;
     align-items: center;
-    margin-right: 12px;
+    margin-right: 10px;
 }
 
 .engine-select-btn {
@@ -779,15 +777,15 @@ a.control-btn:hover {
     align-items: center;
     gap: 6px;
     font-family: var(--font-primary);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 500;
     padding: 6px 10px;
-    border-radius: 15px;
-    transition: background 0.2s ease;
+    border-radius: var(--radius-sm);
+    transition: background 0.18s ease;
 }
 
 .engine-select-btn:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .engine-select-btn svg {
@@ -800,24 +798,24 @@ a.control-btn:hover {
 
 .engine-dropdown-list {
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     left: 0;
-    background: rgba(18, 18, 24, 0.95);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 6px;
-    min-width: 140px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    background: rgba(15, 18, 28, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-card);
+    padding: 5px;
+    min-width: 146px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     z-index: 200;
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-6px);
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .engine-dropdown-list.show {
@@ -869,24 +867,22 @@ a.control-btn:hover {
 
 .search-execute-btn {
     background: var(--color-accent);
-    color: white;
+    color: #ffffff;
     border: none;
     outline: none;
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(84, 160, 255, 0.3);
-    transition: all 0.2s ease;
+    box-shadow: none;
+    transition: filter 0.16s ease, transform 0.14s ease;
 }
 
 .search-execute-btn:hover {
-    transform: scale(1.04);
-    background: #488ae6;
-    box-shadow: 0 4px 15px rgba(84, 160, 255, 0.5);
+    filter: brightness(1.08);
 }
 
 .search-execute-btn:active {
@@ -3274,4 +3270,298 @@ body.web-tab-active .site-version {
 /* Hide web extension promo pill when already running inside the extension */
 body.is-extension .desktop-promo-link {
     display: none !important;
+}
+
+/* ============================================================
+   Modern Crisp Corners + Bulletproof Light Theme (Zero Contrast Bugs)
+   ============================================================ */
+
+.swatch-light {
+    background: linear-gradient(135deg, #f8fafc 0%, #dce6f2 100%);
+    border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+.dock-inner {
+    border-radius: var(--radius-card) !important;
+}
+
+.niltab-tab,
+.dock-action-btn {
+    border-radius: var(--radius-sm) !important;
+}
+
+.tab-context-menu {
+    border-radius: var(--radius-card) !important;
+}
+
+.desktop-promo-link {
+    border-radius: var(--radius-sm) !important;
+}
+
+/* High-contrast mono accent fix in Dark mode (button icon/text stays dark on light mono) */
+:root[data-accent="mono"] .search-execute-btn {
+    color: #0f172a;
+}
+
+/* Light Theme — Built for bright / light wallpapers with guaranteed readability */
+:root[data-theme="light"] {
+    --color-bg-dark: #eef2f7;
+    --color-text-main: #0f172a;
+    --color-text-muted: #475569;
+    --color-text-dim: #64748b;
+
+    /* High-contrast Light-mode default Blue accent */
+    --color-accent: #2563eb;
+    --color-accent-glow: rgba(37, 99, 235, 0.22);
+    --color-accent-soft: rgba(37, 99, 235, 0.12);
+    --color-accent-border: rgba(37, 99, 235, 0.42);
+
+    --glass-bg: rgba(250, 251, 253, 0.84);
+    --glass-bg-hover: rgba(255, 255, 255, 0.94);
+    --glass-border: rgba(15, 23, 42, 0.12);
+    --glass-border-focus: rgba(15, 23, 42, 0.24);
+    --glass-shadow: 0 8px 26px rgba(15, 23, 42, 0.09);
+    --glass-blur: blur(22px) saturate(155%);
+}
+
+/* High-contrast Light-mode accent palettes (never white-on-white!) */
+:root[data-theme="light"][data-accent="coral"] {
+    --color-accent: #e11d48;
+    --color-accent-glow: rgba(225, 29, 72, 0.22);
+    --color-accent-soft: rgba(225, 29, 72, 0.11);
+    --color-accent-border: rgba(225, 29, 72, 0.42);
+}
+
+:root[data-theme="light"][data-accent="emerald"] {
+    --color-accent: #059669;
+    --color-accent-glow: rgba(5, 150, 105, 0.22);
+    --color-accent-soft: rgba(5, 150, 105, 0.11);
+    --color-accent-border: rgba(5, 150, 105, 0.42);
+}
+
+:root[data-theme="light"][data-accent="amber"] {
+    --color-accent: #d97706;
+    --color-accent-glow: rgba(217, 119, 6, 0.22);
+    --color-accent-soft: rgba(217, 119, 6, 0.12);
+    --color-accent-border: rgba(217, 119, 6, 0.42);
+}
+
+:root[data-theme="light"][data-accent="violet"] {
+    --color-accent: #7c3aed;
+    --color-accent-glow: rgba(124, 58, 237, 0.22);
+    --color-accent-soft: rgba(124, 58, 237, 0.11);
+    --color-accent-border: rgba(124, 58, 237, 0.42);
+}
+
+:root[data-theme="light"][data-accent="mono"] {
+    --color-accent: #1e293b;
+    --color-accent-glow: rgba(30, 41, 59, 0.18);
+    --color-accent-soft: rgba(30, 41, 59, 0.1);
+    --color-accent-border: rgba(30, 41, 59, 0.35);
+}
+
+:root[data-theme="light"][data-accent="mono"] .search-execute-btn {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] #bg-gradient {
+    background: linear-gradient(135deg, #e7eef6 0%, #f4f7fb 50%, #dce6f2 100%);
+    animation: none;
+}
+
+:root[data-theme="light"] #bg-overlay {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+:root[data-theme="light"] .digital-clock {
+    color: #0f172a;
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme="light"] .seconds-display {
+    color: var(--color-accent);
+}
+
+:root[data-theme="light"] .date-display {
+    color: #334155;
+    text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme="light"] .widget-footer {
+    border-top-color: rgba(15, 23, 42, 0.09);
+    color: #334155;
+}
+
+:root[data-theme="light"] .prayer-time-item {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .prayer-time-item.active {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
+    box-shadow: none;
+}
+
+:root[data-theme="light"] .pt-val {
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .shortcut-item-tile {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.08);
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .shortcut-item-tile:hover {
+    background: rgba(15, 23, 42, 0.09);
+    border-color: var(--color-accent-border);
+}
+
+:root[data-theme="light"] .shortcut-name {
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .calendar-action-btn,
+:root[data-theme="light"] .calendar-nav-btn {
+    background: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .calendar-month-header,
+:root[data-theme="light"] .calendar-day-cell {
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .calendar-day-cell.other-month {
+    color: #94a3b8;
+}
+
+:root[data-theme="light"] .calendar-day-cell.today {
+    background: var(--color-accent);
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .event-item {
+    background: rgba(15, 23, 42, 0.045);
+    border-color: rgba(15, 23, 42, 0.09);
+}
+
+:root[data-theme="light"] .event-item-summary {
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .event-item-time {
+    color: #475569;
+}
+
+:root[data-theme="light"] .control-btn {
+    color: #1e293b;
+}
+
+:root[data-theme="light"] .control-btn:hover {
+    background: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] .btn-label {
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+}
+
+/* Invert white brand PNGs cleanly in Light mode so they are always visible */
+:root[data-theme="light"] .an-logo-img,
+:root[data-theme="light"] .niltab-tab[data-tab-id="home"] .niltab-tab-icon {
+    filter: brightness(0) saturate(100%) opacity(0.85);
+}
+
+:root[data-theme="light"] .engine-select-btn:hover {
+    background: rgba(15, 23, 42, 0.07);
+}
+
+:root[data-theme="light"] .engine-dropdown-list {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+:root[data-theme="light"] .engine-opt {
+    color: #334155;
+}
+
+:root[data-theme="light"] .engine-opt:hover {
+    background: rgba(15, 23, 42, 0.06);
+    color: #0f172a;
+}
+
+/* Light-mode Vertical Dock & Context Menu */
+:root[data-theme="light"] .dock-inner {
+    background: rgba(250, 251, 253, 0.86);
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .niltab-dock:hover .dock-inner,
+:root[data-theme="light"] .niltab-dock.menu-open .dock-inner {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(15, 23, 42, 0.2);
+}
+
+:root[data-theme="light"] .niltab-tab,
+:root[data-theme="light"] .dock-action-btn {
+    color: #475569;
+}
+
+:root[data-theme="light"] .niltab-tab:hover,
+:root[data-theme="light"] .dock-action-btn:hover {
+    background: rgba(15, 23, 42, 0.07);
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .niltab-tab.active {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .dock-divider {
+    background: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .tab-context-menu {
+    background: rgba(255, 255, 255, 0.97);
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme="light"] .tab-ctx-item {
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .tab-ctx-item:hover {
+    background: rgba(15, 23, 42, 0.07);
+}
+
+:root[data-theme="light"] .site-version {
+    color: #1e293b;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .version-github-link {
+    color: #1e293b;
+}
+
+:root[data-theme="light"] .desktop-promo-link {
+    background: rgba(255, 255, 255, 0.84);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+}
+
+:root[data-theme="light"] .desktop-promo-link:hover {
+    background: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
 }
