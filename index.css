@@ -2567,3 +2567,110 @@ body.web-tab-active .site-version {
 .tab-row-btn:hover {
     background: rgba(255, 255, 255, 0.18);
 }
+
+/* Web-Only Chrome Extension Recommendation Modal */
+#web-extension-notice-modal {
+    background: rgba(5, 7, 14, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 2500;
+    padding: 24px;
+}
+
+.web-ext-card {
+    width: 100%;
+    max-width: 580px;
+    padding: 36px 38px;
+    border-radius: 22px;
+    background: rgba(15, 19, 34, 0.94);
+    border: 1px solid rgba(84, 160, 255, 0.28);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 40px rgba(84, 160, 255, 0.12);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.web-ext-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.web-ext-card h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.web-ext-desc {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    max-width: 480px;
+}
+
+.web-ext-features {
+    width: 100%;
+    text-align: left;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.web-ext-features li {
+    position: relative;
+    padding-left: 22px;
+}
+
+.web-ext-features li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+}
+
+.web-ext-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.web-ext-primary-btn,
+.web-ext-secondary-btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.web-ext-secondary-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--color-text-muted);
+}
+
+.web-ext-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}

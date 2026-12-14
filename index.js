@@ -18,6 +18,7 @@ let activeTabId = HOME_TAB_ID;
 let initialTabApplied = false;
 let editingCustomTabId = null;
 let frameRulesReadyPromise = null;
+let webNoticeShown = false;
 
 // --- Security helpers ---
 // Escape untrusted text before interpolating it into HTML (text nodes or quoted attributes).
@@ -245,7 +246,14 @@ const i18n = {
         ph_hybrid_search: "Hızlı ara...",
         lbl_tab_native_mode: "Oturumlu Mod (Doğrudan sekmede aç — girişli siteler için)",
         lbl_tab_switch_native: "Oturumlu Moda Geç (Doğrudan Aç)",
-        lbl_tab_switch_iframe: "Gömülü Moda Geç (Iframe)"
+        lbl_tab_switch_iframe: "Gömülü Moda Geç (Iframe)",
+        web_ext_title: "NilTab, Chrome Eklentisi ile Çok Daha İyi Çalışır",
+        web_ext_desc: "Şu anda NilTab'ı web üzerinden görüntülüyorsunuz. Tam deneyim için Chrome / Brave eklentisi olarak kurmanız önerilir:",
+        web_ext_feat_1: "Yeni sekme açıldığında anında ve tamamen yerel olarak yüklenir.",
+        web_ext_feat_2: "Arc/Zen dikey dock ve NilTab üst şeridiyle başka web sitelerini ana yeni sekmen yapabilirsin.",
+        web_ext_feat_3: "Oturumlu Mod sayesinde Claude, Notion gibi giriş gerektiren siteler sorunsuz çalışır.",
+        web_ext_install_btn: "Chrome Eklentisini Kur",
+        web_ext_continue_btn: "Web'de Devam Et"
     },
     en: {
         weather: "WEATHER",
@@ -442,7 +450,14 @@ const i18n = {
         ph_hybrid_search: "Quick search...",
         lbl_tab_native_mode: "Logged-in Mode (Open natively with NilTab overlay)",
         lbl_tab_switch_native: "Switch to Logged-in Mode",
-        lbl_tab_switch_iframe: "Switch to Embedded Mode (Iframe)"
+        lbl_tab_switch_iframe: "Switch to Embedded Mode (Iframe)",
+        web_ext_title: "NilTab Works Much Better as a Chrome Extension",
+        web_ext_desc: "You are currently viewing NilTab on the web. For the full experience, install it as a Chrome / Brave extension:",
+        web_ext_feat_1: "Loads instantaneously and locally on every new tab.",
+        web_ext_feat_2: "Use the Arc/Zen vertical dock and NilTab top bar to make any website your default new tab.",
+        web_ext_feat_3: "Logged-in Mode lets sites like Claude and Notion work seamlessly with your browser session.",
+        web_ext_install_btn: "Install Chrome Extension",
+        web_ext_continue_btn: "Continue on Web"
     },
     de: {
         weather: "WETTER",
@@ -639,7 +654,14 @@ const i18n = {
         ph_hybrid_search: "Schnellsuche...",
         lbl_tab_native_mode: "Angemeldeter Modus (Direkt im Tab mit NilTab-Overlay öffnen)",
         lbl_tab_switch_native: "In angemeldeten Modus wechseln",
-        lbl_tab_switch_iframe: "In eingebetteten Modus wechseln (Iframe)"
+        lbl_tab_switch_iframe: "In eingebetteten Modus wechseln (Iframe)",
+        web_ext_title: "NilTab funktioniert als Chrome-Erweiterung deutlich besser",
+        web_ext_desc: "Sie nutzen NilTab gerade im Web. Für das volle Erlebnis empfiehlt sich die Installation als Chrome- / Brave-Erweiterung:",
+        web_ext_feat_1: "Lädt sofort und vollständig lokal in jedem neuen Tab.",
+        web_ext_feat_2: "Nutzen Sie das Arc/Zen-Dock und die NilTab-Leiste für eigene Websites als Standard-Tab.",
+        web_ext_feat_3: "Im angemeldeten Modus funktionieren Seiten wie Claude oder Notion nahtlos mit Ihrer Sitzung.",
+        web_ext_install_btn: "Chrome-Erweiterung installieren",
+        web_ext_continue_btn: "Im Web fortfahren"
     },
     ru: {
         weather: "ПОГОДА",
@@ -836,7 +858,14 @@ const i18n = {
         ph_hybrid_search: "Быстрый поиск...",
         lbl_tab_native_mode: "Режим входа (Открывать напрямую с панелью NilTab)",
         lbl_tab_switch_native: "Переключить на режим входа",
-        lbl_tab_switch_iframe: "Переключить на встроенный режим (Iframe)"
+        lbl_tab_switch_iframe: "Переключить на встроенный режим (Iframe)",
+        web_ext_title: "NilTab работает намного лучше в расширении Chrome",
+        web_ext_desc: "Сейчас вы открыли NilTab через веб. Для полноценной работы рекомендуем установить расширение для Chrome / Brave:",
+        web_ext_feat_1: "Мгновенная локальная загрузка на каждой новой вкладке.",
+        web_ext_feat_2: "Вертикальная панель Arc/Zen и верхняя панель NilTab позволяют сделать любой сайт новой вкладкой.",
+        web_ext_feat_3: "Режим входа позволяет без проблем открывать Claude, Notion и другие сайты с вашей сессией.",
+        web_ext_install_btn: "Установить расширение Chrome",
+        web_ext_continue_btn: "Продолжить в браузере"
     },
     mk: {
         weather: "ВРЕМЕ",
@@ -1033,7 +1062,14 @@ const i18n = {
         ph_hybrid_search: "Брзо пребарување...",
         lbl_tab_native_mode: "Најавен режим (Отвори директно со NilTab лента)",
         lbl_tab_switch_native: "Префрли во најавен режим",
-        lbl_tab_switch_iframe: "Префрли во вграден режим (Iframe)"
+        lbl_tab_switch_iframe: "Префрли во вграден режим (Iframe)",
+        web_ext_title: "NilTab работи многу подобро како Chrome екстензија",
+        web_ext_desc: "Моментално го отворате NilTab преку веб. За целосно искуство, инсталирајте го како Chrome / Brave екстензија:",
+        web_ext_feat_1: "Се вчитува моментално и целосно локално на секое ново јазиче.",
+        web_ext_feat_2: "Со Arc/Zen вертикалниот док и горната лента NilTab, секоја веб-страница може да биде почетно јазиче.",
+        web_ext_feat_3: "Најавениот режим овозможува Claude, Notion и други страници да работат со вашата сесија.",
+        web_ext_install_btn: "Инсталирај Chrome екстензија",
+        web_ext_continue_btn: "Продолжи на веб"
     }
 };
 
@@ -1198,6 +1234,13 @@ function initApp() {
     initQuoteWidget();
     initMediaController();
     initCustomTabs();
+
+    // Show prominent Chrome Extension recommendation modal ONLY when opened from the web
+    if (!IS_EXTENSION && !webNoticeShown) {
+        webNoticeShown = true;
+        const webModal = document.getElementById('web-extension-notice-modal');
+        if (webModal) webModal.classList.remove('hidden');
+    }
     
     const activeEngine = appSettings.search_engine || 'google';
     setSearchEngine(activeEngine);
@@ -2559,6 +2602,7 @@ function handleEscapeKey() {
     const click = (id) => { const b = document.getElementById(id); if (b) b.click(); };
 
     // Context menu and dialogs sit above the settings modal, so they are closed first
+    if (isOpen('web-extension-notice-modal')) return click('btn-web-ext-continue');
     if (isOpen('tab-context-menu')) return closeTabContextMenu();
     if (isOpen('tab-dialog')) return click('btn-dialog-tab-cancel');
     if (isOpen('shortcut-dialog')) return click('btn-dialog-shortcut-cancel');
@@ -2586,7 +2630,8 @@ function isUiOverlayActive() {
         !document.getElementById('voice-overlay').classList.contains('hidden') ||
         !document.getElementById('shortcut-dialog').classList.contains('hidden') ||
         !document.getElementById('event-dialog').classList.contains('hidden') ||
-        !document.getElementById('tab-dialog').classList.contains('hidden');
+        !document.getElementById('tab-dialog').classList.contains('hidden') ||
+        !document.getElementById('web-extension-notice-modal').classList.contains('hidden');
 }
 
 // --- Voice Assistant ---
@@ -4275,7 +4320,7 @@ async function switchToTab(tabId) {
         if (viewport) viewport.classList.add('hidden');
         if (webControls) webControls.classList.add('hidden');
         document.body.classList.remove('web-tab-active');
-        document.title = 'NilTab Dashboard';
+        document.title = 'NilTab';
         renderTopTabBar();
         return;
     }
@@ -4672,6 +4717,14 @@ function setupCustomTabListeners() {
     const cancelBtn = document.getElementById('btn-dialog-tab-cancel');
     if (cancelBtn) {
         cancelBtn.addEventListener('click', closeTabDialog);
+    }
+
+    const webExtContinueBtn = document.getElementById('btn-web-ext-continue');
+    if (webExtContinueBtn) {
+        webExtContinueBtn.addEventListener('click', () => {
+            const modal = document.getElementById('web-extension-notice-modal');
+            if (modal) modal.classList.add('hidden');
+        });
     }
 
     ['diag-tab-name', 'diag-tab-url'].forEach((id) => {
