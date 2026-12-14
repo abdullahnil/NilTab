@@ -3746,3 +3746,49 @@ body.is-extension .desktop-promo-link {
     font-size: 0.8rem;
     color: var(--color-text-muted);
 }
+
+/* Minimal Google Calendar header icon & clickable selected calendar day */
+.gcal-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    color: var(--color-text-muted);
+    transition: color 0.16s ease, background 0.16s ease;
+}
+
+.gcal-icon-btn:hover {
+    color: var(--color-accent);
+}
+
+.calendar-day-cell:not(.other-month) {
+    cursor: pointer;
+}
+
+.calendar-day-cell:not(.other-month):hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+}
+
+.calendar-day-cell.selected {
+    background: var(--color-accent-soft) !important;
+    border: 1px solid var(--color-accent);
+    color: #ffffff !important;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+}
+
+:root[data-theme="light"] .calendar-day-cell.selected {
+    color: #0f172a !important;
+}
+
+.events-pane-header.is-filtered {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--color-accent);
+    cursor: pointer;
+}

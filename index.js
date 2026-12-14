@@ -2591,6 +2591,7 @@ function initShortcuts() {
 // --- Calendar Widget ---
 const ICAL_SYNC_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
 let icalSyncInFlight = false;
+let selectedCalendarDate = null; // 'YYYY-MM-DD' when user clicks a day cell
 
 async function initCalendar(forceIcalSync = false) {
     // Combine local events + uploaded .ics events + cached live iCal feed events
@@ -2628,24 +2629,30 @@ async function initCalendar(forceIcalSync = false) {
     }
 }
 
-function fetchIcalViaExtension(url) {
-    return new Promise((resolve) => {
-        if (!IS_EXTENSION) {
-            resolve({ ok: false, error: 'extension_required' });
-            return;
+async function fetchIcalViaExtension(url) {
+    if (!IS_EXTENSION) {
+        return { ok: false, error: 'extension_required' };
+    }
+    const safe = safeHttpUrl(url);
+    if (!safe) {
+        return { ok: false, error: 'invalid_url' };
+    }
+    // Extension pages have direct host_permissions — fetch directly without SW message-port timeout issues
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+        const res = await fetch(safe, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+        const text = await res.text();
+        if (!text || !text.includes('BEGIN:VCALENDAR')) {
+            return { ok: false, error: 'not_ics' };
         }
-        try {
-            chrome.runtime.sendMessage({ type: 'NILTAB_FETCH_ICAL', url }, (res) => {
-                if (chrome.runtime.lastError) {
-                    resolve({ ok: false, error: chrome.runtime.lastError.message });
-                    return;
-                }
-                resolve(res || { ok: false, error: 'no_response' });
-            });
-        } catch (err) {
-            resolve({ ok: false, error: String(err) });
-        }
-    });
+        return { ok: true, text };
+    } catch (err) {
+        clearTimeout(timer);
+        return { ok: false, error: (err && err.name === 'AbortError') ? 'timeout' : String(err.message || err) };
+    }
 }
 
 async function syncSingleIcalFeed(feed) {
@@ -2829,6 +2836,16 @@ function renderCalendarGrid() {
         if (hasEvent) {
             cell.classList.add('has-events');
         }
+        if (selectedCalendarDate === dayStr) {
+            cell.classList.add('selected');
+        }
+
+        cell.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedCalendarDate = (selectedCalendarDate === dayStr) ? null : dayStr;
+            renderCalendarGrid();
+            renderUpcomingEvents();
+        });
 
         daysEl.appendChild(cell);
     }
@@ -2846,6 +2863,7 @@ function renderCalendarGrid() {
 
 function renderUpcomingEvents() {
     const listEl = document.getElementById('calendar-events-list');
+    const headerEl = document.querySelector('#calendar-widget .events-pane-header');
     listEl.innerHTML = '';
 
     const lang = appSettings.language || 'tr';
@@ -2854,28 +2872,57 @@ function renderUpcomingEvents() {
     const locale = localeMap[lang] || 'tr-TR';
 
     const now = new Date();
+    let sorted = [];
 
-    // Sort events by date
-    const sorted = calendarEvents.filter(e => {
-        if (!e.start) return false;
-        // Keep upcoming or today's events
-        const startD = new Date(e.start);
-        return startD >= new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    }).sort((a, b) => new Date(a.start) - new Date(b.start));
+    if (selectedCalendarDate) {
+        const [sy, sm, sd] = selectedCalendarDate.split('-').map(Number);
+        const selDateObj = new Date(sy, sm - 1, sd);
+        if (headerEl) {
+            headerEl.classList.add('is-filtered');
+            headerEl.innerHTML = '';
+            const lbl = document.createElement('span');
+            lbl.textContent = selDateObj.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+            const clr = document.createElement('span');
+            clr.textContent = '×';
+            headerEl.append(lbl, clr);
+            headerEl.onclick = (e) => {
+                e.stopPropagation();
+                selectedCalendarDate = null;
+                renderCalendarGrid();
+                renderUpcomingEvents();
+            };
+        }
+        sorted = calendarEvents
+            .filter(e => typeof e.start === 'string' && e.start.startsWith(selectedCalendarDate))
+            .sort((a, b) => new Date(a.start) - new Date(b.start));
+    } else {
+        if (headerEl) {
+            headerEl.classList.remove('is-filtered');
+            headerEl.textContent = t.upcoming;
+            headerEl.onclick = null;
+        }
+        sorted = calendarEvents.filter(e => {
+            if (!e.start) return false;
+            const startD = new Date(e.start);
+            return startD >= new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }).sort((a, b) => new Date(a.start) - new Date(b.start));
+    }
 
     if (sorted.length === 0) {
-        listEl.innerHTML = `<div style="font-size: 0.75rem; color: var(--color-text-dim); text-align: center; padding: 10px;">${t.no_events}</div>`;
+        listEl.innerHTML = `<div style="font-size: 0.75rem; color: var(--color-text-dim); text-align: center; padding: 10px;">${escapeHtml(t.no_events)}</div>`;
         return;
     }
 
-    // Display top 5 events
-    sorted.slice(0, 5).forEach(e => {
+    const toDisplay = selectedCalendarDate ? sorted : sorted.slice(0, 5);
+    toDisplay.forEach(e => {
         const item = document.createElement('div');
         item.className = 'event-item';
 
         const eventDate = new Date(e.start);
-        const timeStr = eventDate.toLocaleDateString(locale, { day: 'numeric', month: 'short' }) + ' ' +
-            eventDate.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+        const timeStr = selectedCalendarDate
+            ? eventDate.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
+            : (eventDate.toLocaleDateString(locale, { day: 'numeric', month: 'short' }) + ' ' +
+                eventDate.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }));
 
         item.innerHTML = `
             <div class="event-item-summary">${escapeHtml(e.summary)}</div>
@@ -3841,11 +3888,14 @@ function setupEventListeners() {
         }
     });
 
-    // Add Custom Calendar Event Button & Dialog
-    document.getElementById('add-event-btn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        document.getElementById('event-dialog').classList.remove('hidden');
-    });
+    // Add Custom Calendar Event Button & Dialog (guarded since header now uses Google Calendar icon)
+    const addEventBtn = document.getElementById('add-event-btn');
+    if (addEventBtn) {
+        addEventBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('event-dialog').classList.remove('hidden');
+        });
+    }
 
     document.getElementById('btn-dialog-event-cancel').addEventListener('click', () => {
         document.getElementById('event-dialog').classList.add('hidden');
