@@ -572,16 +572,6 @@ body.dock-pinned-right .dashboard-layout {
     color: #000;
 }
 
-.calendar-day-cell.has-events::after {
-    content: '';
-    position: absolute;
-    bottom: 2px;
-    width: 4px;
-    height: 4px;
-    background-color: var(--color-success);
-    border-radius: 50%;
-}
-
 .calendar-events-pane {
     flex: 1;
     display: flex;

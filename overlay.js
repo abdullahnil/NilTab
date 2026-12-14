@@ -312,8 +312,8 @@
         const ds = diff % 60;
         let cd = '';
         if (dh > 0) cd += `${dh}${t.hours} `;
-        if (dm > 0 || dh > 0) cd += `${dm}${t.minutes} `;
-        cd += `${ds}${t.seconds}`;
+        if (dm > 0 || dh > 0) cd += `${String(dm).padStart(2, '0')}${t.minutes} `;
+        cd += `${String(ds).padStart(2, '0')}${t.seconds}`;
 
         const nextEl = shadow.getElementById('nt-prayer-next');
         if (nextEl) {
@@ -325,7 +325,7 @@
 
     function scheduleExactClockTick() {
         if (clockTimer) clearTimeout(clockTimer);
-        const delay = Math.max(1, 1000 - (Date.now() % 1000));
+        const delay = 1000 - (Date.now() % 1000) + 10;
         clockTimer = setTimeout(() => {
             updateClockAndPrayers();
             scheduleExactClockTick();

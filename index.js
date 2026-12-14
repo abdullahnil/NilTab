@@ -1502,8 +1502,8 @@ function initClock() {
 
 function scheduleClockTick() {
     if (clockIntervalId) clearTimeout(clockIntervalId);
-    // Align tightly to the OS second boundary so there is no 1-second lag vs system clock
-    const delay = Math.max(1, 1000 - (Date.now() % 1000));
+    // Wake up right after the OS second boundary (+10ms avoids early-fire 1s lag)
+    const delay = 1000 - (Date.now() % 1000) + 10;
     clockIntervalId = setTimeout(() => {
         updateClock();
         scheduleClockTick();
@@ -1569,9 +1569,9 @@ function updateClock() {
         hybridDateEl.textContent = now.toLocaleDateString(locale, { day: 'numeric', month: 'short', weekday: 'short' });
     }
 
-    // Update prayer countdown every second if timings are loaded
+    // Update prayer countdown using the exact same `now` timestamp as the clock
     if (loadedPrayers) {
-        updateActivePrayerTime(loadedPrayers);
+        updateActivePrayerTime(loadedPrayers, now);
     }
 }
 
@@ -1957,9 +1957,9 @@ async function initPrayerTimes() {
     }
 }
 
-function updateActivePrayerTime(prayers) {
+function updateActivePrayerTime(prayers, nowOverride) {
     if (!prayers) return;
-    const now = new Date();
+    const now = nowOverride || new Date();
     const currTimeSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
     const lang = appSettings.language || 'tr';
     const t = i18n[lang] || i18n.tr;
@@ -2027,8 +2027,8 @@ function updateActivePrayerTime(prayers) {
 
     let countdownStr = "";
     if (diffHrs > 0) countdownStr += `${diffHrs}${t.hours} `;
-    if (diffMins > 0 || diffHrs > 0) countdownStr += `${diffMins}${t.minutes} `;
-    countdownStr += `${diffSecs}${t.seconds}`;
+    if (diffMins > 0 || diffHrs > 0) countdownStr += `${String(diffMins).padStart(2, '0')}${t.minutes} `;
+    countdownStr += `${String(diffSecs).padStart(2, '0')}${t.seconds}`;
 
     const nextPrayerName = times[nextIdx].name;
     const template = t.countdown_template || "{time} remaining until {name}";
