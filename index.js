@@ -1402,6 +1402,44 @@ async function loadSettingsAndInit() {
         localStorage.setItem('niltab_settings', JSON.stringify(appSettings));
         localStorage.removeItem('nilsaver_settings');
     }
+    // Optional URL theme preview overrides from the landing Theme Studio (applied once on initial load)
+    let launchedWithThemePreview = false;
+    if (!listenersReady && window.location.search) {
+        try {
+            const qp = new URLSearchParams(window.location.search);
+            const qTheme = qp.get('theme');
+            const qAccent = qp.get('accent');
+            const qRadius = qp.get('radius');
+            const qLang = qp.get('lang');
+            const validThemes = ['glass', 'sheer', 'light', 'oled'];
+            const validAccents = ['blue', 'coral', 'emerald', 'amber', 'violet', 'mono'];
+            const validRadii = ['balanced', 'sharp', 'round'];
+            const validLangs = ['tr', 'en', 'de', 'ru', 'mk'];
+            if (qTheme && validThemes.includes(qTheme)) {
+                appSettings.theme = qTheme;
+                launchedWithThemePreview = true;
+                if (qTheme === 'sheer' && (!appSettings.background_type || appSettings.background_type === 'gradient')) {
+                    appSettings.background_type = 'image';
+                    appSettings.background_path = 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1400&q=80';
+                    appSettings.background_brightness = 78;
+                }
+            }
+            if (qAccent && validAccents.includes(qAccent)) {
+                appSettings.accent = qAccent;
+                launchedWithThemePreview = true;
+            }
+            if (qRadius && validRadii.includes(qRadius)) {
+                appSettings.radius = qRadius;
+                launchedWithThemePreview = true;
+            }
+            if (qLang && validLangs.includes(qLang)) {
+                appSettings.language = qLang;
+            }
+        } catch (_) {}
+    }
+    if (launchedWithThemePreview) {
+        webNoticeShown = true;
+    }
     initApp();
     // Listeners are attached once; later calls (settings cancel/close) only re-read settings
     // and refresh the widgets. Re-attaching them caused duplicated handlers.

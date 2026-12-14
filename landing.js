@@ -16,8 +16,14 @@ const LANDING_I18N = {
         pg_live: "Canlı Pano", pg_hybrid: "Hibrit & Split", pg_weather: "Hava", pg_settings: "Ayarlar", pg_whiteboard: "Tahta",
         t_dark: "Koyu", t_sheer: "Şeffaf", t_light: "Açık",
         mn_weather: "Hava Durumu", mn_prayers: "Namaz Vakitleri", mn_search: "Google ile ara…", mn_shortcuts: "Kısayollar",
-        mn_quote: "\"Allah sana bir hayır dilerse, O'nun lütfunu geri çevirecek kimse yoktur.\"", mn_quote_src: "— Yûnus, 107",
+        mn_calendar: "Takvim", mn_cal_ev1: "Tasarım Gözden Geçirme",
         mn_next_fmt: "{name} vaktine {h}sa {m}dk {s}sn kaldı",
+        sc_step1: "Güneş · Açık", sc_step2: "İkindi · Şeffaf", sc_step3: "Akşam · Koyu", sc_step4: "Yatsı · OLED",
+        studio_title: "NilTab Tema Stüdyosu · Canlı Dene", studio_open_demo: "Bu temayla demoda aç",
+        studio_auto_on: "Oto akış", studio_auto_off: "Oto akışı aç",
+        studio_lbl_theme: "Tema", studio_lbl_accent: "Vurgu", studio_lbl_radius: "Köşe",
+        r_sharp: "Keskin", r_balanced: "Dengeli", r_round: "Oval",
+        acc_blue: "Mavi", acc_emerald: "Zümrüt", acc_amber: "Kehribar", acc_coral: "Mercan", acc_violet: "Mor", acc_mono: "Mono",
         labs_kicker: "CANLI MİKRO-DENEYİM", labs_h2_a: "Anlatmak yerine,", labs_h2_b: "doğrudan deneyin.",
         labs_sub: "Her kart kendi özelliğini canlı çalıştırır — sürükleyin, çizin, üzerine gelin.",
         lab1_t: "Bölünmüş Ekran", lab1_flip: "Yönü Çevir", lab1_d: "Ortadaki tutamacı sürükleyin — tek sekmede iki web sitesini yatay veya dikey kullanın.",
@@ -98,8 +104,14 @@ const LANDING_I18N = {
         pg_live: "Live Board", pg_hybrid: "Hybrid & Split", pg_weather: "Weather", pg_settings: "Settings", pg_whiteboard: "Whiteboard",
         t_dark: "Dark", t_sheer: "Sheer", t_light: "Light",
         mn_weather: "Weather", mn_prayers: "Prayer Times", mn_search: "Search Google…", mn_shortcuts: "Shortcuts",
-        mn_quote: "\"If Allah intends good for you, none can repel His bounty.\"", mn_quote_src: "— Yunus, 107",
+        mn_calendar: "Calendar", mn_cal_ev1: "Design Review",
         mn_next_fmt: "{h}h {m}m {s}s until {name}",
+        sc_step1: "Sunrise · Light", sc_step2: "Asr · Sheer", sc_step3: "Sunset · Dark", sc_step4: "Night · OLED",
+        studio_title: "NilTab Theme Studio · Try Live", studio_open_demo: "Open demo with this theme",
+        studio_auto_on: "Auto-flow", studio_auto_off: "Resume auto",
+        studio_lbl_theme: "Theme", studio_lbl_accent: "Accent", studio_lbl_radius: "Corners",
+        r_sharp: "Sharp", r_balanced: "Balanced", r_round: "Rounded",
+        acc_blue: "Blue", acc_emerald: "Emerald", acc_amber: "Amber", acc_coral: "Coral", acc_violet: "Violet", acc_mono: "Mono",
         labs_kicker: "MICRO-PLAYGROUND", labs_h2_a: "Don't just read,", labs_h2_b: "try it live.",
         labs_sub: "Each card runs its real interaction right here — drag, sketch, and hover.",
         lab1_t: "Split View", lab1_flip: "Flip Layout", lab1_d: "Drag the center handle — use two websites side by side or stacked in one tab.",
@@ -180,8 +192,14 @@ const LANDING_I18N = {
         pg_live: "Live-Pano", pg_hybrid: "Hybrid & Split", pg_weather: "Wetter", pg_settings: "Einstellungen", pg_whiteboard: "Whiteboard",
         t_dark: "Dunkel", t_sheer: "Transparent", t_light: "Hell",
         mn_weather: "Wetter", mn_prayers: "Gebetszeiten", mn_search: "Google durchsuchen…", mn_shortcuts: "Verknüpfungen",
-        mn_quote: "„Wenn Allah dir Gutes will, so kann niemand Seine Huld abwenden.“", mn_quote_src: "— Yunus, 107",
+        mn_calendar: "Kalender", mn_cal_ev1: "Design-Review",
         mn_next_fmt: "Noch {h}Std {m}Min {s}Sek bis {name}",
+        sc_step1: "Sonnenauf. · Hell", sc_step2: "Asr · Transp.", sc_step3: "Abend · Dunkel", sc_step4: "Nacht · OLED",
+        studio_title: "NilTab Themen-Studio · Live testen", studio_open_demo: "Demo mit diesem Thema öffnen",
+        studio_auto_on: "Auto-Fluss", studio_auto_off: "Auto starten",
+        studio_lbl_theme: "Thema", studio_lbl_accent: "Akzent", studio_lbl_radius: "Ecken",
+        r_sharp: "Kantig", r_balanced: "Ausgewogen", r_round: "Abgerundet",
+        acc_blue: "Blau", acc_emerald: "Smaragd", acc_amber: "Bernstein", acc_coral: "Koralle", acc_violet: "Violett", acc_mono: "Mono",
         labs_kicker: "MIKRO-SPIELWIESE", labs_h2_a: "Nicht nur lesen,", labs_h2_b: "direkt testen.",
         labs_sub: "Jede Karte führt ihre echte Interaktion live aus — ziehen, zeichnen, schweben.",
         lab1_t: "Geteilte Ansicht", lab1_flip: "Drehen", lab1_d: "Ziehen Sie den mittleren Griff — nutzen Sie zwei Webseiten nebeneinander oder übereinander.",
@@ -262,8 +280,14 @@ const LANDING_I18N = {
         pg_live: "Живая панель", pg_hybrid: "Гибрид и Split", pg_weather: "Погода", pg_settings: "Настройки", pg_whiteboard: "Доска",
         t_dark: "Тёмная", t_sheer: "Прозрач.", t_light: "Светлая",
         mn_weather: "Погода", mn_prayers: "Время намаза", mn_search: "Поиск в Google…", mn_shortcuts: "Ярлыки",
-        mn_quote: "«Если Аллах пожелает тебе блага, никто не сможет отвратить Его милость.»", mn_quote_src: "— Юнус, 107",
+        mn_calendar: "Календарь", mn_cal_ev1: "Обзор дизайна",
         mn_next_fmt: "До {name}: {h}ч {m}м {s}с",
+        sc_step1: "Восход · Светлая", sc_step2: "Аср · Прозрач.", sc_step3: "Закат · Тёмная", sc_step4: "Ночь · OLED",
+        studio_title: "Студия тем NilTab · Попробовать", studio_open_demo: "Открыть демо с этой темой",
+        studio_auto_on: "Автопоток", studio_auto_off: "Вкл. автопоток",
+        studio_lbl_theme: "Тема", studio_lbl_accent: "Акцент", studio_lbl_radius: "Углы",
+        r_sharp: "Острые", r_balanced: "Баланс", r_round: "Овальные",
+        acc_blue: "Синий", acc_emerald: "Изумруд", acc_amber: "Янтарь", acc_coral: "Коралл", acc_violet: "Фиолетовый", acc_mono: "Моно",
         labs_kicker: "МИКРО-ПЕСОЧНИЦА", labs_h2_a: "Не просто читайте,", labs_h2_b: "попробуйте вживую.",
         labs_sub: "Каждая карточка работает прямо здесь — перетаскивайте, рисуйте, наводите.",
         lab1_t: "Разделённый экран", lab1_flip: "Повернуть", lab1_d: "Потяните разделитель — работайте с двумя сайтами рядом или друг над другом в одной вкладке.",
@@ -344,8 +368,14 @@ const LANDING_I18N = {
         pg_live: "Жива табла", pg_hybrid: "Хибрид и Split", pg_weather: "Време", pg_settings: "Поставки", pg_whiteboard: "Табла",
         t_dark: "Темна", t_sheer: "Проѕирна", t_light: "Светла",
         mn_weather: "Време", mn_prayers: "Намаски времиња", mn_search: "Пребарај на Google…", mn_shortcuts: "Кратенки",
-        mn_quote: "„Ако Аллах ти посака добро, никој не може да ја спречи Неговата милост.“", mn_quote_src: "— Јунус, 107",
+        mn_calendar: "Календар", mn_cal_ev1: "Преглед на дизајн",
         mn_next_fmt: "До {name}: {h}ч {m}м {s}с",
+        sc_step1: "Изгреј. · Светла", sc_step2: "Икиндија · Проѕирна", sc_step3: "Акшам · Темна", sc_step4: "Јација · OLED",
+        studio_title: "Студио за теми NilTab · Пробај во живо", studio_open_demo: "Отвори демо со оваа тема",
+        studio_auto_on: "Авто-тек", studio_auto_off: "Вклучи авто-тек",
+        studio_lbl_theme: "Тема", studio_lbl_accent: "Акцент", studio_lbl_radius: "Агли",
+        r_sharp: "Остри", r_balanced: "Умерени", r_round: "Заоблени",
+        acc_blue: "Сина", acc_emerald: "Смарагд", acc_amber: "Килибар", acc_coral: "Корал", acc_violet: "Виолетова", acc_mono: "Моно",
         labs_kicker: "МИКРО-ИСКУСТВО", labs_h2_a: "Наместо да читате,", labs_h2_b: "пробајте веднаш.",
         labs_sub: "Секоја картичка работи во живо — влечете, цртајте, преминете со глувче.",
         lab1_t: "Поделен екран", lab1_flip: "Сврти", lab1_d: "Влечете ја рачката во средина — користете две веб-страници хоризонтално или вертикално во еден таб.",
@@ -420,6 +450,13 @@ const LANDING_I18N = {
 document.addEventListener('DOMContentLoaded', () => {
     const SUPPORTED = ['tr', 'en', 'de', 'ru', 'mk'];
     const LOCALE_MAP = { tr: 'tr-TR', en: 'en-US', de: 'de-DE', ru: 'ru-RU', mk: 'mk-MK' };
+    const DOW_MAP = {
+        tr: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'],
+        en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+        de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+        ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+        mk: ['Пн', 'Вт', 'Ср', 'Чт', 'Пе', 'Са', 'Не']
+    };
     const LIGHT_PHASES = new Set(['gunes', 'ogle', 'ikindi']);
     const SAMPLE_PRAYERS = [
         { key: 'imsak', h: 6, m: 45 },
@@ -429,7 +466,33 @@ document.addEventListener('DOMContentLoaded', () => {
         { key: 'aksam', h: 17, m: 58 },
         { key: 'yatsi', h: 19, m: 21 }
     ];
+    // 4-step synchronized scroll showcase sequence
+    const SHOWCASE_STEPS = [
+        { phase: 'gunes',  theme: 'light', accent: 'amber',   radius: 'balanced' },
+        { phase: 'ikindi', theme: 'sheer', accent: 'emerald', radius: 'round' },
+        { phase: 'aksam',  theme: 'glass', accent: 'blue',    radius: 'balanced' },
+        { phase: 'yatsi',  theme: 'oled',  accent: 'violet',  radius: 'sharp' }
+    ];
+    const THEME_LABEL_KEYS = { glass: 't_dark', sheer: 't_sheer', light: 't_light', oled: null };
+    const RADIUS_LABEL_KEYS = { sharp: 'r_sharp', balanced: 'r_balanced', round: 'r_round' };
+    const ACCENT_LABEL_KEYS = {
+        blue: 'acc_blue', emerald: 'acc_emerald', amber: 'acc_amber',
+        coral: 'acc_coral', violet: 'acc_violet', mono: 'acc_mono'
+    };
+
+    const mqMobile = window.matchMedia('(max-width: 900px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const isSimpleMode = () => mqMobile.matches || mqReduced.matches;
+
     let currentLang = 'tr';
+    const state = {
+        phase: 'gunes',
+        theme: 'light',
+        accent: 'amber',
+        radius: 'balanced',
+        step: 0,
+        autoFlow: true
+    };
 
     // 1. Detect initial language (?lang= -> localStorage -> navigator -> tr)
     const urlLang = new URLSearchParams(window.location.search).get('lang');
@@ -439,11 +502,22 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (savedLang && SUPPORTED.includes(savedLang)) currentLang = savedLang;
     else if (SUPPORTED.includes(navLang)) currentLang = navLang;
 
-    // 2. Living Time-of-Day Phase (auto from current local hour or saved choice)
+    // 2. Elements & State Sync (Phase + Mini-NilTab + Theme Studio HUD)
     const phaseBtns = document.querySelectorAll('.phase-btn');
     const icoMoon = document.getElementById('theme-ico-moon');
     const icoSun = document.getElementById('theme-ico-sun');
     const miniNt = document.getElementById('mini-nt');
+    const showcaseTrack = document.getElementById('showcase');
+    const showcaseWin = document.getElementById('showcase-win');
+    const progressFill = document.getElementById('sc-progress-fill');
+    const stepBtns = document.querySelectorAll('.sc-step-btn');
+    const statusBadge = document.getElementById('pg-live-status');
+    const autoBtn = document.getElementById('studio-auto-btn');
+    const autoLbl = document.getElementById('studio-auto-lbl');
+    const openDemoBtn = document.getElementById('studio-open-demo');
+    const hudThemeBtns = document.querySelectorAll('.hud-theme-btn');
+    const hudAccentBtns = document.querySelectorAll('.hud-accent-btn');
+    const hudRadiusBtns = document.querySelectorAll('.hud-radius-btn');
 
     function detectPhaseByHour(h) {
         if (h >= 4 && h < 7) return 'imsak';
@@ -454,8 +528,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return 'yatsi';
     }
 
+    function findMatchingStep() {
+        return SHOWCASE_STEPS.findIndex((s) =>
+            s.phase === state.phase && s.theme === state.theme &&
+            s.accent === state.accent && s.radius === state.radius
+        );
+    }
+
     function applyPhase(phase, persist = false) {
         if (!['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'].includes(phase)) phase = 'yatsi';
+        state.phase = phase;
         document.documentElement.setAttribute('data-phase', phase);
         if (persist) localStorage.setItem('niltab_landing_phase', phase);
         phaseBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-phase') === phase));
@@ -467,28 +549,116 @@ document.addEventListener('DOMContentLoaded', () => {
         if (icoSun) icoSun.style.display = isLight ? 'none' : 'block';
     }
 
-    const savedPhase = localStorage.getItem('niltab_landing_phase');
-    applyPhase(savedPhase || detectPhaseByHour(new Date().getHours()), false);
+    function syncStudioUI() {
+        if (miniNt) {
+            miniNt.setAttribute('data-nt-theme', state.theme);
+            miniNt.setAttribute('data-nt-accent', state.accent);
+            miniNt.setAttribute('data-nt-radius', state.radius);
+        }
+        hudThemeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nt-t') === state.theme));
+        hudAccentBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nt-a') === state.accent));
+        hudRadiusBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nt-r') === state.radius));
 
+        const matchedStep = state.autoFlow ? state.step : findMatchingStep();
+        stepBtns.forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-step')) === matchedStep));
+
+        if (openDemoBtn) {
+            openDemoBtn.href = `app.html?theme=${encodeURIComponent(state.theme)}&accent=${encodeURIComponent(state.accent)}&radius=${encodeURIComponent(state.radius)}`;
+        }
+
+        const dict = LANDING_I18N[currentLang] || LANDING_I18N.tr;
+        if (statusBadge) {
+            const pName = dict[`pt_${state.phase}`] || state.phase;
+            const tKey = THEME_LABEL_KEYS[state.theme];
+            const tName = tKey ? (dict[tKey] || state.theme) : 'OLED';
+            const aName = dict[ACCENT_LABEL_KEYS[state.accent]] || state.accent;
+            const rName = dict[RADIUS_LABEL_KEYS[state.radius]] || state.radius;
+            statusBadge.textContent = `${pName} · ${tName} · ${aName} · ${rName}`;
+        }
+        if (autoBtn) {
+            autoBtn.classList.toggle('active', state.autoFlow);
+            autoBtn.setAttribute('aria-pressed', String(state.autoFlow));
+        }
+        if (autoLbl) {
+            autoLbl.textContent = state.autoFlow ? dict.studio_auto_on : dict.studio_auto_off;
+        }
+    }
+
+    function applyShowcaseStep(idx, persistPhase = false) {
+        const clamped = Math.max(0, Math.min(SHOWCASE_STEPS.length - 1, idx));
+        const cfg = SHOWCASE_STEPS[clamped];
+        state.step = clamped;
+        state.theme = cfg.theme;
+        state.accent = cfg.accent;
+        state.radius = cfg.radius;
+        applyPhase(cfg.phase, persistPhase);
+        syncStudioUI();
+    }
+
+    function pauseAutoFlow() {
+        if (!state.autoFlow) return;
+        state.autoFlow = false;
+        syncStudioUI();
+    }
+
+    // Initial showcase state: Desktop auto-flow begins cleanly at Step 0 (Güneş + Açık / Kehribar / Dengeli);
+    // Mobile / reduced-motion starts in simple mode using local hour (or saved manual preference).
+    if (isSimpleMode()) {
+        state.autoFlow = false;
+        const savedPhase = localStorage.getItem('niltab_landing_phase');
+        const p = savedPhase || detectPhaseByHour(new Date().getHours());
+        state.theme = LIGHT_PHASES.has(p) ? 'light' : 'glass';
+        state.accent = LIGHT_PHASES.has(p) ? 'amber' : 'blue';
+        state.radius = 'balanced';
+        applyPhase(p, false);
+        syncStudioUI();
+    } else {
+        applyShowcaseStep(0, false);
+    }
+
+    // Manual phase clicks (top rhythm strip & quick navbar toggle) pause scroll auto-flow
     phaseBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
             const p = btn.getAttribute('data-phase');
+            pauseAutoFlow();
             applyPhase(p, true);
-            // Gently sync mini-NilTab light/dark when user scrubs day/night
-            if (miniNt) {
-                const targetMini = LIGHT_PHASES.has(p) ? 'light' : 'glass';
-                miniNt.setAttribute('data-nt-theme', targetMini);
-                document.querySelectorAll('.pg-tbtn').forEach((t) => t.classList.toggle('active', t.getAttribute('data-nt-t') === targetMini));
-            }
+            state.theme = LIGHT_PHASES.has(p) ? 'light' : 'glass';
+            syncStudioUI();
         });
     });
 
     const themeQuickBtn = document.getElementById('theme-quick-toggle');
     if (themeQuickBtn) {
         themeQuickBtn.addEventListener('click', () => {
+            pauseAutoFlow();
             const cur = document.documentElement.getAttribute('data-phase') || 'yatsi';
             const next = LIGHT_PHASES.has(cur) ? 'yatsi' : 'ogle';
             applyPhase(next, true);
+            state.theme = LIGHT_PHASES.has(next) ? 'light' : 'glass';
+            syncStudioUI();
+        });
+    }
+
+    // Step pills click (jump straight to preset and pause auto-flow)
+    stepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-step'));
+            state.autoFlow = false;
+            document.querySelector('.pg-view-btn[data-view="live"]')?.click();
+            applyShowcaseStep(idx, true);
+            if (progressFill) progressFill.style.width = `${Math.round(((idx + 1) / SHOWCASE_STEPS.length) * 100)}%`;
+        });
+    });
+
+    // Auto-flow toggle button
+    if (autoBtn) {
+        autoBtn.addEventListener('click', () => {
+            if (isSimpleMode()) return;
+            state.autoFlow = !state.autoFlow;
+            if (state.autoFlow) {
+                updateScrollShowcase(true);
+            }
+            syncStudioUI();
         });
     }
 
@@ -496,6 +666,63 @@ document.addEventListener('DOMContentLoaded', () => {
     const langBtn = document.getElementById('lang-btn');
     const langCurrent = document.getElementById('lang-current');
     const langMenu = document.getElementById('lang-menu');
+
+    function renderMiniCalendar() {
+        const monthEl = document.getElementById('mn-cal-month');
+        const dowEl = document.getElementById('mn-cal-dow');
+        const gridEl = document.getElementById('mn-cal-grid');
+        if (!monthEl || !dowEl || !gridEl) return;
+
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const today = now.getDate();
+
+        try {
+            const label = new Intl.DateTimeFormat(LOCALE_MAP[currentLang] || 'tr-TR', {
+                month: 'long', year: 'numeric'
+            }).format(now);
+            monthEl.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+        } catch {
+            monthEl.textContent = `${month + 1}/${year}`;
+        }
+
+        const dows = DOW_MAP[currentLang] || DOW_MAP.tr;
+        dowEl.textContent = '';
+        dows.forEach((d) => {
+            const s = document.createElement('span');
+            s.textContent = d;
+            dowEl.appendChild(s);
+        });
+
+        const firstDow = (new Date(year, month, 1).getDay() + 6) % 7; // Monday = 0
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const prevMonthDays = new Date(year, month, 0).getDate();
+        const totalCells = firstDow + daysInMonth > 35 ? 42 : 35;
+        const eventDay2 = today + 3 <= daysInMonth ? today + 3 : Math.max(1, today - 3);
+
+        gridEl.textContent = '';
+        for (let i = 0; i < totalCells; i++) {
+            const cell = document.createElement('span');
+            cell.className = 'mn-cal-day';
+            if (i < firstDow) {
+                cell.textContent = String(prevMonthDays - firstDow + i + 1);
+                cell.classList.add('is-out');
+            } else if (i >= firstDow + daysInMonth) {
+                cell.textContent = String(i - (firstDow + daysInMonth) + 1);
+                cell.classList.add('is-out');
+            } else {
+                const dayNum = i - firstDow + 1;
+                cell.textContent = String(dayNum);
+                if (dayNum === today) {
+                    cell.classList.add('is-today', 'has-ev');
+                } else if (dayNum === eventDay2) {
+                    cell.classList.add('has-ev');
+                }
+            }
+            gridEl.appendChild(cell);
+        }
+    }
 
     function applyLang(lang) {
         if (!SUPPORTED.includes(lang)) lang = 'tr';
@@ -509,10 +736,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const key = el.getAttribute('data-i18n');
             if (dict[key] !== undefined) el.textContent = dict[key];
         });
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-title');
+            if (dict[key] !== undefined) {
+                el.setAttribute('title', dict[key]);
+                el.setAttribute('aria-label', dict[key]);
+            }
+        });
         document.querySelectorAll('.lang-opt').forEach((opt) => {
             opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
         });
         tickMiniClock();
+        renderMiniCalendar();
+        syncStudioUI();
     }
 
     if (langBtn && langMenu) {
@@ -535,11 +771,84 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Sticky nav border on scroll
+    // 4. Sticky nav border + Scroll-Driven Sticky Theme Showcase (3D entrance + 4 synchronized stages)
     const siteNav = document.getElementById('site-nav');
-    const onScroll = () => { if (siteNav) siteNav.classList.toggle('scrolled', window.scrollY > 8); };
+    let scrollTicking = false;
+
+    function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+    function updateScrollShowcase(forceStep = false) {
+        if (siteNav) siteNav.classList.toggle('scrolled', window.scrollY > 8);
+        if (!showcaseTrack || !showcaseWin) return;
+
+        if (isSimpleMode()) {
+            showcaseWin.style.setProperty('--enter-scale', '1');
+            showcaseWin.style.setProperty('--enter-rot', '0deg');
+            showcaseWin.style.setProperty('--enter-y', '0px');
+            return;
+        }
+
+        const stickyTop = 68;
+        const rect = showcaseTrack.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+
+        // Subtle 3D scale + tilt entrance as showcase rises to the sticky pin point
+        if (rect.top > stickyTop) {
+            const raw = Math.max(0, Math.min(1, 1 - (rect.top - stickyTop) / (vh * 0.52)));
+            const e = easeOutCubic(raw);
+            showcaseWin.style.setProperty('--enter-scale', (0.93 + 0.07 * e).toFixed(4));
+            showcaseWin.style.setProperty('--enter-rot', `${((1 - e) * 8.5).toFixed(2)}deg`);
+            showcaseWin.style.setProperty('--enter-y', `${((1 - e) * 18).toFixed(1)}px`);
+        } else {
+            showcaseWin.style.setProperty('--enter-scale', '1');
+            showcaseWin.style.setProperty('--enter-rot', '0deg');
+            showcaseWin.style.setProperty('--enter-y', '0px');
+        }
+
+        // Map vertical scroll across the ~240vh sticky track into 4 synchronized stages
+        const scrollable = Math.max(1, showcaseTrack.offsetHeight - vh * 0.86);
+        const scrolled = Math.max(0, stickyTop - rect.top);
+        const progress = Math.max(0, Math.min(1, scrolled / scrollable));
+
+        if (progressFill && state.autoFlow) {
+            progressFill.style.width = `${(progress * 100).toFixed(1)}%`;
+        }
+
+        if (state.autoFlow) {
+            let nextStep = 0;
+            if (progress >= 0.78) nextStep = 3;
+            else if (progress >= 0.52) nextStep = 2;
+            else if (progress >= 0.24) nextStep = 1;
+            else nextStep = 0;
+
+            if (forceStep || nextStep !== state.step || state.phase !== SHOWCASE_STEPS[nextStep].phase) {
+                applyShowcaseStep(nextStep, false);
+            }
+        }
+    }
+
+    const onScroll = () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+            scrollTicking = false;
+            updateScrollShowcase(false);
+        });
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', onScroll, { passive: true });
+    const onModeChange = () => {
+        if (isSimpleMode()) {
+            state.autoFlow = false;
+        }
+        updateScrollShowcase(false);
+        syncStudioUI();
+    };
+    mqMobile.addEventListener('change', onModeChange);
+    mqReduced.addEventListener('change', onModeChange);
+    updateScrollShowcase(false);
 
     // 5. Live Mini-NilTab Clock, Localized Date & Prayer Countdown
     const hmEl = document.getElementById('mn-hm');
@@ -602,7 +911,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (v === 'live') {
                 if (miniNt) miniNt.classList.remove('hidden');
                 if (shotImg) shotImg.classList.add('hidden');
-                if (liveCtrl) { liveCtrl.style.opacity = '1'; liveCtrl.style.pointerEvents = 'auto'; }
+                if (liveCtrl) liveCtrl.style.opacity = '1';
             } else {
                 if (miniNt) miniNt.classList.add('hidden');
                 if (shotImg) {
@@ -610,28 +919,36 @@ document.addEventListener('DOMContentLoaded', () => {
                     shotImg.alt = btn.textContent;
                     shotImg.classList.remove('hidden');
                 }
-                if (liveCtrl) { liveCtrl.style.opacity = '0.35'; liveCtrl.style.pointerEvents = 'none'; }
+                if (liveCtrl) liveCtrl.style.opacity = '0.72';
             }
         });
     });
 
-    document.querySelectorAll('.pg-tbtn').forEach((btn) => {
+    hudThemeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            document.querySelectorAll('.pg-tbtn').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            if (miniNt) miniNt.setAttribute('data-nt-theme', btn.getAttribute('data-nt-t'));
+            pauseAutoFlow();
+            state.theme = btn.getAttribute('data-nt-t') || 'glass';
+            // Ensure Live Board view is active when user customizes theme
+            document.querySelector('.pg-view-btn[data-view="live"]')?.click();
+            syncStudioUI();
         });
     });
 
-    document.querySelectorAll('.pg-dot').forEach((dot) => {
+    hudAccentBtns.forEach((dot) => {
         dot.addEventListener('click', () => {
-            document.querySelectorAll('.pg-dot').forEach((d) => d.classList.remove('active'));
-            dot.classList.add('active');
-            const hex = dot.getAttribute('data-nt-a');
-            if (miniNt && hex) {
-                miniNt.style.setProperty('--nt-accent', hex);
-                miniNt.style.setProperty('--nt-accent-soft', hex + '28');
-            }
+            pauseAutoFlow();
+            state.accent = dot.getAttribute('data-nt-a') || 'blue';
+            document.querySelector('.pg-view-btn[data-view="live"]')?.click();
+            syncStudioUI();
+        });
+    });
+
+    hudRadiusBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            pauseAutoFlow();
+            state.radius = btn.getAttribute('data-nt-r') || 'balanced';
+            document.querySelector('.pg-view-btn[data-view="live"]')?.click();
+            syncStudioUI();
         });
     });
 

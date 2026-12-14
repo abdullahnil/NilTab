@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" data-phase="yatsi">
+<html lang="tr" data-phase="gunes">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -109,101 +109,203 @@
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="meta_browsers">Chrome, Brave, Edge &amp; Firefox</span></span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="meta_langs">5 dil: TR, EN, DE, RU, MK</span></span>
       </div>
+    </div>
+  </header>
 
-      <!-- Interactive Playground Frame -->
-      <div class="playground-win">
-        <div class="pg-chrome">
-          <div class="pg-left">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <div class="pg-view-tabs" role="tablist">
-              <button type="button" class="pg-view-btn active" data-view="live" data-i18n="pg_live">Canlı Pano</button>
-              <button type="button" class="pg-view-btn" data-view="hybrid" data-i18n="pg_hybrid">Hibrit &amp; Split</button>
-              <button type="button" class="pg-view-btn" data-view="weather" data-i18n="pg_weather">Hava</button>
-              <button type="button" class="pg-view-btn" data-view="settings" data-i18n="pg_settings">Ayarlar</button>
-              <button type="button" class="pg-view-btn" data-view="whiteboard" data-i18n="pg_whiteboard">Tahta</button>
-            </div>
-          </div>
+  <!-- 3b. Scroll-Driven Sticky Theme Showcase (~240vh) + Theme Studio HUD -->
+  <section class="showcase-track" id="showcase">
+    <div class="showcase-sticky" id="showcase-sticky">
+      <div class="wrap">
+        <div class="showcase-steps" id="showcase-steps" role="tablist" aria-label="Theme showcase steps">
+          <button type="button" class="sc-step-btn active" data-step="0">
+            <span class="sc-num">01</span>
+            <span class="sc-lbl" data-i18n="sc_step1">Güneş · Açık</span>
+          </button>
+          <button type="button" class="sc-step-btn" data-step="1">
+            <span class="sc-num">02</span>
+            <span class="sc-lbl" data-i18n="sc_step2">İkindi · Şeffaf</span>
+          </button>
+          <button type="button" class="sc-step-btn" data-step="2">
+            <span class="sc-num">03</span>
+            <span class="sc-lbl" data-i18n="sc_step3">Akşam · Koyu</span>
+          </button>
+          <button type="button" class="sc-step-btn" data-step="3">
+            <span class="sc-num">04</span>
+            <span class="sc-lbl" data-i18n="sc_step4">Yatsı · OLED</span>
+          </button>
+          <div class="sc-progress-track" aria-hidden="true"><span class="sc-progress-fill" id="sc-progress-fill"></span></div>
+        </div>
 
-          <div class="pg-controls" id="pg-live-controls">
-            <div class="pg-theme-pills">
-              <button type="button" class="pg-tbtn active" data-nt-t="glass" data-i18n="t_dark">Koyu</button>
-              <button type="button" class="pg-tbtn" data-nt-t="sheer" data-i18n="t_sheer">Şeffaf</button>
-              <button type="button" class="pg-tbtn" data-nt-t="light" data-i18n="t_light">Açık</button>
-              <button type="button" class="pg-tbtn" data-nt-t="oled">OLED</button>
+        <div class="showcase-3d-stage">
+          <div class="playground-win" id="showcase-win">
+            <div class="pg-chrome">
+              <div class="pg-left">
+                <div class="dots"><i></i><i></i><i></i></div>
+                <div class="pg-view-tabs" role="tablist">
+                  <button type="button" class="pg-view-btn active" data-view="live" data-i18n="pg_live">Canlı Pano</button>
+                  <button type="button" class="pg-view-btn" data-view="hybrid" data-i18n="pg_hybrid">Hibrit &amp; Split</button>
+                  <button type="button" class="pg-view-btn" data-view="weather" data-i18n="pg_weather">Hava</button>
+                  <button type="button" class="pg-view-btn" data-view="settings" data-i18n="pg_settings">Ayarlar</button>
+                  <button type="button" class="pg-view-btn" data-view="whiteboard" data-i18n="pg_whiteboard">Tahta</button>
+                </div>
+              </div>
+              <div class="pg-live-badge" id="pg-live-badge">
+                <span class="pg-live-dot"></span>
+                <span id="pg-live-status">Güneş · Açık · Kehribar · Dengeli</span>
+              </div>
             </div>
-            <div class="pg-swatches">
-              <button type="button" class="pg-dot active" data-nt-a="#54a0ff" style="background:#54a0ff" aria-label="Blue"></button>
-              <button type="button" class="pg-dot" data-nt-a="#34d399" style="background:#34d399" aria-label="Emerald"></button>
-              <button type="button" class="pg-dot" data-nt-a="#fbbf24" style="background:#fbbf24" aria-label="Amber"></button>
-              <button type="button" class="pg-dot" data-nt-a="#fb7185" style="background:#fb7185" aria-label="Coral"></button>
-              <button type="button" class="pg-dot" data-nt-a="#a78bfa" style="background:#a78bfa" aria-label="Violet"></button>
-              <button type="button" class="pg-dot" data-nt-a="#e2e8f0" style="background:#e2e8f0" aria-label="Mono"></button>
+
+            <div class="pg-stage">
+              <div class="mini-nt" id="mini-nt" data-nt-theme="light" data-nt-accent="amber" data-nt-radius="balanced">
+                <div class="mn-bg-photo" aria-hidden="true"></div>
+                <div class="mini-dock">
+                  <div class="md-item active"><span class="ico">N</span><span class="lbl">NilTab</span></div>
+                  <div class="md-item"><span class="ico" style="background:#fb923c;color:#111827">C</span><span class="lbl">Claude</span></div>
+                  <div class="md-item"><span class="ico" style="background:#e2e8f0;color:#0f172a">N</span><span class="lbl">Notion</span></div>
+                  <div class="md-item"><span class="ico" style="background:#34d399;color:#062318">S</span><span class="lbl">Split View</span></div>
+                </div>
+
+                <div class="mn-col">
+                  <div>
+                    <div class="mn-clock"><span id="mn-hm">00:00</span><small id="mn-sec">:00</small></div>
+                    <div class="mn-date" id="mn-date">—</div>
+                  </div>
+                  <div class="mn-card">
+                    <div class="mn-ch"><span data-i18n="mn_weather">Hava Durumu</span><b>İzmir</b></div>
+                    <div class="mn-wrow"><span>14°C</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
+                  </div>
+                  <div class="mn-card">
+                    <div class="mn-ch"><span data-i18n="mn_prayers">Namaz Vakitleri</span><b>Diyanet</b></div>
+                    <div class="mn-pgrid" id="mn-pgrid">
+                      <div class="mn-pt" data-p="imsak"><span data-i18n="pt_imsak">İmsak</span><b>06:45</b></div>
+                      <div class="mn-pt active" data-p="gunes"><span data-i18n="pt_gunes">Güneş</span><b>08:14</b></div>
+                      <div class="mn-pt" data-p="ogle"><span data-i18n="pt_ogle">Öğle</span><b>13:11</b></div>
+                      <div class="mn-pt" data-p="ikindi"><span data-i18n="pt_ikindi">İkindi</span><b>15:38</b></div>
+                      <div class="mn-pt" data-p="aksam"><span data-i18n="pt_aksam">Akşam</span><b>17:58</b></div>
+                      <div class="mn-pt" data-p="yatsi"><span data-i18n="pt_yatsi">Yatsı</span><b>19:21</b></div>
+                    </div>
+                    <div class="mn-pnext" id="mn-countdown">—</div>
+                  </div>
+                </div>
+
+                <div class="mn-col"></div>
+
+                <div class="mn-col">
+                  <div class="mn-search">
+                    <span data-i18n="mn_search">Google ile ara…</span>
+                    <span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                  </div>
+                  <div class="mn-card">
+                    <div class="mn-ch"><span data-i18n="mn_shortcuts">Kısayollar</span><b>+</b></div>
+                    <div class="mn-scgrid">
+                      <div class="mn-sc">YouTube</div>
+                      <div class="mn-sc">GitHub</div>
+                      <div class="mn-sc">Claude</div>
+                      <div class="mn-sc">Notion</div>
+                      <div class="mn-sc">Gmail</div>
+                      <div class="mn-sc">Google</div>
+                    </div>
+                  </div>
+                  <div class="mn-card mn-cal-card">
+                    <div class="mn-ch">
+                      <span data-i18n="mn_calendar">Takvim</span>
+                      <b id="mn-cal-month">—</b>
+                    </div>
+                    <div class="mn-cal-dow" id="mn-cal-dow"></div>
+                    <div class="mn-cal-grid" id="mn-cal-grid"></div>
+                    <div class="mn-cal-ev">
+                      <span class="mn-cal-time">14:00</span>
+                      <span class="mn-cal-ev-title" data-i18n="mn_cal_ev1">Tasarım Gözden Geçirme</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <img class="pg-shot hidden" id="pg-shot-img" alt="NilTab v3.0">
             </div>
           </div>
         </div>
 
-        <div class="pg-stage">
-          <div class="mini-nt" id="mini-nt" data-nt-theme="glass">
-            <div class="mini-dock">
-              <div class="md-item active"><span class="ico">N</span><span class="lbl">NilTab</span></div>
-              <div class="md-item"><span class="ico" style="background:#fb923c">C</span><span class="lbl">Claude</span></div>
-              <div class="md-item"><span class="ico" style="background:#e2e8f0">N</span><span class="lbl">Notion</span></div>
-              <div class="md-item"><span class="ico" style="background:#34d399">S</span><span class="lbl">Split View</span></div>
+        <!-- Prominent Theme Studio HUD Bar -->
+        <div class="studio-hud" id="studio-hud">
+          <div class="studio-hud-head">
+            <div class="studio-brand">
+              <span class="studio-pulse" aria-hidden="true"></span>
+              <strong data-i18n="studio_title">NilTab Tema Stüdyosu · Canlı Dene</strong>
             </div>
-
-            <div class="mn-col">
-              <div>
-                <div class="mn-clock"><span id="mn-hm">00:00</span><small id="mn-sec">:00</small></div>
-                <div class="mn-date" id="mn-date">—</div>
-              </div>
-              <div class="mn-card">
-                <div class="mn-ch"><span data-i18n="mn_weather">Hava Durumu</span><b>İzmir</b></div>
-                <div class="mn-wrow"><span>14°C</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg></div>
-              </div>
-              <div class="mn-card">
-                <div class="mn-ch"><span data-i18n="mn_prayers">Namaz Vakitleri</span><b>Diyanet</b></div>
-                <div class="mn-pgrid" id="mn-pgrid">
-                  <div class="mn-pt" data-p="imsak"><span data-i18n="pt_imsak">İmsak</span><b>06:45</b></div>
-                  <div class="mn-pt" data-p="gunes"><span data-i18n="pt_gunes">Güneş</span><b>08:14</b></div>
-                  <div class="mn-pt" data-p="ogle"><span data-i18n="pt_ogle">Öğle</span><b>13:11</b></div>
-                  <div class="mn-pt" data-p="ikindi"><span data-i18n="pt_ikindi">İkindi</span><b>15:38</b></div>
-                  <div class="mn-pt" data-p="aksam"><span data-i18n="pt_aksam">Akşam</span><b>17:58</b></div>
-                  <div class="mn-pt active" data-p="yatsi"><span data-i18n="pt_yatsi">Yatsı</span><b>19:21</b></div>
-                </div>
-                <div class="mn-pnext" id="mn-countdown">—</div>
-              </div>
-            </div>
-
-            <div class="mn-col"></div>
-
-            <div class="mn-col">
-              <div class="mn-search">
-                <span data-i18n="mn_search">Google ile ara…</span>
-                <span class="go"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-              </div>
-              <div class="mn-card">
-                <div class="mn-ch"><span data-i18n="mn_shortcuts">Kısayollar</span><b>+</b></div>
-                <div class="mn-scgrid">
-                  <div class="mn-sc">YouTube</div>
-                  <div class="mn-sc">GitHub</div>
-                  <div class="mn-sc">Claude</div>
-                  <div class="mn-sc">Notion</div>
-                  <div class="mn-sc">Gmail</div>
-                  <div class="mn-sc">Google</div>
-                </div>
-              </div>
-              <div class="mn-card mn-quote">
-                <div data-i18n="mn_quote">"Allah sana bir hayır dilerse, O'nun lütfunu geri çevirecek kimse yoktur."</div>
-                <span data-i18n="mn_quote_src">— Yûnus, 107</span>
-              </div>
+            <div class="studio-head-actions">
+              <button type="button" class="studio-auto-btn active" id="studio-auto-btn" aria-pressed="true">
+                <span class="auto-dot" aria-hidden="true"></span>
+                <span id="studio-auto-lbl" data-i18n="studio_auto_on">Oto akış</span>
+              </button>
+              <a href="app.html?theme=light&accent=amber&radius=balanced" class="studio-open-btn" id="studio-open-demo">
+                <span data-i18n="studio_open_demo">Bu temayla demoda aç</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
             </div>
           </div>
 
-          <img class="pg-shot hidden" id="pg-shot-img" alt="NilTab v3.0">
+          <div class="studio-hud-controls" id="pg-live-controls">
+            <div class="hud-group">
+              <span class="hud-lbl" data-i18n="studio_lbl_theme">Tema</span>
+              <div class="hud-themes">
+                <button type="button" class="hud-theme-btn" data-nt-t="glass">
+                  <span class="t-swatch sw-glass" aria-hidden="true"></span>
+                  <span data-i18n="t_dark">Koyu</span>
+                </button>
+                <button type="button" class="hud-theme-btn" data-nt-t="sheer">
+                  <span class="t-swatch sw-sheer" aria-hidden="true"></span>
+                  <span data-i18n="t_sheer">Şeffaf</span>
+                </button>
+                <button type="button" class="hud-theme-btn active" data-nt-t="light">
+                  <span class="t-swatch sw-light" aria-hidden="true"></span>
+                  <span data-i18n="t_light">Açık</span>
+                </button>
+                <button type="button" class="hud-theme-btn" data-nt-t="oled">
+                  <span class="t-swatch sw-oled" aria-hidden="true"></span>
+                  <span>OLED</span>
+                </button>
+              </div>
+            </div>
+
+            <span class="hud-sep" aria-hidden="true"></span>
+
+            <div class="hud-group">
+              <span class="hud-lbl" data-i18n="studio_lbl_accent">Vurgu</span>
+              <div class="hud-accents">
+                <button type="button" class="hud-accent-btn" data-nt-a="blue" data-i18n-title="acc_blue" title="Mavi" aria-label="Blue"><span class="a-dot" style="background:#54a0ff"></span></button>
+                <button type="button" class="hud-accent-btn" data-nt-a="emerald" data-i18n-title="acc_emerald" title="Zümrüt" aria-label="Emerald"><span class="a-dot" style="background:#10b981"></span></button>
+                <button type="button" class="hud-accent-btn active" data-nt-a="amber" data-i18n-title="acc_amber" title="Kehribar" aria-label="Amber"><span class="a-dot" style="background:#f59e0b"></span></button>
+                <button type="button" class="hud-accent-btn" data-nt-a="coral" data-i18n-title="acc_coral" title="Mercan" aria-label="Coral"><span class="a-dot" style="background:#ff4d8d"></span></button>
+                <button type="button" class="hud-accent-btn" data-nt-a="violet" data-i18n-title="acc_violet" title="Mor" aria-label="Violet"><span class="a-dot" style="background:#a78bfa"></span></button>
+                <button type="button" class="hud-accent-btn" data-nt-a="mono" data-i18n-title="acc_mono" title="Mono" aria-label="Mono"><span class="a-dot a-dot-mono"></span></button>
+              </div>
+            </div>
+
+            <span class="hud-sep" aria-hidden="true"></span>
+
+            <div class="hud-group">
+              <span class="hud-lbl" data-i18n="studio_lbl_radius">Köşe</span>
+              <div class="hud-radii">
+                <button type="button" class="hud-radius-btn" data-nt-r="sharp">
+                  <span class="r-ico r-sharp" aria-hidden="true"></span>
+                  <span data-i18n="r_sharp">Keskin</span>
+                </button>
+                <button type="button" class="hud-radius-btn active" data-nt-r="balanced">
+                  <span class="r-ico r-balanced" aria-hidden="true"></span>
+                  <span data-i18n="r_balanced">Dengeli</span>
+                </button>
+                <button type="button" class="hud-radius-btn" data-nt-r="round">
+                  <span class="r-ico r-round" aria-hidden="true"></span>
+                  <span data-i18n="r_round">Oval</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
   <!-- 4. 3 Living Micro-Interactive Labs -->
   <section id="labs">
