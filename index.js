@@ -3086,7 +3086,6 @@ function handleEscapeKey() {
     if (isOpen('tab-context-menu')) return closeTabContextMenu();
     if (isOpen('tab-dialog')) return click('btn-dialog-tab-cancel');
     if (isOpen('shortcut-dialog')) return click('btn-dialog-shortcut-cancel');
-    if (isOpen('event-dialog')) return click('btn-dialog-event-cancel');
     if (isOpen('weather-modal')) return click('weather-close-btn');
     if (isOpen('settings-overlay')) return click('btn-settings-cancel');
     if (isOpen('whiteboard-overlay')) return toggleWhiteboard(false);
@@ -3109,7 +3108,6 @@ function isUiOverlayActive() {
         !document.getElementById('whiteboard-overlay').classList.contains('hidden') ||
         !document.getElementById('voice-overlay').classList.contains('hidden') ||
         !document.getElementById('shortcut-dialog').classList.contains('hidden') ||
-        !document.getElementById('event-dialog').classList.contains('hidden') ||
         !document.getElementById('tab-dialog').classList.contains('hidden') ||
         !document.getElementById('web-extension-notice-modal').classList.contains('hidden');
 }
@@ -3959,39 +3957,6 @@ function setupEventListeners() {
         document.getElementById('diag-shortcut-path').value = 'https://';
         document.getElementById('diag-shortcut-icon').value = '';
         saveSettingsQuietly();
-    });
-
-    // Add Custom Calendar Event Button & Dialog (guarded since header now uses Google Calendar icon)
-    const addEventBtn = document.getElementById('add-event-btn');
-    if (addEventBtn) {
-        addEventBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            document.getElementById('event-dialog').classList.remove('hidden');
-        });
-    }
-
-    document.getElementById('btn-dialog-event-cancel').addEventListener('click', () => {
-        document.getElementById('event-dialog').classList.add('hidden');
-    });
-
-    document.getElementById('btn-dialog-event-save').addEventListener('click', () => {
-        const summary = document.getElementById('diag-event-summary').value.trim();
-        const start = document.getElementById('diag-event-start').value;
-        const end = document.getElementById('diag-event-end').value;
-        const t = i18n[appSettings.language] || i18n.tr;
-
-        if (summary && start) {
-            if (!appSettings.calendar_local_events) appSettings.calendar_local_events = [];
-            appSettings.calendar_local_events.push({ summary, start, end, source: "Local" });
-            initCalendar();
-            document.getElementById('event-dialog').classList.add('hidden');
-            document.getElementById('diag-event-summary').value = '';
-            document.getElementById('diag-event-start').value = '';
-            document.getElementById('diag-event-end').value = '';
-            saveSettingsQuietly();
-        } else {
-            alert(t.cal_field_required);
-        }
     });
 
     document.getElementById('btn-upload-ics-web').addEventListener('click', () => {

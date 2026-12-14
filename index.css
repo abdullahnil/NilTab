@@ -3046,7 +3046,6 @@ body.web-tab-active .site-version {
 #voice-overlay,
 #weather-modal,
 #shortcut-dialog,
-#event-dialog,
 #tab-dialog,
 #web-extension-notice-modal,
 #niltab-hybrid-bar {
@@ -3742,7 +3741,6 @@ body.is-extension .desktop-promo-link {
 :root[data-theme="light"] #settings-overlay,
 :root[data-theme="light"] #weather-modal,
 :root[data-theme="light"] #shortcut-dialog,
-:root[data-theme="light"] #event-dialog,
 :root[data-theme="light"] #tab-dialog,
 :root[data-theme="light"] #web-extension-notice-modal,
 :root[data-theme="light"] #whiteboard-overlay,
@@ -3769,7 +3767,6 @@ body.is-extension .desktop-promo-link {
 :root[data-theme="light"][data-accent="coral"] #settings-overlay,
 :root[data-theme="light"][data-accent="coral"] #weather-modal,
 :root[data-theme="light"][data-accent="coral"] #shortcut-dialog,
-:root[data-theme="light"][data-accent="coral"] #event-dialog,
 :root[data-theme="light"][data-accent="coral"] #tab-dialog,
 :root[data-theme="light"][data-accent="coral"] #web-extension-notice-modal,
 :root[data-theme="light"][data-accent="coral"] #whiteboard-overlay,
@@ -3783,7 +3780,6 @@ body.is-extension .desktop-promo-link {
 :root[data-theme="light"][data-accent="emerald"] #settings-overlay,
 :root[data-theme="light"][data-accent="emerald"] #weather-modal,
 :root[data-theme="light"][data-accent="emerald"] #shortcut-dialog,
-:root[data-theme="light"][data-accent="emerald"] #event-dialog,
 :root[data-theme="light"][data-accent="emerald"] #tab-dialog,
 :root[data-theme="light"][data-accent="emerald"] #web-extension-notice-modal,
 :root[data-theme="light"][data-accent="emerald"] #whiteboard-overlay,
@@ -3797,7 +3793,6 @@ body.is-extension .desktop-promo-link {
 :root[data-theme="light"][data-accent="amber"] #settings-overlay,
 :root[data-theme="light"][data-accent="amber"] #weather-modal,
 :root[data-theme="light"][data-accent="amber"] #shortcut-dialog,
-:root[data-theme="light"][data-accent="amber"] #event-dialog,
 :root[data-theme="light"][data-accent="amber"] #tab-dialog,
 :root[data-theme="light"][data-accent="amber"] #web-extension-notice-modal,
 :root[data-theme="light"][data-accent="amber"] #whiteboard-overlay,
@@ -3811,7 +3806,6 @@ body.is-extension .desktop-promo-link {
 :root[data-theme="light"][data-accent="violet"] #settings-overlay,
 :root[data-theme="light"][data-accent="violet"] #weather-modal,
 :root[data-theme="light"][data-accent="violet"] #shortcut-dialog,
-:root[data-theme="light"][data-accent="violet"] #event-dialog,
 :root[data-theme="light"][data-accent="violet"] #tab-dialog,
 :root[data-theme="light"][data-accent="violet"] #web-extension-notice-modal,
 :root[data-theme="light"][data-accent="violet"] #whiteboard-overlay,
@@ -3825,7 +3819,6 @@ body.is-extension .desktop-promo-link {
 :root[data-theme="light"][data-accent="mono"] #settings-overlay,
 :root[data-theme="light"][data-accent="mono"] #weather-modal,
 :root[data-theme="light"][data-accent="mono"] #shortcut-dialog,
-:root[data-theme="light"][data-accent="mono"] #event-dialog,
 :root[data-theme="light"][data-accent="mono"] #tab-dialog,
 :root[data-theme="light"][data-accent="mono"] #web-extension-notice-modal,
 :root[data-theme="light"][data-accent="mono"] #whiteboard-overlay,
@@ -3910,13 +3903,7 @@ body.is-extension .desktop-promo-link {
     color: var(--color-text-muted);
 }
 
-/* Minimal Google Calendar header icon, event add button & clickable selected calendar day */
-.calendar-header-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
+/* Minimal Google Calendar header icon & clickable selected calendar day */
 .engine-ico,
 .weather-icon,
 .hybrid-weather-icon,
