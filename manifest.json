@@ -4,9 +4,9 @@
   "version": "2.0.0",
   "description": "NilTab new tab dashboard with custom workspace tabs, weather, prayer times, calendar, shortcuts, and whiteboard.",
   "icons": {
-    "16": "niltablogo.png",
-    "48": "niltablogo.png",
-    "128": "niltablogo.png"
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   },
   "chrome_url_overrides": {
     "newtab": "index.html"
@@ -31,7 +31,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["niltablogo.png", "logo.png"],
+      "resources": ["niltablogo.png", "logo.png", "icons/*"],
       "matches": ["http://*/*", "https://*/*"]
     }
   ]
