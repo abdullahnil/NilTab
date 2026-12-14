@@ -1,4 +1,9 @@
 /* NilTab v3.0 Landing Page Interactivity (CSP-safe, zero inline handlers) */
+// Safety guard: if an un-reloaded browser extension still opens index.html, jump straight to app.html
+if (window.location.protocol === 'chrome-extension:' || window.location.protocol === 'moz-extension:') {
+    window.location.replace('app.html' + (window.location.search || '') + (window.location.hash || ''));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Hero interactive screenshot switcher
     const heroImg = document.getElementById('hero-showcase-img');
