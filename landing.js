@@ -466,13 +466,17 @@ document.addEventListener('DOMContentLoaded', () => {
         { key: 'aksam', h: 17, m: 58 },
         { key: 'yatsi', h: 19, m: 21 }
     ];
-    // 4-step synchronized scroll showcase sequence
-    const SHOWCASE_STEPS = [
-        { phase: 'gunes',  theme: 'light', accent: 'amber',   radius: 'balanced' },
-        { phase: 'ikindi', theme: 'sheer', accent: 'emerald', radius: 'round' },
-        { phase: 'aksam',  theme: 'glass', accent: 'blue',    radius: 'balanced' },
-        { phase: 'yatsi',  theme: 'oled',  accent: 'violet',  radius: 'sharp' }
-    ];
+    // Distinct NilTab theme preset for each of the 6 Living Time-of-Day phases
+    const PHASE_PRESETS = {
+        imsak:  { theme: 'sheer', accent: 'coral',   radius: 'round',    bg: 'night' },
+        gunes:  { theme: 'light', accent: 'amber',   radius: 'balanced', bg: 'valley' },
+        ogle:   { theme: 'light', accent: 'blue',    radius: 'sharp',    bg: 'valley' },
+        ikindi: { theme: 'sheer', accent: 'emerald', radius: 'round',    bg: 'valley' },
+        aksam:  { theme: 'glass', accent: 'blue',    radius: 'balanced', bg: 'valley' },
+        yatsi:  { theme: 'oled',  accent: 'violet',  radius: 'sharp',    bg: 'night' }
+    };
+    // 4-step synchronized scroll showcase sequence (exact subset of PHASE_PRESETS)
+    const SHOWCASE_STEPS = ['gunes', 'ikindi', 'aksam', 'yatsi'].map((phase) => ({ phase, ...PHASE_PRESETS[phase] }));
     const THEME_LABEL_KEYS = { glass: 't_dark', sheer: 't_sheer', light: 't_light', oled: null };
     const RADIUS_LABEL_KEYS = { sharp: 'r_sharp', balanced: 'r_balanced', round: 'r_round' };
     const ACCENT_LABEL_KEYS = {
@@ -490,6 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
         theme: 'light',
         accent: 'amber',
         radius: 'balanced',
+        bg: 'valley',
         step: 0,
         autoFlow: true
     };
@@ -554,6 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
             miniNt.setAttribute('data-nt-theme', state.theme);
             miniNt.setAttribute('data-nt-accent', state.accent);
             miniNt.setAttribute('data-nt-radius', state.radius);
+            miniNt.setAttribute('data-nt-bg', state.bg || 'valley');
         }
         hudThemeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nt-t') === state.theme));
         hudAccentBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nt-a') === state.accent));
@@ -584,6 +590,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function applyPhasePreset(phase, persistPhase = false) {
+        const key = PHASE_PRESETS[phase] ? phase : 'yatsi';
+        const cfg = PHASE_PRESETS[key];
+        state.theme = cfg.theme;
+        state.accent = cfg.accent;
+        state.radius = cfg.radius;
+        state.bg = cfg.bg || 'valley';
+        const stepIdx = SHOWCASE_STEPS.findIndex((s) => s.phase === key);
+        if (stepIdx >= 0) state.step = stepIdx;
+        applyPhase(key, persistPhase);
+        syncStudioUI();
+    }
+
     function applyShowcaseStep(idx, persistPhase = false) {
         const clamped = Math.max(0, Math.min(SHOWCASE_STEPS.length - 1, idx));
         const cfg = SHOWCASE_STEPS[clamped];
@@ -591,6 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state.theme = cfg.theme;
         state.accent = cfg.accent;
         state.radius = cfg.radius;
+        state.bg = cfg.bg || 'valley';
         applyPhase(cfg.phase, persistPhase);
         syncStudioUI();
     }
@@ -607,35 +627,33 @@ document.addEventListener('DOMContentLoaded', () => {
         state.autoFlow = false;
         const savedPhase = localStorage.getItem('niltab_landing_phase');
         const p = savedPhase || detectPhaseByHour(new Date().getHours());
-        state.theme = LIGHT_PHASES.has(p) ? 'light' : 'glass';
-        state.accent = LIGHT_PHASES.has(p) ? 'amber' : 'blue';
-        state.radius = 'balanced';
-        applyPhase(p, false);
-        syncStudioUI();
+        applyPhasePreset(p, false);
     } else {
         applyShowcaseStep(0, false);
     }
 
-    // Manual phase clicks (top rhythm strip & quick navbar toggle) pause scroll auto-flow
+    // Manual phase clicks (top rhythm strip & quick navbar toggle) apply that phase's full preset & pause scroll auto-flow
     phaseBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
             const p = btn.getAttribute('data-phase');
-            pauseAutoFlow();
-            applyPhase(p, true);
-            state.theme = LIGHT_PHASES.has(p) ? 'light' : 'glass';
-            syncStudioUI();
+            state.autoFlow = false;
+            document.querySelector('.pg-view-btn[data-view="live"]')?.click();
+            applyPhasePreset(p, true);
+            const matched = SHOWCASE_STEPS.findIndex((s) => s.phase === p);
+            if (progressFill && matched >= 0) {
+                progressFill.style.width = `${Math.round(((matched + 1) / SHOWCASE_STEPS.length) * 100)}%`;
+            }
         });
     });
 
     const themeQuickBtn = document.getElementById('theme-quick-toggle');
     if (themeQuickBtn) {
         themeQuickBtn.addEventListener('click', () => {
-            pauseAutoFlow();
+            state.autoFlow = false;
             const cur = document.documentElement.getAttribute('data-phase') || 'yatsi';
             const next = LIGHT_PHASES.has(cur) ? 'yatsi' : 'ogle';
-            applyPhase(next, true);
-            state.theme = LIGHT_PHASES.has(next) ? 'light' : 'glass';
-            syncStudioUI();
+            document.querySelector('.pg-view-btn[data-view="live"]')?.click();
+            applyPhasePreset(next, true);
         });
     }
 
