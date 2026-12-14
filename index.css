@@ -3188,8 +3188,8 @@ body.web-tab-active .site-version {
 /* Settings Appearance Pickers */
 .theme-picker-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
     margin-top: 6px;
 }
 
@@ -3279,6 +3279,37 @@ body.is-extension .desktop-promo-link {
 .swatch-light {
     background: linear-gradient(135deg, #f8fafc 0%, #dce6f2 100%);
     border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+.swatch-sheer {
+    background: linear-gradient(135deg, rgba(20, 28, 46, 0.45) 0%, rgba(10, 14, 24, 0.25) 100%);
+    border: 1px dashed rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Dark Sheer / Transparent Theme — lets wallpapers shine through dark tinted glass */
+:root[data-theme="sheer"] {
+    --glass-bg: rgba(10, 12, 20, 0.34);
+    --glass-bg-hover: rgba(14, 18, 30, 0.50);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-focus: rgba(255, 255, 255, 0.26);
+    --glass-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    --glass-blur: blur(12px) saturate(140%);
+}
+
+:root[data-theme="sheer"] .dock-inner {
+    background: rgba(10, 12, 20, 0.42);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="sheer"] .niltab-dock:hover .dock-inner,
+:root[data-theme="sheer"] .niltab-dock.menu-open .dock-inner {
+    background: rgba(12, 16, 26, 0.72);
+}
+
+:root[data-theme="sheer"] .prayer-time-item,
+:root[data-theme="sheer"] .shortcut-item-tile {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
 }
 
 .dock-inner {

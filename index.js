@@ -257,6 +257,7 @@ const i18n = {
         lbl_appearance_heading: "Tema & Görünüm",
         lbl_theme_style: "Tema Stili",
         theme_glass: "Koyu",
+        theme_sheer: "Koyu Şeffaf",
         theme_light: "Açık",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
@@ -472,6 +473,7 @@ const i18n = {
         lbl_appearance_heading: "Theme & Appearance",
         lbl_theme_style: "Theme Style",
         theme_glass: "Dark",
+        theme_sheer: "Dark Sheer",
         theme_light: "Light",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
@@ -687,6 +689,7 @@ const i18n = {
         lbl_appearance_heading: "Design & Darstellung",
         lbl_theme_style: "Design-Stil",
         theme_glass: "Dunkel",
+        theme_sheer: "Dunkel Transparent",
         theme_light: "Hell",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
@@ -902,6 +905,7 @@ const i18n = {
         lbl_appearance_heading: "Тема и внешний вид",
         lbl_theme_style: "Стиль темы",
         theme_glass: "Тёмная",
+        theme_sheer: "Тёмная прозрачная",
         theme_light: "Светлая",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
@@ -1117,6 +1121,7 @@ const i18n = {
         lbl_appearance_heading: "Тема и изглед",
         lbl_theme_style: "Стил на тема",
         theme_glass: "Темна",
+        theme_sheer: "Темна проѕирна",
         theme_light: "Светла",
         theme_editorial: "Editorial",
         theme_oled: "OLED",
@@ -1270,7 +1275,7 @@ async function loadSettingsAndInit() {
 }
 
 function applyThemeSettings() {
-    const validThemes = ['glass', 'light', 'oled', 'editorial'];
+    const validThemes = ['glass', 'sheer', 'light', 'oled', 'editorial'];
     const validAccents = ['blue', 'coral', 'emerald', 'amber', 'violet', 'mono'];
     const validRadii = ['balanced', 'sharp', 'round'];
 
