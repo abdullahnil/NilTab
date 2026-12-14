@@ -4,6 +4,9 @@
  * configured with open_mode === 'native' (Oturumlu Mod). Renders the
  * NilTab Hybrid Top Bar (clock, weather, prayer times, quick search)
  * and the Arc/Zen Vertical Edge Dock inside an isolated Shadow DOM.
+ *
+ * Built exclusively with DOM APIs (zero innerHTML) so it works on sites
+ * enforcing Trusted Types CSP (claude.ai, Gmail, Google Docs, etc.).
  */
 
 (() => {
@@ -12,6 +15,8 @@
 
     const ROOT_ID = 'niltab-ext-overlay-root';
     if (document.getElementById(ROOT_ID)) return;
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
 
     const LOCALES = {
         tr: {
@@ -86,6 +91,43 @@
         }
     };
 
+    function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+            for (const [k, v] of Object.entries(attrs)) {
+                if (k === 'className') node.className = v;
+                else if (k === 'text') node.textContent = v;
+                else if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+            }
+        }
+        if (children) {
+            children.forEach((c) => {
+                if (c) node.appendChild(c);
+            });
+        }
+        return node;
+    }
+
+    function svgIcon(size, paths) {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        paths.forEach(([tag, attrs]) => {
+            const p = document.createElementNS(SVG_NS, tag);
+            for (const [k, v] of Object.entries(attrs)) {
+                p.setAttribute(k, String(v));
+            }
+            svg.appendChild(p);
+        });
+        return svg;
+    }
+
     function safeHttpUrl(value) {
         try {
             const u = new URL(String(value || '').trim());
@@ -140,10 +182,11 @@
 
     let state = null;
     let matchedTab = null;
+    let hostEl = null;
     let shadow = null;
     let clockTimer = null;
     let barVisible = true;
-    let prevDocMarginTop = null;
+    let prevDocPaddingTop = null;
 
     function getStrings() {
         const lang = (state && state.settings && state.settings.language) || 'tr';
@@ -151,10 +194,15 @@
     }
 
     function applyPageOffset(visible) {
-        if (prevDocMarginTop === null) {
-            prevDocMarginTop = document.documentElement.style.marginTop || '';
+        if (prevDocPaddingTop === null) {
+            prevDocPaddingTop = document.documentElement.style.paddingTop || '';
         }
-        document.documentElement.style.marginTop = visible ? '52px' : prevDocMarginTop;
+        if (visible) {
+            document.documentElement.style.setProperty('padding-top', '52px', 'important');
+            document.documentElement.style.setProperty('box-sizing', 'border-box', 'important');
+        } else {
+            document.documentElement.style.paddingTop = prevDocPaddingTop;
+        }
     }
 
     function setBarVisible(visible) {
@@ -188,7 +236,6 @@
             dateEl.textContent = now.toLocaleDateString(t.locale, { day: 'numeric', month: 'short', weekday: 'short' });
         }
 
-        // Prayer times + live countdown
         const prayerZone = shadow.getElementById('nt-prayer');
         const settings = (state && state.settings) || {};
         if (prayerZone) {
@@ -224,11 +271,11 @@
         if (activeIdx === 5) nextIdx = 0;
 
         list.forEach((item, idx) => {
-            const el = shadow.getElementById(`nt-pt-${item.id}`);
-            if (!el) return;
-            el.classList.toggle('active', idx === activeIdx);
-            const nameEl = el.querySelector('.n');
-            const valEl = el.querySelector('.v');
+            const ptEl = shadow.getElementById(`nt-pt-${item.id}`);
+            if (!ptEl) return;
+            ptEl.classList.toggle('active', idx === activeIdx);
+            const nameEl = ptEl.querySelector('.n');
+            const valEl = ptEl.querySelector('.v');
             if (nameEl) nameEl.textContent = item.name;
             if (valEl) valEl.textContent = item.val || '--:--';
         });
@@ -257,7 +304,6 @@
 
     function scheduleExactClockTick() {
         if (clockTimer) clearTimeout(clockTimer);
-        // Align tightly to the OS second boundary to avoid 1-second drift
         const delay = Math.max(1, 1000 - (Date.now() % 1000));
         clockTimer = setTimeout(() => {
             updateClockAndPrayers();
@@ -298,30 +344,17 @@
         dock.classList.toggle('dock-right', side === 'right');
         dock.classList.toggle('dock-autohide', autohide);
 
-        listEl.innerHTML = '';
+        listEl.replaceChildren();
 
         // 1. NilTab Home button
-        const homeBtn = document.createElement('button');
-        homeBtn.type = 'button';
-        homeBtn.className = 'nt-tab';
-        homeBtn.title = t.home;
-        const homeSlot = document.createElement('span');
-        homeSlot.className = 'slot';
-        const homeImg = document.createElement('img');
-        homeImg.src = chrome.runtime.getURL('niltablogo.png');
-        homeImg.alt = '';
-        homeImg.className = 'ico';
-        homeSlot.appendChild(homeImg);
-        if (defaultId === 'home') {
-            const dot = document.createElement('span');
-            dot.className = 'dot';
-            homeSlot.appendChild(dot);
-        }
-        const homeLbl = document.createElement('span');
-        homeLbl.className = 'lbl';
-        homeLbl.textContent = t.home;
-        homeBtn.appendChild(homeSlot);
-        homeBtn.appendChild(homeLbl);
+        const homeSlot = el('span', { className: 'slot' }, [
+            el('img', { src: chrome.runtime.getURL('niltablogo.png'), alt: '', className: 'ico' }),
+            defaultId === 'home' ? el('span', { className: 'dot' }) : null
+        ]);
+        const homeBtn = el('button', { type: 'button', className: 'nt-tab', title: t.home }, [
+            homeSlot,
+            el('span', { className: 'lbl', text: t.home })
+        ]);
         homeBtn.addEventListener('click', () => navigateExtension('?tab=home'));
         listEl.appendChild(homeBtn);
 
@@ -329,20 +362,8 @@
         const tabs = Array.isArray(settings.custom_tabs) ? settings.custom_tabs : [];
         tabs.forEach((tab) => {
             const isCurrent = matchedTab && tab.id === matchedTab.id;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'nt-tab' + (isCurrent ? ' active' : '');
-            btn.title = `${tab.title} (${tab.url})`;
-
-            const slot = document.createElement('span');
-            slot.className = 'slot';
-
-            const img = document.createElement('img');
-            img.alt = '';
-            img.className = 'ico';
-            const fb = document.createElement('span');
-            fb.className = 'fb hidden';
-            fb.textContent = '🌐';
+            const img = el('img', { alt: '', className: 'ico' });
+            const fb = el('span', { className: 'fb hidden', text: '🌐' });
             try {
                 const host = new URL(tab.url).hostname;
                 img.src = `https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(host)}`;
@@ -354,21 +375,20 @@
                 img.classList.add('hidden');
                 fb.classList.remove('hidden');
             });
-            slot.appendChild(img);
-            slot.appendChild(fb);
 
-            if (defaultId === tab.id) {
-                const dot = document.createElement('span');
-                dot.className = 'dot';
-                slot.appendChild(dot);
-            }
-
-            const lbl = document.createElement('span');
-            lbl.className = 'lbl';
-            lbl.textContent = tab.title;
-
-            btn.appendChild(slot);
-            btn.appendChild(lbl);
+            const slot = el('span', { className: 'slot' }, [
+                img,
+                fb,
+                defaultId === tab.id ? el('span', { className: 'dot' }) : null
+            ]);
+            const btn = el('button', {
+                type: 'button',
+                className: 'nt-tab' + (isCurrent ? ' active' : ''),
+                title: `${tab.title} (${tab.url})`
+            }, [
+                slot,
+                el('span', { className: 'lbl', text: tab.title })
+            ]);
             btn.addEventListener('click', () => {
                 if (isCurrent) return;
                 if (tab.open_mode === 'native') {
@@ -383,10 +403,10 @@
     }
 
     function mountOverlay() {
-        const host = document.createElement('div');
-        host.id = ROOT_ID;
-        host.style.all = 'initial';
-        shadow = host.attachShadow({ mode: 'open' });
+        hostEl = document.createElement('div');
+        hostEl.id = ROOT_ID;
+        hostEl.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;z-index:2147483647;pointer-events:none;';
+        shadow = hostEl.attachShadow({ mode: 'open' });
 
         const t = getStrings();
         const style = document.createElement('style');
@@ -396,13 +416,13 @@
 
             /* Hybrid Top Bar */
             .nt-bar {
-                position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 2147483646;
+                position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 2147483647;
                 padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
                 background: linear-gradient(180deg, rgba(13, 17, 29, 0.96) 0%, rgba(10, 13, 22, 0.94) 100%);
                 backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
                 border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-                color: #fff; user-select: none;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+                color: #fff; user-select: none; pointer-events: auto;
             }
             .zone { display: flex; align-items: center; gap: 10px; min-width: 0; }
             .left, .right { flex-shrink: 0; }
@@ -459,18 +479,19 @@
             .ibtn:hover { background: rgba(255,255,255,0.12); color: #fff; }
 
             .nt-reveal {
-                position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 2147483646;
+                position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 2147483647;
                 display: inline-flex; align-items: center; gap: 5px; padding: 2px 12px 3px;
                 border: 1px solid rgba(255,255,255,0.12); border-top: none; border-radius: 0 0 10px 10px;
                 background: rgba(13,17,29,0.78); backdrop-filter: blur(14px); color: rgba(255,255,255,0.7);
                 font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; opacity: 0.65;
+                pointer-events: auto;
             }
             .nt-reveal:hover { opacity: 1; background: rgba(18,23,38,0.95); color: #fff; }
 
             /* Arc / Zen Vertical Edge Dock */
             .nt-dock {
-                position: fixed; top: 50%; transform: translateY(-50%); z-index: 2147483646;
-                display: flex; align-items: center; user-select: none;
+                position: fixed; top: 50%; transform: translateY(-50%); z-index: 2147483647;
+                display: flex; align-items: center; user-select: none; pointer-events: auto;
             }
             .nt-dock.dock-left { left: 10px; }
             .nt-dock.dock-right { right: 10px; flex-direction: row-reverse; }
@@ -528,75 +549,109 @@
             @media (max-width: 900px) { .pts { display: none; } }
         `;
 
-        const container = document.createElement('div');
-        container.innerHTML = `
-            <div id="nt-bar" class="nt-bar">
-                <div class="zone left">
-                    <div id="nt-clock" class="clock" title="${t.home}">
-                        <div class="clock-t"><span id="nt-hm">00:00</span><span id="nt-sec" class="clock-s">:00</span></div>
-                        <div id="nt-date" class="date">…</div>
-                    </div>
-                    <div class="sep"></div>
-                    <button type="button" id="nt-weather" class="weather">
-                        <span id="nt-w-icon" class="w-ico">☀️</span>
-                        <span id="nt-w-temp" class="w-tmp">--°C</span>
-                        <span id="nt-w-city" class="w-city"></span>
-                    </button>
-                </div>
+        // Build Hybrid Top Bar with pure DOM APIs (Trusted Types safe)
+        const clockEl = el('div', { id: 'nt-clock', className: 'clock', title: t.home }, [
+            el('div', { className: 'clock-t' }, [
+                el('span', { id: 'nt-hm', text: '00:00' }),
+                el('span', { id: 'nt-sec', className: 'clock-s', text: ':00' })
+            ]),
+            el('div', { id: 'nt-date', className: 'date', text: '…' })
+        ]);
 
-                <div id="nt-prayer" class="zone center">
-                    <div class="pts">
-                        <div class="pt" id="nt-pt-imsak"><span class="n">${t.imsak}</span><span class="v">--:--</span></div>
-                        <div class="pt" id="nt-pt-gunes"><span class="n">${t.gunes}</span><span class="v">--:--</span></div>
-                        <div class="pt" id="nt-pt-ogle"><span class="n">${t.ogle}</span><span class="v">--:--</span></div>
-                        <div class="pt" id="nt-pt-ikindi"><span class="n">${t.ikindi}</span><span class="v">--:--</span></div>
-                        <div class="pt" id="nt-pt-aksam"><span class="n">${t.aksam}</span><span class="v">--:--</span></div>
-                        <div class="pt" id="nt-pt-yatsi"><span class="n">${t.yatsi}</span><span class="v">--:--</span></div>
-                    </div>
-                    <span id="nt-prayer-next" class="p-next">…</span>
-                </div>
+        const weatherBtn = el('button', { type: 'button', id: 'nt-weather', className: 'weather' }, [
+            el('span', { id: 'nt-w-icon', className: 'w-ico', text: '☀️' }),
+            el('span', { id: 'nt-w-temp', className: 'w-tmp', text: '--°C' }),
+            el('span', { id: 'nt-w-city', className: 'w-city', text: '' })
+        ]);
 
-                <div class="zone right">
-                    <input type="text" id="nt-search" class="search" placeholder="${t.search_ph}" autocomplete="off">
-                    <button type="button" id="nt-hide" class="ibtn" title="${t.hide_bar}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-                    </button>
-                </div>
-            </div>
+        const leftZone = el('div', { className: 'zone left' }, [
+            clockEl,
+            el('div', { className: 'sep' }),
+            weatherBtn
+        ]);
 
-            <button type="button" id="nt-reveal" class="nt-reveal hidden" title="${t.show_bar}">
-                <span id="nt-rev-clock">00:00</span><span>▾</span>
-            </button>
+        const prayerKeys = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+        const ptsRow = el('div', { className: 'pts' }, prayerKeys.map((key) =>
+            el('div', { className: 'pt', id: `nt-pt-${key}` }, [
+                el('span', { className: 'n', text: t[key] }),
+                el('span', { className: 'v', text: '--:--' })
+            ])
+        ));
+        const prayerZone = el('div', { id: 'nt-prayer', className: 'zone center' }, [
+            ptsRow,
+            el('span', { id: 'nt-prayer-next', className: 'p-next', text: '…' })
+        ]);
 
-            <aside id="nt-dock" class="nt-dock dock-left">
-                <div class="handle"></div>
-                <div class="inner">
-                    <div id="nt-dock-tabs" class="tabs-list"></div>
-                    <div class="div"></div>
-                    <button type="button" id="nt-dock-reload" class="act-btn" title="${t.reload}">
-                        <span class="slot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
-                        <span class="lbl">${t.reload}</span>
-                    </button>
-                    <button type="button" id="nt-dock-settings" class="act-btn" title="${t.settings}">
-                        <span class="slot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-                        <span class="lbl">${t.settings}</span>
-                    </button>
-                </div>
-            </aside>
-        `;
+        const searchEl = el('input', {
+            type: 'text',
+            id: 'nt-search',
+            className: 'search',
+            placeholder: t.search_ph,
+            autocomplete: 'off'
+        });
+        const hideBtn = el('button', { type: 'button', id: 'nt-hide', className: 'ibtn', title: t.hide_bar }, [
+            svgIcon(14, [['polyline', { points: '18 15 12 9 6 15' }]])
+        ]);
+        const rightZone = el('div', { className: 'zone right' }, [searchEl, hideBtn]);
+
+        const barEl = el('div', { id: 'nt-bar', className: 'nt-bar' }, [leftZone, prayerZone, rightZone]);
+
+        const revealBtn = el('button', { type: 'button', id: 'nt-reveal', className: 'nt-reveal hidden', title: t.show_bar }, [
+            el('span', { id: 'nt-rev-clock', text: '00:00' }),
+            el('span', { text: '▾' })
+        ]);
+
+        const reloadBtn = el('button', { type: 'button', id: 'nt-dock-reload', className: 'act-btn', title: t.reload }, [
+            el('span', { className: 'slot' }, [
+                svgIcon(15, [
+                    ['polyline', { points: '23 4 23 10 17 10' }],
+                    ['path', { d: 'M20.49 15a9 9 0 1 1-2.12-9.36L23 10' }]
+                ])
+            ]),
+            el('span', { className: 'lbl', text: t.reload })
+        ]);
+
+        const settingsBtn = el('button', { type: 'button', id: 'nt-dock-settings', className: 'act-btn', title: t.settings }, [
+            el('span', { className: 'slot' }, [
+                svgIcon(15, [
+                    ['circle', { cx: '12', cy: '12', r: '3' }],
+                    ['path', { d: 'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z' }]
+                ])
+            ]),
+            el('span', { className: 'lbl', text: t.settings })
+        ]);
+
+        const dockEl = el('aside', { id: 'nt-dock', className: 'nt-dock dock-left' }, [
+            el('div', { className: 'handle' }),
+            el('div', { className: 'inner' }, [
+                el('div', { id: 'nt-dock-tabs', className: 'tabs-list' }),
+                el('div', { className: 'div' }),
+                reloadBtn,
+                settingsBtn
+            ])
+        ]);
 
         shadow.appendChild(style);
-        shadow.appendChild(container);
-        document.documentElement.appendChild(host);
+        shadow.appendChild(barEl);
+        shadow.appendChild(revealBtn);
+        shadow.appendChild(dockEl);
+        document.documentElement.appendChild(hostEl);
+
+        // Guard against SPA hydration removing our root element from <html>
+        const observer = new MutationObserver(() => {
+            if (hostEl && !document.getElementById(ROOT_ID)) {
+                document.documentElement.appendChild(hostEl);
+            }
+        });
+        observer.observe(document.documentElement, { childList: true });
 
         // Wire events
-        shadow.getElementById('nt-clock').addEventListener('click', () => navigateExtension('?tab=home'));
-        shadow.getElementById('nt-weather').addEventListener('click', () => navigateExtension('?tab=home&open=weather'));
-        shadow.getElementById('nt-prayer').addEventListener('click', () => navigateExtension('?tab=home&open=prayer'));
-        shadow.getElementById('nt-dock-reload').addEventListener('click', () => window.location.reload());
-        shadow.getElementById('nt-dock-settings').addEventListener('click', () => navigateExtension('?tab=home&open=settings'));
+        clockEl.addEventListener('click', () => navigateExtension('?tab=home'));
+        weatherBtn.addEventListener('click', () => navigateExtension('?tab=home&open=weather'));
+        prayerZone.addEventListener('click', () => navigateExtension('?tab=home&open=prayer'));
+        reloadBtn.addEventListener('click', () => window.location.reload());
+        settingsBtn.addEventListener('click', () => navigateExtension('?tab=home&open=settings'));
 
-        const searchEl = shadow.getElementById('nt-search');
         searchEl.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 const q = searchEl.value.trim();
@@ -608,8 +663,8 @@
             }
         });
 
-        shadow.getElementById('nt-hide').addEventListener('click', () => setBarVisible(false));
-        shadow.getElementById('nt-reveal').addEventListener('click', () => setBarVisible(true));
+        hideBtn.addEventListener('click', () => setBarVisible(false));
+        revealBtn.addEventListener('click', () => setBarVisible(true));
 
         // Alt+1..9 tab switching on native pages too
         document.addEventListener('keydown', (e) => {
