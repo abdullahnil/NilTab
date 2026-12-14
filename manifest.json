@@ -9,7 +9,7 @@
     "128": "icons/icon-128.png"
   },
   "chrome_url_overrides": {
-    "newtab": "index.html"
+    "newtab": "app.html"
   },
   "permissions": [
     "declarativeNetRequest",

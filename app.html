@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NilTab</title>
+    <!-- Outfit & Playfair Display fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/png" href="niltablogo.png">
+</head>
+
+<body>
+
+    <!-- Dynamic Background Wrapper -->
+    <div id="bg-container">
+        <div id="bg-gradient" class="bg-layer active"></div>
+        <img id="bg-image" class="bg-layer" alt="Background">
+        <video id="bg-video" class="bg-layer" autoplay loop muted playsinline></video>
+        <div id="bg-overlay"></div>
+    </div>
+
+    <!-- Arc / Zen-style Vertical Edge Dock -->
+    <aside id="niltab-dock" class="niltab-dock dock-left" aria-label="NilTab Tabs">
+        <div class="dock-handle" aria-hidden="true"></div>
+        <div class="dock-inner">
+            <div id="niltab-tabs-list" class="dock-tabs-list" role="tablist" aria-orientation="vertical">
+                <!-- Home tab + user custom website tabs rendered dynamically -->
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <div class="dock-actions">
+                <button id="btn-add-tab" class="dock-action-btn" data-i18n-title="lbl_add_tab_title" title="Yeni Sekme Ekle" aria-label="Add Tab">
+                    <span class="dock-icon-slot">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </span>
+                    <span class="dock-label" data-i18n="lbl_add_tab_title">Yeni Sekme Ekle</span>
+                </button>
+
+                <div id="web-tab-controls" class="dock-web-controls hidden">
+                    <button id="btn-tab-split-flip" class="dock-action-btn hidden" data-i18n-title="lbl_split_flip" title="Bölme Yönünü Değiştir">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <line x1="12" y1="3" x2="12" y2="21" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_split_flip">Yönü Değiştir</span>
+                    </button>
+                    <button id="btn-tab-split-swap" class="dock-action-btn hidden" data-i18n-title="lbl_split_swap" title="Siteleri Yer Değiştir">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9" />
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                                <polyline points="7 23 3 19 7 15" />
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_split_swap">Yer Değiştir</span>
+                    </button>
+                    <button id="btn-tab-reload" class="dock-action-btn" data-i18n-title="lbl_tab_reload" title="Sayfayı Yenile">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="23 4 23 10 17 10" />
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_tab_reload">Sayfayı Yenile</span>
+                    </button>
+                    <a id="btn-tab-external" class="dock-action-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n-title="lbl_tab_open_external" title="Tarayıcıda Aç">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_tab_open_external">Tarayıcıda Aç</span>
+                    </a>
+                </div>
+
+                <button id="btn-topbar-settings" class="dock-action-btn" data-i18n-title="settings_btn" title="Ayarlar">
+                    <span class="dock-icon-slot">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </span>
+                    <span class="dock-label" data-i18n="settings_btn">Ayarlar</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Tab Context Menu (Right-click or ⋯ button) -->
+    <div id="tab-context-menu" class="tab-context-menu hidden" role="menu"></div>
+
+    <!-- Embedded Website Tabs Viewport -->
+    <div id="web-tab-viewport" class="web-tab-viewport hidden">
+        <!-- Custom URL + NilTab Hybrid Top Strip (Clock, Weather, Prayer Times, Quick Tools) -->
+        <div id="niltab-hybrid-bar" class="niltab-hybrid-bar">
+            <!-- Left: Live Clock + Date + Weather -->
+            <div class="hybrid-zone hybrid-left">
+                <div class="hybrid-clock-block" id="hybrid-clock-block" data-i18n-title="tab_home_title" title="NilTab">
+                    <div class="hybrid-clock-time">
+                        <span id="hybrid-clock-hm">00:00</span><span id="hybrid-clock-sec" class="hybrid-clock-sec">:00</span>
+                    </div>
+                    <div id="hybrid-date" class="hybrid-date">…</div>
+                </div>
+
+                <div class="hybrid-sep"></div>
+
+                <button type="button" id="hybrid-weather" class="hybrid-weather-pill" data-i18n-title="lbl_weather_forecast" title="Detaylı Hava Durumu">
+                    <span id="hybrid-weather-icon" class="hybrid-weather-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+                    <span id="hybrid-weather-temp" class="hybrid-weather-temp">--°C</span>
+                    <span id="hybrid-weather-city" class="hybrid-weather-city">…</span>
+                </button>
+            </div>
+
+            <!-- Center: Today's Prayer Times + Next Countdown -->
+            <div id="hybrid-prayer" class="hybrid-zone hybrid-center" data-i18n-title="tab_prayer_heading" title="Namaz Vakitleri Ayarları">
+                <div class="hybrid-prayer-times">
+                    <div class="hybrid-pt" id="hpt-imsak"><span class="hpt-name" data-i18n="imsak">İmsak</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-gunes"><span class="hpt-name" data-i18n="gunes">Güneş</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-ogle"><span class="hpt-name" data-i18n="ogle">Öğle</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-ikindi"><span class="hpt-name" data-i18n="ikindi">İkindi</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-aksam"><span class="hpt-name" data-i18n="aksam">Akşam</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-yatsi"><span class="hpt-name" data-i18n="yatsi">Yatsı</span><span class="hpt-val">--:--</span></div>
+                </div>
+                <span id="hybrid-prayer-next" class="hybrid-prayer-next">…</span>
+            </div>
+
+            <!-- Right: Compact Search + Quick NilTab Actions -->
+            <div class="hybrid-zone hybrid-right">
+                <div class="hybrid-search-wrap">
+                    <input type="text" id="hybrid-search-input" class="hybrid-search-input" data-i18n-placeholder="ph_hybrid_search" placeholder="Hızlı ara..." autocomplete="off">
+                </div>
+                <button type="button" id="btn-hybrid-board" class="hybrid-icon-btn" data-i18n-title="board_btn" title="Tahta Modu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <line x1="8" y1="21" x2="12" y2="17" />
+                        <line x1="12" y1="17" x2="16" y2="21" />
+                    </svg>
+                </button>
+                <button type="button" id="btn-hybrid-focus" class="hybrid-icon-btn" data-i18n-title="focus_btn" title="Odak Modu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                    </svg>
+                </button>
+                <button type="button" id="btn-hybrid-hide" class="hybrid-icon-btn" data-i18n-title="lbl_hybrid_hide" title="NilTab Barını Gizle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Subtle top-center pill to bring back the hybrid bar when collapsed -->
+        <button type="button" id="btn-hybrid-reveal" class="hybrid-reveal-pill hidden" data-i18n-title="lbl_hybrid_show" title="NilTab Barını Göster">
+            <span id="hybrid-reveal-clock">00:00</span>
+            <span class="hybrid-reveal-chevron">▾</span>
+        </button>
+
+        <div id="web-tab-frames" class="web-tab-frames">
+            <!-- Cached iframes for custom website tabs -->
+        </div>
+    </div>
+
+    <!-- Main Dashboard Layer -->
+    <div id="dashboard" class="ui-layer dashboard-layout">
+
+        <!-- Left Side Column: Clock, Weather, Prayer, Calendar, Control Panel -->
+        <div class="dashboard-side-left">
+            <!-- Clock & Date Container -->
+            <div class="clock-container align-left">
+                <div id="main-clock" class="digital-clock"><span id="clock-hm"
+                        class="clock-hours-mins">00:00</span><span id="clock-seconds" class="seconds-display">:00</span>
+                </div>
+                <div id="main-date" class="date-display">6 Ağustos 2026 Perşembe</div>
+            </div>
+
+            <!-- Weather Widget (Clickable for forecast) -->
+            <div id="weather-widget" class="widget-card glass compact-widget" style="cursor: pointer;"
+                data-i18n-title="lbl_weather_forecast" title="Detaylı Hava Durumu">
+                <div class="widget-header">
+                    <span class="widget-title" id="weather-title-lbl">Hava Durumu</span>
+                    <span id="weather-location" class="widget-subtitle">…</span>
+                </div>
+                <div class="widget-content weather-main">
+                    <span id="weather-temp" class="temp-display">--°C</span>
+                    <span id="weather-icon" class="weather-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+                </div>
+                <div id="weather-desc" class="widget-footer">…</div>
+            </div>
+
+            <!-- Prayer Times Widget -->
+            <div id="prayer-widget" class="widget-card glass compact-widget" style="cursor: pointer;"
+                data-i18n-title="tab_prayer_heading" title="Namaz Vakitleri Ayarları">
+                <div class="widget-header">
+                    <span class="widget-title" id="prayer-title-lbl" data-i18n="prayer">Namaz Vakitleri</span>
+                    <span id="prayer-city" class="widget-subtitle">…</span>
+                </div>
+                <div class="widget-content prayer-grid">
+                    <div class="prayer-time-item" id="pt-imsak"><span class="pt-name"
+                            data-i18n="imsak">İmsak</span><span class="pt-val">--:--</span></div>
+                    <div class="prayer-time-item" id="pt-gunes"><span class="pt-name"
+                            data-i18n="gunes">Güneş</span><span class="pt-val">--:--</span></div>
+                    <div class="prayer-time-item" id="pt-ogle"><span class="pt-name" data-i18n="ogle">Öğle</span><span
+                            class="pt-val">--:--</span></div>
+                    <div class="prayer-time-item" id="pt-ikindi"><span class="pt-name"
+                            data-i18n="ikindi">İkindi</span><span class="pt-val">--:--</span></div>
+                    <div class="prayer-time-item" id="pt-aksam"><span class="pt-name"
+                            data-i18n="aksam">Akşam</span><span class="pt-val">--:--</span></div>
+                    <div class="prayer-time-item" id="pt-yatsi"><span class="pt-name"
+                            data-i18n="yatsi">Yatsı</span><span class="pt-val">--:--</span></div>
+                </div>
+                <div id="prayer-next" class="widget-footer">…</div>
+            </div>
+
+            <!-- Calendar Widget -->
+            <div id="calendar-widget" class="widget-card glass">
+                <div class="widget-header">
+                    <span class="widget-title" data-i18n="calendar">Takvim & Etkinlikler</span>
+                    <a id="btn-open-gcal" class="calendar-action-btn gcal-icon-btn" href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" title="Google Takvim" aria-label="Google Calendar">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                            <path d="M8 2.5V5.5M16 2.5V5.5M3 9H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M9.5 14.5H11.5V17.5M14.5 14.5V17.5" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="widget-content calendar-split">
+                    <!-- Month Grid -->
+                    <div class="calendar-month-view">
+                        <div class="calendar-month-header">
+                            <button id="btn-calendar-prev" class="calendar-nav-btn" data-i18n-title="prev_month" title="Önceki Ay">&lt;</button>
+                            <span id="calendar-month-name">Ağustos 2026</span>
+                            <button id="btn-calendar-next" class="calendar-nav-btn" data-i18n-title="next_month" title="Sonraki Ay">&gt;</button>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <span>Pz</span><span>Sa</span><span>Çar</span><span>Per</span><span>Cu</span><span>Ct</span><span>Pa</span>
+                        </div>
+                        <div id="calendar-days" class="calendar-days-grid">
+                            <!-- Dynamic days -->
+                        </div>
+                    </div>
+                    <!-- Upcoming Events -->
+                    <div class="calendar-events-pane">
+                        <div class="events-pane-header" data-i18n="upcoming">Yaklaşanlar</div>
+                        <div id="calendar-events-list" class="events-list">
+                            <!-- Dynamic events -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Panel: Empty for clean minimalism -->
+        <div class="dashboard-center-panel">
+            <!-- Completely empty for pristine minimalism -->
+        </div>
+
+        <!-- Right Side Column: Search, Shortcuts, Control Bar, Quote Widgets -->
+        <div class="dashboard-side-right">
+            <!-- Search Bar Widget -->
+            <div class="search-container">
+                <div class="search-bar-wrapper">
+                    <!-- Custom engine selector -->
+                    <div class="search-engine-selector">
+                        <button id="engine-select-btn" class="engine-select-btn" data-i18n-title="select_engine" title="Arama Motoru Seçin">
+                            <span id="current-engine-icon" class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                            <span id="current-engine-name">Google</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </button>
+                        <div id="engine-dropdown-list" class="engine-dropdown-list">
+                            <div class="engine-opt selected" data-engine="google">
+                                <span class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> Google
+                            </div>
+                            <div class="engine-opt" data-engine="startpage">
+                                <span class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span> StartPage
+                            </div>
+                            <div class="engine-opt" data-engine="duckduckgo">
+                                <span class="engine-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span> DuckDuckGo
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Input text -->
+                    <input type="text" id="search-input-field" class="search-input-field"
+                        placeholder="Google ile ara..." autocomplete="off">
+                    <!-- Search execute -->
+                    <button id="search-execute-btn" class="search-execute-btn" data-i18n-title="search_btn" title="Ara">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- App Shortcuts Dock -->
+            <div id="shortcuts-widget" class="widget-card glass shortcuts-widget-box">
+                <div class="widget-header">
+                    <span class="widget-title" id="shortcuts-title-lbl">Kısayollar</span>
+                    <button id="add-shortcut-btn" class="calendar-action-btn" data-i18n-title="lbl_shortcut_diag_title" title="Kısayol Ekle">+</button>
+                </div>
+                <div class="shortcuts-dock" id="shortcut-items">
+                    <!-- Dynamic shortcuts with proper icons will go here -->
+                </div>
+            </div>
+
+            <!-- Control Bar / Options Menu -->
+            <nav id="control-bar" class="control-panel glass">
+                <!-- Odak Modu: Target/Focus icon -->
+                <button id="btn-focus" class="control-btn" title="Odak Modu">
+                    <span class="btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                            class="control-svg">
+                            <circle cx="12" cy="12" r="10" />
+                            <circle cx="12" cy="12" r="6" />
+                            <circle cx="12" cy="12" r="2" />
+                        </svg>
+                    </span>
+                    <span class="btn-label" data-i18n="focus_btn">Odak Modu</span>
+                </button>
+
+                <!-- Tahta Modu: Presentation Board icon -->
+                <button id="btn-board" class="control-btn" title="Tahta Modu">
+                    <span class="btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                            class="control-svg">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <line x1="8" y1="21" x2="12" y2="17" />
+                            <line x1="12" y1="17" x2="16" y2="21" />
+                            <line x1="12" y1="3" x2="12" y2="1" />
+                        </svg>
+                    </span>
+                    <span class="btn-label" data-i18n="board_btn">Tahta Modu</span>
+                </button>
+
+                <!-- AI Asistan: Microphone icon -->
+                <button id="btn-voice" class="control-btn pulse-button" title="Yapay Zeka Ses Butonu">
+                    <span class="btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                            class="control-svg">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" y1="19" x2="12" y2="22" />
+                        </svg>
+                    </span>
+                    <span class="btn-label" data-i18n="voice_btn">AI Asistan</span>
+                </button>
+
+                <!-- Tam Ekran: Maximize icon -->
+                <button id="btn-fullscreen" class="control-btn" title="Tam Ekran (F11)">
+                    <span class="btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                            class="control-svg">
+                            <polyline points="15 3 21 3 21 9" />
+                            <polyline points="9 21 3 21 3 15" />
+                            <line x1="21" y1="3" x2="14" y2="10" />
+                            <line x1="3" y1="21" x2="10" y2="14" />
+                        </svg>
+                    </span>
+                    <span class="btn-label" data-i18n="fullscreen_btn">Tam Ekran</span>
+                </button>
+
+                <!-- Ayarlar: Gear/Cog icon -->
+                <button id="btn-settings" class="control-btn" title="Ayarlar">
+                    <span class="btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                            class="control-svg">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </span>
+                    <span class="btn-label" data-i18n="settings_btn">Ayarlar</span>
+                </button>
+
+                <!-- Link: abdullahnil.com -->
+                <a id="btn-exit" class="control-btn" href="https://abdullahnil.com" target="_blank"
+                    rel="noopener noreferrer" title="abdullahnil.com">
+                    <span class="btn-icon">
+                        <img src="logo.png" alt="abdullahnil" class="an-logo-img" />
+                    </span>
+                    <span class="btn-label">abdullahnil.com</span>
+                </a>
+            </nav>
+
+            <!-- Verse / Hadith of the day -->
+            <div id="quote-widget" class="widget-card glass quote-widget-box">
+                <div class="widget-header">
+                    <span class="widget-title" id="quote-type">…</span>
+                </div>
+                <div class="widget-content quote-main">
+                    <p id="quote-text">…</p>
+                    <span id="quote-source" class="quote-source"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Whiteboard Overlay (Tahta Modu) -->
+    <div id="whiteboard-overlay" class="ui-layer hidden">
+        <canvas id="paint-canvas"></canvas>
+        <input type="text" id="canvas-text-input" class="hidden" data-i18n-placeholder="text_placeholder" placeholder="Metin yazın ve Enter'a basın..."
+            style="position: absolute; background: rgba(17, 17, 22, 0.9); border: 1px dashed var(--color-accent); color: white; font-family: var(--font-primary); font-size: 20px; outline: none; padding: 6px 12px; border-radius: 6px; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+        <div id="paint-toolbar" class="paint-toolbar glass">
+            <button id="btn-paint-back" class="paint-tool-btn" title="Panodan Çık">Çık</button>
+            <div class="toolbar-separator"></div>
+            <!-- Colors -->
+            <div class="tool-group">
+                <button class="color-btn active" style="background-color: #ffffff;" data-color="#ffffff"></button>
+                <button class="color-btn" style="background-color: #ff5e57;" data-color="#ff5e57"></button>
+                <button class="color-btn" style="background-color: #ffdd59;" data-color="#ffdd59"></button>
+                <button class="color-btn" style="background-color: #0be881;" data-color="#0be881"></button>
+                <button class="color-btn" style="background-color: #00d2d3;" data-color="#00d2d3"></button>
+                <button class="color-btn" style="background-color: #54a0ff;" data-color="#54a0ff"></button>
+                <button class="color-btn" style="background-color: #5f27cd;" data-color="#5f27cd"></button>
+                <input type="color" id="paint-color-custom" data-i18n-title="custom_color" title="Özel Renk" value="#ffffff">
+            </div>
+            <div class="toolbar-separator"></div>
+            <!-- Brush Sizes -->
+            <div class="tool-group flex-center">
+                <span id="brush-size-lbl">Kalınlık:</span>
+                <input type="range" id="paint-brush-size" min="1" max="40" value="5">
+                <span id="brush-size-val">5px</span>
+            </div>
+            <div class="toolbar-separator"></div>
+            <!-- Actions -->
+            <button id="btn-paint-text" class="paint-tool-btn" title="Metin Yaz">Metin</button>
+            <button id="btn-paint-eraser" class="paint-tool-btn" title="Silgi">Silgi</button>
+            <button id="btn-paint-undo" class="paint-tool-btn" title="Geri Al">Geri Al</button>
+            <button id="btn-paint-clear" class="paint-tool-btn alert" title="Tümünü Temizle">Temizle</button>
+            <button id="btn-paint-save" class="paint-tool-btn success" title="Resmi Kaydet">Kaydet</button>
+        </div>
+    </div>
+
+    <!-- 2. Focus Mode Overlay (Odak Modu) -->
+    <div id="focus-overlay" class="ui-layer hidden">
+        <div id="focus-clock" class="focus-clock hidden"><span id="focus-hm" class="focus-hours-mins">00:00</span><span
+                id="focus-seconds" class="focus-seconds-display">:00</span></div>
+        <div class="focus-instructions" data-i18n="focus_exit_info">Geri dönmek için ekrana çift tıklayın</div>
+    </div>
+
+    <!-- 3. AI Voice Assistant Overlay -->
+    <div id="voice-overlay" class="ui-layer hidden">
+        <div class="voice-card glass">
+            <div class="voice-wave-container">
+                <canvas id="voice-wave"></canvas>
+            </div>
+            <h2 id="voice-status" data-i18n="listening">Dinliyorum...</h2>
+            <p id="voice-transcription" class="voice-text-preview"></p>
+            <p id="voice-response" class="voice-text-response"></p>
+            <button id="btn-voice-close" class="voice-close-btn" data-i18n="btn_cancel">Kapat</button>
+        </div>
+    </div>
+
+    <!-- 4. Settings Overlay (v2 Redesigned) -->
+    <div id="settings-overlay" class="ui-layer hidden">
+        <div class="settings-dialog">
+            <!-- Left Navigation Rail -->
+            <aside class="settings-sidebar">
+                <div class="settings-brand">
+                    <img src="niltablogo.png" alt="NilTab" class="settings-brand-logo">
+                    <div class="settings-brand-meta">
+                        <span class="settings-brand-name">NilTab</span>
+                        <span class="settings-brand-ver">v3.0</span>
+                    </div>
+                </div>
+
+                <nav class="settings-tabs" aria-label="Settings sections">
+                    <button type="button" class="tab-btn active" data-tab="tab-general">
+                        <svg class="tab-nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <span class="tab-btn-label" data-i18n="tab_general">Genel</span>
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-custom-tabs">
+                        <svg class="tab-nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                        <span class="tab-btn-label" data-i18n="tab_custom_tabs">Sekmeler</span>
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-bg">
+                        <svg class="tab-nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                        <span class="tab-btn-label" data-i18n="tab_bg">Arkaplan</span>
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-widgets">
+                        <svg class="tab-nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <span class="tab-btn-label" data-i18n="tab_widgets">Hava & Namaz</span>
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-shortcuts">
+                        <svg class="tab-nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                        <span class="tab-btn-label" data-i18n="tab_shortcuts">Kısayollar</span>
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-calendar">
+                        <svg class="tab-nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span class="tab-btn-label" data-i18n="tab_calendar">Takvim</span>
+                    </button>
+                    <button type="button" class="tab-btn" data-tab="tab-ai">
+                        <svg class="tab-nav-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+                        <span class="tab-btn-label" data-i18n="tab_ai">AI Asistan</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Right Content Workspace -->
+            <div class="settings-main">
+                <header class="settings-header">
+                    <div class="settings-header-title-wrap">
+                        <h2 id="settings-active-title" data-i18n="tab_general">Genel</h2>
+                    </div>
+                    <button type="button" id="settings-close-btn" class="settings-close-x" aria-label="Close">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </header>
+
+                <div class="settings-tab-content">
+
+                    <!-- 1. General Tab -->
+                    <div id="tab-general" class="tab-pane active">
+                        <div class="settings-section">
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-lang" data-i18n="lbl_language">Dil / Language</label>
+                                </div>
+                                <div class="setting-row-control">
+                                    <select id="setting-lang">
+                                        <option value="tr">Türkçe</option>
+                                        <option value="en">English</option>
+                                        <option value="de">Deutsch</option>
+                                        <option value="ru">Русский</option>
+                                        <option value="mk">Македонски</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-mode" data-i18n="lbl_mode">Ekran Koruyucu Çıkış Modu</label>
+                                    <span class="help-text" data-i18n="mode_help">Etkileşimli modda çizim yapabilir, widget'ları kullanabilirsiniz.</span>
+                                </div>
+                                <div class="setting-row-control">
+                                    <select id="setting-mode">
+                                        <option value="interactive" data-i18n="lbl_mode_int">Etkileşimli (Çıkış için Esc tuşuna basın)</option>
+                                        <option value="traditional" data-i18n="lbl_mode_scr">Klasik (Fare oynayınca veya tıklayınca kapanır)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-focus-clock" data-i18n="lbl_focus_clock">Odak modunda saat gösterilsin mi?</label>
+                                </div>
+                                <div class="setting-row-control control-fit">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-focus-clock">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-info-card">
+                            <h4 data-i18n="lbl_about_privacy_title">Hakkında & Gizlilik</h4>
+                            <p data-i18n="lbl_about_privacy_text">
+                                NilTab tamamen yerel odaklı çalışır. Konumunuz ve takvim verileriniz cihazınızda
+                                işlenir ve hiçbir üçüncü taraf sunucuyla paylaşılmaz. AI Sesli Asistan tarayıcınızın
+                                yerel ses tanıma sistemini kullanır.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Custom Tabs & Dock Tab -->
+                    <div id="tab-custom-tabs" class="tab-pane">
+                        <p class="settings-lead" data-i18n="lbl_tabs_settings_desc">Üst sekme çubuğuna istediğiniz web sitelerini ekleyin ve yeni sekme açıldığında hangisinin varsayılan olarak açılacağını seçin.</p>
+
+                        <div class="settings-section">
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-default-tab" data-i18n="lbl_default_tab">Varsayılan Yeni Sekme Ekranı</label>
+                                </div>
+                                <div class="setting-row-control">
+                                    <select id="setting-default-tab"></select>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-dock-side" data-i18n="lbl_dock_side">Dock Konumu</label>
+                                </div>
+                                <div class="setting-row-control">
+                                    <select id="setting-dock-side">
+                                        <option value="left" data-i18n="lbl_dock_left">Sol Kenar</option>
+                                        <option value="right" data-i18n="lbl_dock_right">Sağ Kenar</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-dock-autohide" data-i18n="lbl_dock_autohide">Dock'u otomatik gizle (fare kenara gelince aç)</label>
+                                </div>
+                                <div class="setting-row-control control-fit">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-dock-autohide">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section settings-table-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="lbl_tabs_settings_title">Sekme Düzeni & Varsayılan Yeni Sekme</h3>
+                                <button type="button" id="btn-editor-add-tab" class="action-btn success btn-sm" data-i18n="lbl_add_tab_btn">+ Yeni Sekme Ekle</button>
+                            </div>
+                            <table class="editor-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="lbl_tbl_name">İsim</th>
+                                        <th data-i18n="lbl_tbl_url">URL</th>
+                                        <th data-i18n="lbl_tbl_action">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="custom-tabs-edit-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 3. Appearance & Background Tab -->
+                    <div id="tab-bg" class="tab-pane">
+                        <div class="settings-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="lbl_appearance_heading">Tema & Görünüm</h3>
+                            </div>
+
+                            <div class="setting-block">
+                                <label class="setting-block-label" data-i18n="lbl_theme_style">Tema Stili</label>
+                                <div class="theme-picker-grid" id="setting-theme-picker">
+                                    <button type="button" class="theme-chip active" data-theme="glass">
+                                        <span class="theme-chip-swatch swatch-glass"></span>
+                                        <span data-i18n="theme_glass">Koyu</span>
+                                    </button>
+                                    <button type="button" class="theme-chip" data-theme="sheer">
+                                        <span class="theme-chip-swatch swatch-sheer"></span>
+                                        <span data-i18n="theme_sheer">Koyu Şeffaf</span>
+                                    </button>
+                                    <button type="button" class="theme-chip" data-theme="light">
+                                        <span class="theme-chip-swatch swatch-light"></span>
+                                        <span data-i18n="theme_light">Açık</span>
+                                    </button>
+                                    <button type="button" class="theme-chip" data-theme="oled">
+                                        <span class="theme-chip-swatch swatch-oled"></span>
+                                        <span data-i18n="theme_oled">OLED</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label data-i18n="lbl_accent_color">Vurgu Rengi</label>
+                                </div>
+                                <div class="setting-row-control control-fit">
+                                    <div class="accent-swatches" id="setting-accent-picker">
+                                        <button type="button" class="accent-swatch active" data-accent="blue" style="--swatch:#54a0ff" title="Blue"></button>
+                                        <button type="button" class="accent-swatch" data-accent="coral" style="--swatch:#ff4d8d" title="Coral"></button>
+                                        <button type="button" class="accent-swatch" data-accent="emerald" style="--swatch:#10b981" title="Emerald"></button>
+                                        <button type="button" class="accent-swatch" data-accent="amber" style="--swatch:#f59e0b" title="Amber"></button>
+                                        <button type="button" class="accent-swatch" data-accent="violet" style="--swatch:#a78bfa" title="Violet"></button>
+                                        <button type="button" class="accent-swatch" data-accent="mono" style="--swatch:#e2e8f0" title="Mono"></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-radius" data-i18n="lbl_corner_style">Köşe Stili</label>
+                                </div>
+                                <div class="setting-row-control">
+                                    <select id="setting-radius">
+                                        <option value="balanced" data-i18n="radius_balanced">Dengeli (Önerilen)</option>
+                                        <option value="sharp" data-i18n="radius_sharp">Keskin</option>
+                                        <option value="round" data-i18n="radius_round">Oval</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-bg-type" data-i18n="lbl_bg_type">Arkaplan Türü</label>
+                                </div>
+                                <div class="setting-row-control">
+                                    <select id="setting-bg-type">
+                                        <option value="gradient" data-i18n="lbl_bg_type_grad">Dinamik Renk Geçişi (Varsayılan)</option>
+                                        <option value="image" data-i18n="lbl_bg_type_image">Görsel / Resim</option>
+                                        <option value="video" data-i18n="lbl_bg_type_video">Video</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-block" id="bg-file-selector-group">
+                                <label class="setting-block-label" data-i18n="lbl_bg_path">Arkaplan Dosyası Seç</label>
+                                <div class="flex-row">
+                                    <input type="text" id="setting-bg-path" data-i18n-placeholder="ph_bg_path" placeholder="Dosya yolu veya web URL'si" readonly>
+                                    <button type="button" id="btn-select-bg-file" class="action-btn" data-i18n="lbl_bg_select">Dosya Seç</button>
+                                </div>
+                            </div>
+
+                            <div class="setting-block">
+                                <label class="setting-block-label" id="lbl_bg_presets" data-i18n="lbl_bg_presets">Hazır Arkaplanlar</label>
+                                <div class="bg-presets-grid" id="bg-presets-container"></div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-bg-blur"><span data-i18n="lbl_bg_blur">Arkaplan Bulanıklığı</span></label>
+                                </div>
+                                <div class="setting-row-control setting-range-wrap">
+                                    <input type="range" id="setting-bg-blur" min="0" max="20" value="0">
+                                    <span id="bg-blur-val" class="range-val-badge">0px</span>
+                                </div>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-bg-brightness"><span data-i18n="lbl_bg_brightness">Arkaplan Parlaklığı</span></label>
+                                </div>
+                                <div class="setting-row-control setting-range-wrap">
+                                    <input type="range" id="setting-bg-brightness" min="0" max="100" value="70">
+                                    <span id="bg-brightness-val" class="range-val-badge">70%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Weather & Prayer Tab -->
+                    <div id="tab-widgets" class="tab-pane">
+                        <div class="settings-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="tab_weather_heading">Hava Durumu Ayarları</h3>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-weather-enabled" data-i18n="lbl_weather_show">Hava durumu widget'ını göster</label>
+                                </div>
+                                <div class="setting-row-control control-fit">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-weather-enabled">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-block">
+                                <label class="setting-block-label" for="setting-weather-city" data-i18n="lbl_weather_city">Şehir İsmi</label>
+                                <div class="flex-row">
+                                    <input type="text" id="setting-weather-city" data-i18n-placeholder="ph_city" placeholder="Örn: Istanbul">
+                                    <button type="button" id="btn-search-city" class="action-btn" data-i18n="lbl_weather_search">Ara ve Kaydet</button>
+                                </div>
+                                <span id="city-search-feedback" class="help-text text-success"></span>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="tab_prayer_heading">Namaz Vakitleri Ayarları</h3>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-prayer-enabled" data-i18n="lbl_prayer_show">Namaz vakti widget'ını göster</label>
+                                </div>
+                                <div class="setting-row-control control-fit">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="setting-prayer-enabled">
+                                        <span class="toggle-track"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-row-info">
+                                    <label for="setting-prayer-source" data-i18n="lbl_prayer_source">Veri Kaynağı</label>
+                                </div>
+                                <div class="setting-row-control">
+                                    <select id="setting-prayer-source">
+                                        <option value="diyanet" data-i18n="lbl_prayer_src_diyanet">Resmi Diyanet API (Türkiye için önerilir)</option>
+                                        <option value="aladhan" data-i18n="lbl_prayer_src_aladhan">Aladhan API (Yurtdışı için önerilir)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Diyanet selectors group -->
+                            <div id="diyanet-selectors-group" class="sub-card">
+                                <div class="selector-group-title" data-i18n="lbl_diyanet_loc">Diyanet Konum Seçimi</div>
+                                <div class="setting-row">
+                                    <div class="setting-row-info"><label for="setting-prayer-country" data-i18n="lbl_country">Ülke</label></div>
+                                    <div class="setting-row-control">
+                                        <select id="setting-prayer-country"><option value="">…</option></select>
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-row-info"><label for="setting-prayer-state" data-i18n="lbl_state">İl / Bölge</label></div>
+                                    <div class="setting-row-control">
+                                        <select id="setting-prayer-state" disabled><option value="">…</option></select>
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-row-info"><label for="setting-prayer-city" data-i18n="lbl_city">İlçe / Şehir</label></div>
+                                    <div class="setting-row-control">
+                                        <select id="setting-prayer-city" disabled><option value="">…</option></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Aladhan selectors group -->
+                            <div id="aladhan-selectors-group" class="sub-card hidden">
+                                <div class="selector-group-title" data-i18n="lbl_aladhan_method">Aladhan Metod Seçimi</div>
+                                <div class="setting-row">
+                                    <div class="setting-row-info"><label for="setting-prayer-method" data-i18n="lbl_prayer_method">Hesaplama Metodu</label></div>
+                                    <div class="setting-row-control">
+                                        <select id="setting-prayer-method">
+                                            <option value="13">Diyanet İşleri Başkanlığı (Türkiye)</option>
+                                            <option value="3">Muslim World League (MWL)</option>
+                                            <option value="2">Islamic Society of North America (ISNA)</option>
+                                            <option value="4">Umm Al-Qura University, Makkah</option>
+                                            <option value="5">Egyptian General Authority of Survey</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="warning-text-box" data-i18n="lbl_aladhan_warning">
+                                    Uyarı: Bu yöntem matematiksel hesaplama kullanır, resmi Diyanet takvimiyle ufak sapmalar (1-2 dakika) gösterebilir.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Shortcuts Tab -->
+                    <div id="tab-shortcuts" class="tab-pane">
+                        <div class="settings-section settings-table-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="tab_shortcuts">Kısayollar</h3>
+                                <button type="button" id="btn-editor-add-shortcut" class="action-btn success btn-sm" data-i18n="lbl_add_shortcut_btn">+ Yeni Kısayol Ekle</button>
+                            </div>
+                            <table class="editor-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="lbl_tbl_icon">İkon</th>
+                                        <th data-i18n="lbl_tbl_name">İsim</th>
+                                        <th data-i18n="lbl_tbl_path">Yol / URL</th>
+                                        <th data-i18n="lbl_tbl_action">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="shortcuts-edit-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 6. Calendar Tab -->
+                    <div id="tab-calendar" class="tab-pane">
+                        <!-- Direct Extension Secret iCal Sync -->
+                        <div class="settings-section" id="ical-sync-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="lbl_ical_live_title">Google Takvim / iCal Canlı Eşitleme</h3>
+                                <button type="button" id="btn-ical-sync-all" class="action-btn btn-sm" data-i18n="lbl_ical_sync_now">↻ Eşitle</button>
+                            </div>
+                            <div class="setting-block">
+                                <p class="help-text" data-i18n="lbl_ical_live_desc">Takviminizi herkese açık yapmadan "iCal biçiminde gizli adres" linkini ekleyin. Link yalnızca tarayıcınızda saklanır ve doğrudan Google'dan çekilir.</p>
+                                <p id="ical-ext-only-hint" class="help-text hidden" data-i18n="lbl_ical_ext_only" style="color: var(--color-accent); margin-top: 6px;">
+                                    Not: Canlı iCal eşitleme yalnızca Chrome Eklentisi modunda çalışır.
+                                </p>
+                                <div class="ical-add-row">
+                                    <input type="text" id="input-ical-name" class="ical-name-input" data-i18n-placeholder="ph_ical_name" placeholder="Takvim adı (ör. Okul)">
+                                    <input type="text" id="input-ical-url" class="ical-url-input" data-i18n-placeholder="ph_ical_url" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics">
+                                    <button type="button" id="btn-ical-add" class="action-btn success btn-sm" data-i18n="lbl_add_btn">Ekle</button>
+                                </div>
+                                <span id="ical-sync-feedback" class="help-text"></span>
+                            </div>
+                            <div id="ical-feeds-list" class="ical-feeds-list"></div>
+                        </div>
+
+                        <div class="settings-info-card">
+                            <h4 id="lbl_cal_gcal_title" data-i18n="lbl_cal_gcal_title">Google Takvim Gizli iCal Adresi Nasıl Alınır?</h4>
+                            <ul class="settings-guide-list">
+                                <li id="lbl_cal_gcal_step1" data-i18n="lbl_cal_gcal_step1">1. Google Takvim'de sol listeden takviminizin yanındaki ⋮ → "Ayarlar ve paylaşım"a girin.</li>
+                                <li id="lbl_cal_gcal_step2" data-i18n="lbl_cal_gcal_step2">2. Aşağıda "Takvimi entegre et" bölümünden "iCal biçiminde gizli adres" linkini kopyalayın.</li>
+                                <li id="lbl_cal_gcal_step3" data-i18n="lbl_cal_gcal_step3">3. Linki yukarıya yapıştırıp "Ekle"ye basın (takviminiz gizli kalır, otomatik eşitlenir).</li>
+                            </ul>
+                        </div>
+
+                        <!-- Manual Local .ics Upload Fallback -->
+                        <div class="settings-section">
+                            <div class="settings-section-head">
+                                <h3 data-i18n="lbl_cal_sync">Yerel Dosya İçe Aktarma (.ics)</h3>
+                            </div>
+                            <div class="setting-block">
+                                <p class="help-text" data-i18n="lbl_cal_help">Takvim uygulamanızdan dışa aktardığınız .ics dosyasını yükleyin. Dosya yalnızca bu tarayıcıda saklanır.</p>
+                                <div class="flex-row" style="margin-top: 12px;">
+                                    <button type="button" id="btn-upload-ics-web" class="action-btn info" data-i18n="lbl_cal_upload">ICS Dosyası Yükle</button>
+                                    <button type="button" id="btn-clear-ics-web" class="action-btn btn-ghost" data-i18n="lbl_cal_clear_uploaded">Yüklenenleri Temizle</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. AI Assistant Tab -->
+                    <div id="tab-ai" class="tab-pane">
+                        <div class="settings-section">
+                            <div class="setting-block">
+                                <label class="setting-block-label" for="setting-gemini-key" data-i18n="lbl_ai_key_title">Gemini API Anahtarı (API Key)</label>
+                                <input type="password" id="setting-gemini-key"
+                                    placeholder="AI cevapları için Gemini API Key girin" data-i18n="lbl_ai_key_placeholder">
+                                <span class="help-text" data-i18n="lbl_ai_key_desc">API anahtarı girildiğinde asistanınız genel sorulara Gemini üzerinden cevap verebilir. Anahtar girilmezse yalnızca yerel komutları çalıştırır.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <footer class="settings-footer">
+                    <span class="settings-footer-hint">Esc</span>
+                    <div class="settings-footer-actions">
+                        <button type="button" id="btn-settings-cancel" class="action-btn btn-ghost" data-i18n="btn_cancel">İptal</button>
+                        <button type="button" id="btn-settings-save" class="action-btn success" data-i18n="btn_save">Ayarları Kaydet</button>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Add Shortcut Modal Dialog -->
+    <div id="shortcut-dialog" class="dialog-overlay hidden">
+        <div class="dialog-box glass">
+            <h3 data-i18n="lbl_shortcut_diag_title">Kısayol Ekle</h3>
+            <div class="form-group">
+                <label for="diag-shortcut-name" data-i18n="lbl_shortcut_diag_name">Kısayol İsmi</label>
+                <input type="text" id="diag-shortcut-name" data-i18n-placeholder="ph_shortcut_name" placeholder="Örn: YouTube">
+            </div>
+            <div class="form-group">
+                <label for="diag-shortcut-path" data-i18n="lbl_shortcut_diag_path">Uygulama Yolu veya Web Linki</label>
+                <input type="text" id="diag-shortcut-path"
+                    data-i18n-placeholder="ph_shortcut_path" placeholder="Örn: https://youtube.com" value="https://">
+            </div>
+            <div class="form-group">
+                <label for="diag-shortcut-icon" data-i18n="lbl_shortcut_diag_icon">Emoji İkonu</label>
+                <input type="text" id="diag-shortcut-icon" data-i18n-placeholder="ph_icon" placeholder="Örn: https://... veya boş bırakın" value="">
+            </div>
+            <div class="dialog-actions">
+                <button id="btn-dialog-shortcut-save" class="action-btn success" data-i18n="lbl_add_btn">Ekle</button>
+                <button id="btn-dialog-shortcut-cancel" class="action-btn alert" data-i18n="btn_cancel">Vazgeç</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6b. Add / Edit Custom Website Tab Modal Dialog -->
+    <div id="tab-dialog" class="dialog-overlay hidden">
+        <div class="dialog-box glass">
+            <h3 id="tab-dialog-title" data-i18n="lbl_add_tab_title">Yeni Sekme Ekle</h3>
+            <div class="form-group">
+                <label for="diag-tab-name" data-i18n="lbl_tab_name">Sekme İsmi</label>
+                <input type="text" id="diag-tab-name" data-i18n-placeholder="ph_tab_name" placeholder="Örn: Morning Brief">
+            </div>
+            <div class="form-group">
+                <label for="diag-tab-url" data-i18n="lbl_tab_url">Web Sitesi URL</label>
+                <input type="text" id="diag-tab-url" data-i18n-placeholder="ph_tab_url" placeholder="https://claude.ai/artifact/...">
+            </div>
+            <div class="form-group">
+                <label for="diag-tab-url2" data-i18n="lbl_tab_url2">2. Site URL (İkiye Böl — isteğe bağlı)</label>
+                <input type="text" id="diag-tab-url2" data-i18n-placeholder="ph_tab_url2" placeholder="Örn: https://youtube.com (boş bırakılabilir)">
+            </div>
+            <div class="form-group hidden" id="diag-tab-split-dir-group">
+                <label for="diag-tab-split-dir" data-i18n="lbl_split_dir">Bölme Yönü</label>
+                <select id="diag-tab-split-dir">
+                    <option value="horizontal" data-i18n="lbl_split_horizontal">Yan Yana (Sol / Sağ)</option>
+                    <option value="vertical" data-i18n="lbl_split_vertical">Alt Alta (Üst / Alt)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="diag-tab-default">
+                    <span data-i18n="lbl_tab_set_default">Ana yeni sekme olarak ayarla</span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="diag-tab-hybrid" checked>
+                    <span data-i18n="lbl_tab_show_hybrid">NilTab üst barını göster (Saat, Namaz, Hava)</span>
+                </label>
+            </div>
+            <div class="form-group" id="diag-tab-native-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="diag-tab-native">
+                    <span data-i18n="lbl_tab_native_mode">Oturumlu Mod (Doğrudan sekmede aç — girişli siteler için)</span>
+                </label>
+            </div>
+            <p id="tab-dialog-web-hint" class="help-text hidden" data-i18n="lbl_tab_web_hint" style="margin-bottom: 12px;">
+                Not: Bazı siteler yalnızca NilTab Chrome Eklentisi üzerinden gömülebilir.
+            </p>
+            <div class="dialog-actions">
+                <button id="btn-dialog-tab-save" class="action-btn success" data-i18n="btn_save">Kaydet</button>
+                <button id="btn-dialog-tab-cancel" class="action-btn alert" data-i18n="btn_cancel">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Weather Forecast Modal -->
+    <div id="weather-modal" class="ui-layer hidden">
+        <div class="settings-dialog glass weather-modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <div class="settings-header">
+                <h2 id="forecast-modal-title">Detaylı Hava Durumu</h2>
+                <button id="weather-close-btn" class="settings-close-x">&times;</button>
+            </div>
+            <div class="settings-tab-content" style="padding: 20px; display: block;">
+                <!-- Location Changer -->
+                <div class="forecast-location-section">
+                    <div class="flex-row" style="gap: 10px; margin-bottom: 10px;">
+                        <input type="text" id="forecast-city-input" placeholder="Şehir ismi girin..."
+                            style="flex-grow: 1;">
+                        <button id="btn-forecast-search" class="action-btn success">Ara</button>
+                        <button id="btn-forecast-gps" class="action-btn info">Konumumu Bul</button>
+                    </div>
+                    <span id="forecast-location-feedback" class="help-text"
+                        style="display: block; margin-top: 5px; font-size: 0.8rem;"></span>
+                </div>
+
+                <!-- Hourly forecast -->
+                <div class="forecast-section" style="margin-top: 20px;">
+                    <h4 id="forecast-hourly-title" style="margin-bottom: 10px;">Saatlik Tahmin (Bugün)</h4>
+                    <div class="forecast-scroll-container" id="forecast-hourly-list">
+                        <!-- Dynamic hourly cards -->
+                    </div>
+                </div>
+
+                <!-- Daily forecast -->
+                <div class="forecast-section" style="margin-top: 20px;">
+                    <h4 id="forecast-daily-title" style="margin-bottom: 10px;">Günlük Tahmin (7 Gün)</h4>
+                    <div class="forecast-list-container" id="forecast-daily-list">
+                        <!-- Dynamic daily rows -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Extension Promo Link (Bottom Left, Web Only) -->
+    <a id="extension-promo-link" href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="desktop-promo-link"
+        title="nilTab Eklentisini Kurun">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+        </svg>
+        <span data-i18n="desktop_promo">nilTab Eklentisini Kurun</span>
+    </a>
+
+    <!-- 8. Web-Only Chrome Extension Notice Modal (Hidden in Extension Mode) -->
+    <div id="web-extension-notice-modal" class="dialog-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="web-ext-title">
+        <div class="web-ext-card glass">
+            <img src="niltablogo.png" alt="NilTab" class="web-ext-logo">
+            <h2 id="web-ext-title" data-i18n="web_ext_title">NilTab, Chrome Eklentisi ile Çok Daha İyi Çalışır</h2>
+            <p class="web-ext-desc" data-i18n="web_ext_desc">
+                Şu anda NilTab'ı web tarayıcısı üzerinden görüntülüyorsunuz. Tam deneyim için Chrome / Brave eklentisi olarak kurmanız önerilir:
+            </p>
+            <ul class="web-ext-features">
+                <li data-i18n="web_ext_feat_1">Yeni sekme açıldığında anında ve tamamen yerel olarak yüklenir.</li>
+                <li data-i18n="web_ext_feat_2">Arc/Zen dikey dock ve NilTab üst şeridiyle başka web sitelerini ana yeni sekmen yapabilirsin.</li>
+                <li data-i18n="web_ext_feat_3">Oturumlu Mod sayesinde Claude, Notion gibi giriş gerektiren siteler sorunsuz çalışır.</li>
+            </ul>
+            <div class="web-ext-actions">
+                <a id="btn-web-ext-install" class="action-btn success web-ext-primary-btn"
+                    href="https://github.com/abdullahnil/NilTab-Web#1-chrome-eklentisi-olarak-kurulum-%C3%B6nerilen"
+                    target="_blank" rel="noopener noreferrer" data-i18n="web_ext_install_btn">
+                    Chrome Eklentisini Kur
+                </a>
+                <button type="button" id="btn-web-ext-continue" class="action-btn web-ext-secondary-btn" data-i18n="web_ext_continue_btn">
+                    Web'de Devam Et
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Global Site Version Info -->
+    <div class="site-version">
+        <span>NilTab v3.0</span>
+        <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="version-github-link" title="GitHub - NilTab" aria-label="GitHub Repository">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

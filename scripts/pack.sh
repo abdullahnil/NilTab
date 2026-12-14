@@ -11,7 +11,7 @@ mkdir -p "$OUT_DIR"
 COMMON_FILES=(
   background.js
   overlay.js
-  index.html
+  app.html
   index.css
   index.js
   logo.png
