@@ -242,7 +242,10 @@ const i18n = {
         lbl_tab_show_hybrid: "NilTab üst barını göster (Saat, Namaz, Hava)",
         lbl_hybrid_hide: "NilTab Barını Gizle",
         lbl_hybrid_show: "NilTab Barını Göster",
-        ph_hybrid_search: "Hızlı ara..."
+        ph_hybrid_search: "Hızlı ara...",
+        lbl_tab_native_mode: "Oturumlu Mod (Doğrudan sekmede aç — girişli siteler için)",
+        lbl_tab_switch_native: "Oturumlu Moda Geç (Doğrudan Aç)",
+        lbl_tab_switch_iframe: "Gömülü Moda Geç (Iframe)"
     },
     en: {
         weather: "WEATHER",
@@ -436,7 +439,10 @@ const i18n = {
         lbl_tab_show_hybrid: "Show NilTab top bar (Clock, Prayer, Weather)",
         lbl_hybrid_hide: "Hide NilTab Bar",
         lbl_hybrid_show: "Show NilTab Bar",
-        ph_hybrid_search: "Quick search..."
+        ph_hybrid_search: "Quick search...",
+        lbl_tab_native_mode: "Logged-in Mode (Open natively with NilTab overlay)",
+        lbl_tab_switch_native: "Switch to Logged-in Mode",
+        lbl_tab_switch_iframe: "Switch to Embedded Mode (Iframe)"
     },
     de: {
         weather: "WETTER",
@@ -630,7 +636,10 @@ const i18n = {
         lbl_tab_show_hybrid: "NilTab-Leiste oben anzeigen (Uhr, Gebet, Wetter)",
         lbl_hybrid_hide: "NilTab-Leiste ausblenden",
         lbl_hybrid_show: "NilTab-Leiste anzeigen",
-        ph_hybrid_search: "Schnellsuche..."
+        ph_hybrid_search: "Schnellsuche...",
+        lbl_tab_native_mode: "Angemeldeter Modus (Direkt im Tab mit NilTab-Overlay öffnen)",
+        lbl_tab_switch_native: "In angemeldeten Modus wechseln",
+        lbl_tab_switch_iframe: "In eingebetteten Modus wechseln (Iframe)"
     },
     ru: {
         weather: "ПОГОДА",
@@ -824,7 +833,10 @@ const i18n = {
         lbl_tab_show_hybrid: "Показывать верхнюю панель NilTab (Часы, Намаз, Погода)",
         lbl_hybrid_hide: "Скрыть панель NilTab",
         lbl_hybrid_show: "Показать панель NilTab",
-        ph_hybrid_search: "Быстрый поиск..."
+        ph_hybrid_search: "Быстрый поиск...",
+        lbl_tab_native_mode: "Режим входа (Открывать напрямую с панелью NilTab)",
+        lbl_tab_switch_native: "Переключить на режим входа",
+        lbl_tab_switch_iframe: "Переключить на встроенный режим (Iframe)"
     },
     mk: {
         weather: "ВРЕМЕ",
@@ -1018,7 +1030,10 @@ const i18n = {
         lbl_tab_show_hybrid: "Прикажи горна лента NilTab (Часовник, Намаз, Време)",
         lbl_hybrid_hide: "Скриј лента NilTab",
         lbl_hybrid_show: "Прикажи лента NilTab",
-        ph_hybrid_search: "Брзо пребарување..."
+        ph_hybrid_search: "Брзо пребарување...",
+        lbl_tab_native_mode: "Најавен режим (Отвори директно со NilTab лента)",
+        lbl_tab_switch_native: "Префрли во најавен режим",
+        lbl_tab_switch_iframe: "Префрли во вграден режим (Iframe)"
     }
 };
 
@@ -1262,8 +1277,9 @@ function initClock() {
 }
 
 function scheduleClockTick() {
-    // Wake up just after the next full second so the display changes exactly on the second
-    const delay = 1000 - (Date.now() % 1000) + 5;
+    if (clockIntervalId) clearTimeout(clockIntervalId);
+    // Align tightly to the OS second boundary so there is no 1-second lag vs system clock
+    const delay = Math.max(1, 1000 - (Date.now() % 1000));
     clockIntervalId = setTimeout(() => {
         updateClock();
         scheduleClockTick();
@@ -1410,6 +1426,7 @@ function syncHybridWeather() {
     if (iconEl && mainIcon) iconEl.textContent = mainIcon.textContent;
     if (tempEl && mainTemp) tempEl.textContent = mainTemp.textContent;
     if (cityEl && mainCity) cityEl.textContent = mainCity.textContent;
+    syncExtensionStorage();
 }
 
 function getWeatherCodeDetails(code) {
@@ -1665,6 +1682,7 @@ async function initPrayerTimes() {
 
             loadedPrayers = prayers;
             updateActivePrayerTime(prayers);
+            syncExtensionStorage();
         } catch (e) {
             console.error("Failed to fetch Diyanet prayer times:", e);
             document.getElementById('prayer-next').textContent = T().no_prayer;
@@ -1706,6 +1724,7 @@ async function initPrayerTimes() {
 
             loadedPrayers = prayers;
             updateActivePrayerTime(prayers);
+            syncExtensionStorage();
         } catch (e) {
             console.error("Failed to fetch Aladhan prayer times:", e);
             document.getElementById('prayer-next').textContent = T().no_prayer;
@@ -3625,12 +3644,20 @@ function setupEventListeners() {
 
     // Sayfa sekmesine geri dönüldüğünde veya internet bağlantısı sağlandığında 5 dakika geçmişse hava durumunu hemen güncelle
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) updateClock();
+        if (!document.hidden) {
+            updateClock();
+            scheduleClockTick();
+        }
         if (!document.hidden && appSettings.weather_enabled) {
             if (Date.now() - lastWeatherFetchTime >= WEATHER_UPDATE_INTERVAL) {
                 initWeather();
             }
         }
+    });
+
+    window.addEventListener('focus', () => {
+        updateClock();
+        scheduleClockTick();
     });
 
     window.addEventListener('online', () => {
@@ -3644,6 +3671,44 @@ function setupEventListeners() {
 
 async function saveSettingsQuietly() {
     localStorage.setItem('niltab_settings', JSON.stringify(appSettings));
+    syncExtensionStorage();
+}
+
+function syncExtensionStorage() {
+    if (!IS_EXTENSION || !chrome.storage || !chrome.storage.local) return Promise.resolve();
+    const wIcon = document.getElementById('weather-icon');
+    const wTemp = document.getElementById('weather-temp');
+    const wCity = document.getElementById('weather-location');
+    const payload = {
+        settings: {
+            language: appSettings.language || 'tr',
+            custom_tabs: appSettings.custom_tabs || [],
+            default_tab_id: appSettings.default_tab_id || HOME_TAB_ID,
+            dock_side: appSettings.dock_side === 'right' ? 'right' : 'left',
+            dock_autohide: Boolean(appSettings.dock_autohide),
+            weather_enabled: appSettings.weather_enabled !== false,
+            weather_city: appSettings.weather_city || '',
+            prayer_enabled: appSettings.prayer_enabled !== false,
+            search_engine: appSettings.search_engine || 'google'
+        },
+        weather: {
+            icon: wIcon ? wIcon.textContent : '☀️',
+            temp: wTemp ? wTemp.textContent : '--°C',
+            city: wCity ? wCity.textContent : (appSettings.weather_city || ''),
+            updatedAt: Date.now()
+        },
+        prayers: loadedPrayers ? {
+            dateKey: new Date().toDateString(),
+            times: loadedPrayers
+        } : null
+    };
+    return new Promise((resolve) => {
+        try {
+            chrome.storage.local.set({ niltab_sync: payload }, () => resolve());
+        } catch (e) {
+            resolve();
+        }
+    });
 }
 
 // Client-side ICS parsing for Web Mode
@@ -3862,7 +3927,8 @@ function sanitizeCustomTabsState() {
             const title = String(item.title || '').trim() || new URL(url).hostname;
             const id = String(item.id || '').trim() || generateCustomTabId();
             const show_niltab_bar = item.show_niltab_bar !== false;
-            return { id, title, url, show_niltab_bar };
+            const open_mode = item.open_mode === 'native' ? 'native' : 'iframe';
+            return { id, title, url, show_niltab_bar, open_mode };
         })
         .filter(Boolean);
 
@@ -3905,6 +3971,7 @@ function initCustomTabs() {
     sanitizeCustomTabsState();
     pruneStaleTabFrames();
     applyDockLayout();
+    syncExtensionStorage();
 
     // Warm up extension DNR session rules early
     if (IS_EXTENSION) {
@@ -3915,7 +3982,41 @@ function initCustomTabs() {
 
     if (!initialTabApplied) {
         initialTabApplied = true;
-        switchToTab(appSettings.default_tab_id || HOME_TAB_ID);
+        const params = new URLSearchParams(window.location.search);
+        const requestedTab = params.get('tab');
+        const requestedOpen = params.get('open');
+        const targetId = requestedTab || appSettings.default_tab_id || HOME_TAB_ID;
+
+        if (targetId !== HOME_TAB_ID && IS_EXTENSION) {
+            const targetTab = (appSettings.custom_tabs || []).find((t) => t.id === targetId);
+            if (targetTab && targetTab.open_mode === 'native') {
+                const safe = safeHttpUrl(targetTab.url);
+                if (safe) {
+                    syncExtensionStorage().then(() => window.location.replace(safe));
+                    return;
+                }
+            }
+        }
+
+        switchToTab(targetId);
+
+        if (requestedOpen === 'settings') {
+            setTimeout(() => openSettingsModal(), 50);
+        } else if (requestedOpen === 'prayer') {
+            setTimeout(() => {
+                openSettingsModal();
+                const btn = document.querySelector('.settings-tabs .tab-btn[data-tab="tab-widgets"]');
+                if (btn) btn.click();
+            }, 50);
+        } else if (requestedOpen === 'weather') {
+            setTimeout(() => {
+                const wm = document.getElementById('weather-modal');
+                if (wm) {
+                    wm.classList.remove('hidden');
+                    renderForecastModal(lastWeatherData);
+                }
+            }, 50);
+        }
     } else {
         switchToTab(activeTabId);
     }
@@ -4078,12 +4179,20 @@ function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
     if (!isHome) {
         const tabObj = (appSettings.custom_tabs || []).find((item) => item.id === id);
         const hybridOn = tabObj ? tabObj.show_niltab_bar !== false : true;
+        const isNative = tabObj && tabObj.open_mode === 'native';
         addSep();
         addItem(
             hybridOn ? '▤' : '▢',
             hybridOn ? t.lbl_hybrid_hide : t.lbl_hybrid_show,
             () => setTabHybridBar(id, !hybridOn)
         );
+        if (IS_EXTENSION) {
+            addItem(
+                isNative ? '🪟' : '🔐',
+                isNative ? t.lbl_tab_switch_iframe : t.lbl_tab_switch_native,
+                () => setTabOpenMode(id, isNative ? 'iframe' : 'native')
+            );
+        }
         addItem('↻', t.lbl_tab_reload, () => {
             switchToTab(id).then(() => reloadCustomTabFrame(id));
         });
@@ -4145,6 +4254,16 @@ function setTabHybridBar(tabId, show) {
     }
 }
 
+function setTabOpenMode(tabId, mode) {
+    const tab = (appSettings.custom_tabs || []).find((item) => item.id === tabId);
+    if (!tab) return;
+    tab.open_mode = mode === 'native' ? 'native' : 'iframe';
+    saveSettingsQuietly();
+    if (activeTabId === tabId) {
+        switchToTab(tabId);
+    }
+}
+
 async function switchToTab(tabId) {
     const viewport = document.getElementById('web-tab-viewport');
     const framesHost = document.getElementById('web-tab-frames');
@@ -4170,6 +4289,14 @@ async function switchToTab(tabId) {
     const validUrl = safeHttpUrl(tab.url);
     if (!validUrl) {
         switchToTab(HOME_TAB_ID);
+        return;
+    }
+
+    // Logged-in / Native Mode: open the site directly at top-level so cookies/sessions work,
+    // and let overlay.js render the NilTab Hybrid Bar + Arc/Zen Dock inside Shadow DOM.
+    if (tab.open_mode === 'native' && IS_EXTENSION) {
+        await syncExtensionStorage();
+        window.location.href = validUrl;
         return;
     }
 
@@ -4251,6 +4378,8 @@ function openTabDialog(editId = null) {
     const urlInput = document.getElementById('diag-tab-url');
     const defaultCheckbox = document.getElementById('diag-tab-default');
     const hybridCheckbox = document.getElementById('diag-tab-hybrid');
+    const nativeCheckbox = document.getElementById('diag-tab-native');
+    const nativeGroup = document.getElementById('diag-tab-native-group');
     const webHint = document.getElementById('tab-dialog-web-hint');
     if (!dialog) return;
 
@@ -4265,12 +4394,18 @@ function openTabDialog(editId = null) {
         urlInput.value = existing.url;
         defaultCheckbox.checked = appSettings.default_tab_id === existing.id;
         if (hybridCheckbox) hybridCheckbox.checked = existing.show_niltab_bar !== false;
+        if (nativeCheckbox) nativeCheckbox.checked = existing.open_mode === 'native';
     } else {
         titleEl.textContent = t.lbl_add_tab_title;
         nameInput.value = '';
         urlInput.value = '';
         defaultCheckbox.checked = false;
         if (hybridCheckbox) hybridCheckbox.checked = true;
+        if (nativeCheckbox) nativeCheckbox.checked = false;
+    }
+
+    if (nativeGroup) {
+        nativeGroup.classList.toggle('hidden', !IS_EXTENSION);
     }
 
     if (webHint) {
@@ -4292,6 +4427,7 @@ function saveTabDialog() {
     const urlInput = document.getElementById('diag-tab-url');
     const defaultCheckbox = document.getElementById('diag-tab-default');
     const hybridCheckbox = document.getElementById('diag-tab-hybrid');
+    const nativeCheckbox = document.getElementById('diag-tab-native');
     const t = T();
 
     const validUrl = normalizeTabUrl(urlInput.value);
@@ -4303,6 +4439,7 @@ function saveTabDialog() {
 
     const title = nameInput.value.trim() || new URL(validUrl).hostname;
     const show_niltab_bar = hybridCheckbox ? hybridCheckbox.checked : true;
+    const open_mode = (IS_EXTENSION && nativeCheckbox && nativeCheckbox.checked) ? 'native' : 'iframe';
     if (!Array.isArray(appSettings.custom_tabs)) {
         appSettings.custom_tabs = [];
     }
@@ -4314,10 +4451,11 @@ function saveTabDialog() {
             existing.title = title;
             existing.url = validUrl;
             existing.show_niltab_bar = show_niltab_bar;
+            existing.open_mode = open_mode;
         }
     } else {
         savedId = generateCustomTabId();
-        appSettings.custom_tabs.push({ id: savedId, title, url: validUrl, show_niltab_bar });
+        appSettings.custom_tabs.push({ id: savedId, title, url: validUrl, show_niltab_bar, open_mode });
     }
 
     if (defaultCheckbox.checked) {

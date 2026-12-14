@@ -81,6 +81,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
         return true; // keep message channel open for async response
     }
+
+    if (message.type === 'NILTAB_NAVIGATE_HOME') {
+        const tabId = sender && sender.tab ? sender.tab.id : null;
+        const query = typeof message.query === 'string' ? message.query : '?tab=home';
+        const url = chrome.runtime.getURL(`index.html${query}`);
+        if (typeof tabId === 'number' && tabId >= 0) {
+            chrome.tabs.update(tabId, { url }, () => {
+                sendResponse({ ok: !chrome.runtime.lastError });
+            });
+            return true;
+        }
+        sendResponse({ ok: false });
+    }
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {

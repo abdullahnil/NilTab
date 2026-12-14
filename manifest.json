@@ -12,7 +12,8 @@
     "newtab": "index.html"
   },
   "permissions": [
-    "declarativeNetRequest"
+    "declarativeNetRequest",
+    "storage"
   ],
   "host_permissions": [
     "http://*/*",
@@ -20,5 +21,18 @@
   ],
   "background": {
     "service_worker": "background.js"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["niltablogo.png", "logo.png"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
 }

@@ -1,0 +1,678 @@
+/* NilTab Native-Tab Shadow DOM Overlay
+ *
+ * Injected only on top-level pages whose URL matches a user custom tab
+ * configured with open_mode === 'native' (Oturumlu Mod). Renders the
+ * NilTab Hybrid Top Bar (clock, weather, prayer times, quick search)
+ * and the Arc/Zen Vertical Edge Dock inside an isolated Shadow DOM.
+ */
+
+(() => {
+    if (window.top !== window.self) return;
+    if (typeof chrome === 'undefined' || !chrome.storage || !chrome.runtime) return;
+
+    const ROOT_ID = 'niltab-ext-overlay-root';
+    if (document.getElementById(ROOT_ID)) return;
+
+    const LOCALES = {
+        tr: {
+            locale: 'tr-TR',
+            home: 'NilTab',
+            imsak: 'İmsak', gunes: 'Güneş', ogle: 'Öğle',
+            ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı',
+            hours: 'sa', minutes: 'dk', seconds: 'sn',
+            countdown: '{name} vaktine {time} kaldı',
+            search_ph: 'Hızlı ara...',
+            hide_bar: 'NilTab Barını Gizle',
+            show_bar: 'NilTab Barını Göster',
+            reload: 'Sayfayı Yenile',
+            settings: 'Ayarlar',
+            no_prayer: 'Vakitler alınamadı.'
+        },
+        en: {
+            locale: 'en-US',
+            home: 'NilTab',
+            imsak: 'Fajr', gunes: 'Sunrise', ogle: 'Dhuhr',
+            ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha',
+            hours: 'h', minutes: 'm', seconds: 's',
+            countdown: '{time} until {name}',
+            search_ph: 'Quick search...',
+            hide_bar: 'Hide NilTab Bar',
+            show_bar: 'Show NilTab Bar',
+            reload: 'Reload Page',
+            settings: 'Settings',
+            no_prayer: 'No prayer data.'
+        },
+        de: {
+            locale: 'de-DE',
+            home: 'NilTab',
+            imsak: 'Fajr', gunes: 'Sonnenaufg.', ogle: 'Dhuhr',
+            ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha',
+            hours: 'Std', minutes: 'Min', seconds: 'Sek',
+            countdown: 'Noch {time} bis {name}',
+            search_ph: 'Schnellsuche...',
+            hide_bar: 'NilTab-Leiste ausblenden',
+            show_bar: 'NilTab-Leiste anzeigen',
+            reload: 'Seite neu laden',
+            settings: 'Einstellungen',
+            no_prayer: 'Keine Daten.'
+        },
+        ru: {
+            locale: 'ru-RU',
+            home: 'NilTab',
+            imsak: 'Фаджр', gunes: 'Восход', ogle: 'Зухр',
+            ikindi: 'Аср', aksam: 'Магриб', yatsi: 'Иша',
+            hours: 'ч', minutes: 'м', seconds: 'с',
+            countdown: 'До {name}: {time}',
+            search_ph: 'Быстрый поиск...',
+            hide_bar: 'Скрыть панель NilTab',
+            show_bar: 'Показать панель NilTab',
+            reload: 'Обновить страницу',
+            settings: 'Настройки',
+            no_prayer: 'Нет данных.'
+        },
+        mk: {
+            locale: 'mk-MK',
+            home: 'NilTab',
+            imsak: 'Имсак', gunes: 'Изгрев', ogle: 'Пладне',
+            ikindi: 'Икиндија', aksam: 'Акшам', yatsi: 'Јација',
+            hours: 'ч', minutes: 'м', seconds: 'с',
+            countdown: 'Уште {time} до {name}',
+            search_ph: 'Брзо пребарување...',
+            hide_bar: 'Скриј лента NilTab',
+            show_bar: 'Прикажи лента NilTab',
+            reload: 'Освежи страница',
+            settings: 'Поставки',
+            no_prayer: 'Нема податоци.'
+        }
+    };
+
+    function safeHttpUrl(value) {
+        try {
+            const u = new URL(String(value || '').trim());
+            return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function normalizePath(pathname) {
+        return (pathname || '/').replace(/\/+$/, '') || '/';
+    }
+
+    function urlMatchesTab(currentHref, tabUrl) {
+        try {
+            const cur = new URL(currentHref);
+            const target = new URL(tabUrl);
+            if (cur.origin !== target.origin) return false;
+            const curPath = normalizePath(cur.pathname);
+            const targetPath = normalizePath(target.pathname);
+            if (targetPath === '/') return true;
+            return curPath === targetPath || curPath.startsWith(targetPath + '/');
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function findMatchingNativeTab(syncData) {
+        const tabs = syncData && syncData.settings && Array.isArray(syncData.settings.custom_tabs)
+            ? syncData.settings.custom_tabs
+            : [];
+        return tabs.find((tab) => tab && tab.open_mode === 'native' && urlMatchesTab(window.location.href, tab.url)) || null;
+    }
+
+    function navigateExtension(query) {
+        try {
+            chrome.runtime.sendMessage({ type: 'NILTAB_NAVIGATE_HOME', query });
+        } catch (e) {
+            // ignore if extension context invalidated
+        }
+    }
+
+    function performQuickSearch(query, engine) {
+        let url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+        if (engine === 'startpage') {
+            url = `https://www.startpage.com/sp/search?query=${encodeURIComponent(query)}`;
+        } else if (engine === 'duckduckgo') {
+            url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    let state = null;
+    let matchedTab = null;
+    let shadow = null;
+    let clockTimer = null;
+    let barVisible = true;
+    let prevDocMarginTop = null;
+
+    function getStrings() {
+        const lang = (state && state.settings && state.settings.language) || 'tr';
+        return LOCALES[lang] || LOCALES.tr;
+    }
+
+    function applyPageOffset(visible) {
+        if (prevDocMarginTop === null) {
+            prevDocMarginTop = document.documentElement.style.marginTop || '';
+        }
+        document.documentElement.style.marginTop = visible ? '52px' : prevDocMarginTop;
+    }
+
+    function setBarVisible(visible) {
+        barVisible = Boolean(visible);
+        if (!shadow) return;
+        const bar = shadow.getElementById('nt-bar');
+        const reveal = shadow.getElementById('nt-reveal');
+        if (bar) bar.classList.toggle('hidden', !barVisible);
+        if (reveal) reveal.classList.toggle('hidden', barVisible);
+        applyPageOffset(barVisible);
+    }
+
+    function updateClockAndPrayers() {
+        if (!shadow) return;
+        const now = new Date();
+        const t = getStrings();
+
+        const hrs = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const secs = String(now.getSeconds()).padStart(2, '0');
+        const hm = `${hrs}:${mins}`;
+
+        const hmEl = shadow.getElementById('nt-hm');
+        const secEl = shadow.getElementById('nt-sec');
+        const revClock = shadow.getElementById('nt-rev-clock');
+        const dateEl = shadow.getElementById('nt-date');
+        if (hmEl) hmEl.textContent = hm;
+        if (secEl) secEl.textContent = `:${secs}`;
+        if (revClock) revClock.textContent = hm;
+        if (dateEl) {
+            dateEl.textContent = now.toLocaleDateString(t.locale, { day: 'numeric', month: 'short', weekday: 'short' });
+        }
+
+        // Prayer times + live countdown
+        const prayerZone = shadow.getElementById('nt-prayer');
+        const settings = (state && state.settings) || {};
+        if (prayerZone) {
+            prayerZone.classList.toggle('hidden', settings.prayer_enabled === false);
+        }
+
+        const prayers = state && state.prayers && state.prayers.times;
+        if (!prayers || settings.prayer_enabled === false) return;
+
+        const toSec = (s) => {
+            const p = String(s || '00:00').split(':');
+            return (parseInt(p[0], 10) || 0) * 3600 + (parseInt(p[1], 10) || 0) * 60;
+        };
+        const currSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const list = [
+            { id: 'imsak', name: t.imsak, val: prayers.imsak, sec: toSec(prayers.imsak) },
+            { id: 'gunes', name: t.gunes, val: prayers.gunes, sec: toSec(prayers.gunes) },
+            { id: 'ogle', name: t.ogle, val: prayers.ogle, sec: toSec(prayers.ogle) },
+            { id: 'ikindi', name: t.ikindi, val: prayers.ikindi, sec: toSec(prayers.ikindi) },
+            { id: 'aksam', name: t.aksam, val: prayers.aksam, sec: toSec(prayers.aksam) },
+            { id: 'yatsi', name: t.yatsi, val: prayers.yatsi, sec: toSec(prayers.yatsi) }
+        ];
+
+        let activeIdx = 5;
+        let nextIdx = 0;
+        for (let i = 0; i < 5; i++) {
+            if (currSec >= list[i].sec && currSec < list[i + 1].sec) {
+                activeIdx = i;
+                nextIdx = i + 1;
+                break;
+            }
+        }
+        if (activeIdx === 5) nextIdx = 0;
+
+        list.forEach((item, idx) => {
+            const el = shadow.getElementById(`nt-pt-${item.id}`);
+            if (!el) return;
+            el.classList.toggle('active', idx === activeIdx);
+            const nameEl = el.querySelector('.n');
+            const valEl = el.querySelector('.v');
+            if (nameEl) nameEl.textContent = item.name;
+            if (valEl) valEl.textContent = item.val || '--:--';
+        });
+
+        let diff = list[nextIdx].sec - currSec;
+        if (activeIdx === 5 && currSec > list[nextIdx].sec) {
+            diff = (86400 - currSec) + list[nextIdx].sec;
+        }
+        if (diff < 0) diff = 0;
+
+        const dh = Math.floor(diff / 3600);
+        const dm = Math.floor((diff % 3600) / 60);
+        const ds = diff % 60;
+        let cd = '';
+        if (dh > 0) cd += `${dh}${t.hours} `;
+        if (dm > 0 || dh > 0) cd += `${dm}${t.minutes} `;
+        cd += `${ds}${t.seconds}`;
+
+        const nextEl = shadow.getElementById('nt-prayer-next');
+        if (nextEl) {
+            nextEl.textContent = t.countdown
+                .replace('{name}', list[nextIdx].name)
+                .replace('{time}', cd);
+        }
+    }
+
+    function scheduleExactClockTick() {
+        if (clockTimer) clearTimeout(clockTimer);
+        // Align tightly to the OS second boundary to avoid 1-second drift
+        const delay = Math.max(1, 1000 - (Date.now() % 1000));
+        clockTimer = setTimeout(() => {
+            updateClockAndPrayers();
+            scheduleExactClockTick();
+        }, delay);
+    }
+
+    function updateWeatherUI() {
+        if (!shadow) return;
+        const settings = (state && state.settings) || {};
+        const weather = (state && state.weather) || {};
+        const pill = shadow.getElementById('nt-weather');
+        if (!pill) return;
+        pill.classList.toggle('hidden', settings.weather_enabled === false);
+        if (settings.weather_enabled === false) return;
+
+        const ico = shadow.getElementById('nt-w-icon');
+        const tmp = shadow.getElementById('nt-w-temp');
+        const city = shadow.getElementById('nt-w-city');
+        if (ico) ico.textContent = weather.icon || '☀️';
+        if (tmp) tmp.textContent = weather.temp || '--°C';
+        if (city) city.textContent = weather.city || settings.weather_city || '';
+    }
+
+    function renderDock() {
+        if (!shadow) return;
+        const dock = shadow.getElementById('nt-dock');
+        const listEl = shadow.getElementById('nt-dock-tabs');
+        if (!dock || !listEl) return;
+
+        const settings = (state && state.settings) || {};
+        const t = getStrings();
+        const side = settings.dock_side === 'right' ? 'right' : 'left';
+        const autohide = Boolean(settings.dock_autohide);
+        const defaultId = settings.default_tab_id || 'home';
+
+        dock.classList.toggle('dock-left', side === 'left');
+        dock.classList.toggle('dock-right', side === 'right');
+        dock.classList.toggle('dock-autohide', autohide);
+
+        listEl.innerHTML = '';
+
+        // 1. NilTab Home button
+        const homeBtn = document.createElement('button');
+        homeBtn.type = 'button';
+        homeBtn.className = 'nt-tab';
+        homeBtn.title = t.home;
+        const homeSlot = document.createElement('span');
+        homeSlot.className = 'slot';
+        const homeImg = document.createElement('img');
+        homeImg.src = chrome.runtime.getURL('niltablogo.png');
+        homeImg.alt = '';
+        homeImg.className = 'ico';
+        homeSlot.appendChild(homeImg);
+        if (defaultId === 'home') {
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            homeSlot.appendChild(dot);
+        }
+        const homeLbl = document.createElement('span');
+        homeLbl.className = 'lbl';
+        homeLbl.textContent = t.home;
+        homeBtn.appendChild(homeSlot);
+        homeBtn.appendChild(homeLbl);
+        homeBtn.addEventListener('click', () => navigateExtension('?tab=home'));
+        listEl.appendChild(homeBtn);
+
+        // 2. Custom tabs
+        const tabs = Array.isArray(settings.custom_tabs) ? settings.custom_tabs : [];
+        tabs.forEach((tab) => {
+            const isCurrent = matchedTab && tab.id === matchedTab.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'nt-tab' + (isCurrent ? ' active' : '');
+            btn.title = `${tab.title} (${tab.url})`;
+
+            const slot = document.createElement('span');
+            slot.className = 'slot';
+
+            const img = document.createElement('img');
+            img.alt = '';
+            img.className = 'ico';
+            const fb = document.createElement('span');
+            fb.className = 'fb hidden';
+            fb.textContent = '🌐';
+            try {
+                const host = new URL(tab.url).hostname;
+                img.src = `https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(host)}`;
+            } catch (e) {
+                img.classList.add('hidden');
+                fb.classList.remove('hidden');
+            }
+            img.addEventListener('error', () => {
+                img.classList.add('hidden');
+                fb.classList.remove('hidden');
+            });
+            slot.appendChild(img);
+            slot.appendChild(fb);
+
+            if (defaultId === tab.id) {
+                const dot = document.createElement('span');
+                dot.className = 'dot';
+                slot.appendChild(dot);
+            }
+
+            const lbl = document.createElement('span');
+            lbl.className = 'lbl';
+            lbl.textContent = tab.title;
+
+            btn.appendChild(slot);
+            btn.appendChild(lbl);
+            btn.addEventListener('click', () => {
+                if (isCurrent) return;
+                if (tab.open_mode === 'native') {
+                    const safe = safeHttpUrl(tab.url);
+                    if (safe) window.location.href = safe;
+                } else {
+                    navigateExtension(`?tab=${encodeURIComponent(tab.id)}`);
+                }
+            });
+            listEl.appendChild(btn);
+        });
+    }
+
+    function mountOverlay() {
+        const host = document.createElement('div');
+        host.id = ROOT_ID;
+        host.style.all = 'initial';
+        shadow = host.attachShadow({ mode: 'open' });
+
+        const t = getStrings();
+        const style = document.createElement('style');
+        style.textContent = `
+            * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', system-ui, -apple-system, sans-serif; }
+            .hidden { display: none !important; }
+
+            /* Hybrid Top Bar */
+            .nt-bar {
+                position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 2147483646;
+                padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+                background: linear-gradient(180deg, rgba(13, 17, 29, 0.96) 0%, rgba(10, 13, 22, 0.94) 100%);
+                backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+                color: #fff; user-select: none;
+            }
+            .zone { display: flex; align-items: center; gap: 10px; min-width: 0; }
+            .left, .right { flex-shrink: 0; }
+            .center { flex: 1; justify-content: center; gap: 12px; overflow: hidden; cursor: pointer; }
+            .clock { display: flex; flex-direction: column; line-height: 1.1; cursor: pointer; }
+            .clock-t { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.4px; }
+            .clock-s { font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.6); margin-left: 1px; }
+            .date { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 1px; white-space: nowrap; }
+            .sep { width: 1px; height: 26px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+
+            .weather {
+                display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px;
+                border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); color: #fff;
+                cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+            }
+            .weather:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.18); }
+            .w-ico { font-size: 15px; line-height: 1; }
+            .w-tmp { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+            .w-city { font-size: 12px; color: rgba(255,255,255,0.6); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+            .pts { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+            .pts::-webkit-scrollbar { display: none; }
+            .pt {
+                display: inline-flex; flex-direction: column; align-items: center; padding: 3px 9px;
+                border-radius: 7px; border: 1px solid transparent; line-height: 1.15; flex-shrink: 0;
+            }
+            .pt .n { font-size: 10px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.25px; }
+            .pt .v { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.88); }
+            .pt.active { background: rgba(84,160,255,0.16); border-color: rgba(84,160,255,0.4); }
+            .pt.active .n { color: #8cc4ff; }
+            .pt.active .v { color: #fff; }
+
+            .p-next {
+                font-size: 12px; font-weight: 500; color: #8cc4ff;
+                background: rgba(84,160,255,0.1); border: 1px solid rgba(84,160,255,0.24);
+                padding: 4px 10px; border-radius: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0;
+            }
+
+            .search {
+                width: 130px; height: 30px; padding: 0 10px; border-radius: 8px;
+                border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);
+                color: #fff; font-size: 12.5px; outline: none;
+                transition: width 0.2s ease, background 0.15s ease, border-color 0.15s ease;
+            }
+            .search::placeholder { color: rgba(255,255,255,0.55); }
+            .search:focus { width: 190px; background: rgba(255,255,255,0.1); border-color: rgba(84,160,255,0.5); }
+
+            .ibtn {
+                display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+                border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04);
+                color: rgba(255,255,255,0.68); cursor: pointer; flex-shrink: 0;
+                transition: background 0.15s ease, color 0.15s ease;
+            }
+            .ibtn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+            .nt-reveal {
+                position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 2147483646;
+                display: inline-flex; align-items: center; gap: 5px; padding: 2px 12px 3px;
+                border: 1px solid rgba(255,255,255,0.12); border-top: none; border-radius: 0 0 10px 10px;
+                background: rgba(13,17,29,0.78); backdrop-filter: blur(14px); color: rgba(255,255,255,0.7);
+                font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; opacity: 0.65;
+            }
+            .nt-reveal:hover { opacity: 1; background: rgba(18,23,38,0.95); color: #fff; }
+
+            /* Arc / Zen Vertical Edge Dock */
+            .nt-dock {
+                position: fixed; top: 50%; transform: translateY(-50%); z-index: 2147483646;
+                display: flex; align-items: center; user-select: none;
+            }
+            .nt-dock.dock-left { left: 10px; }
+            .nt-dock.dock-right { right: 10px; flex-direction: row-reverse; }
+            .handle { display: none; }
+            .inner {
+                width: 48px; max-height: 80vh; padding: 6px; border-radius: 16px;
+                background: rgba(13,16,26,0.76); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+                border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+                display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+                transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background 0.2s ease;
+            }
+            .nt-dock:hover .inner { width: 196px; background: rgba(15,18,30,0.92); border-color: rgba(255,255,255,0.16); }
+
+            .nt-dock.dock-autohide.dock-left { left: 0; padding: 16px 10px 16px 0; }
+            .nt-dock.dock-autohide.dock-right { right: 0; padding: 16px 0 16px 10px; }
+            .nt-dock.dock-autohide .handle {
+                display: block; position: absolute; top: 50%; transform: translateY(-50%);
+                width: 4px; height: 54px; border-radius: 99px; background: rgba(255,255,255,0.35);
+                box-shadow: 0 0 12px rgba(84,160,255,0.35); transition: opacity 0.2s ease;
+            }
+            .nt-dock.dock-autohide.dock-left .handle { left: 3px; }
+            .nt-dock.dock-autohide.dock-right .handle { right: 3px; }
+            .nt-dock.dock-autohide .inner { opacity: 0; pointer-events: none; }
+            .nt-dock.dock-autohide.dock-left .inner { transform: translateX(-110%); margin-left: 10px; }
+            .nt-dock.dock-autohide.dock-right .inner { transform: translateX(110%); margin-right: 10px; }
+            .nt-dock.dock-autohide:hover .inner { opacity: 1; pointer-events: auto; transform: translateX(0); }
+            .nt-dock.dock-autohide:hover .handle { opacity: 0; }
+
+            .tabs-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; max-height: 54vh; }
+            .tabs-list::-webkit-scrollbar { display: none; }
+            .nt-tab, .act-btn {
+                position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 8px;
+                border-radius: 10px; border: 1px solid transparent; background: transparent; color: rgba(255,255,255,0.68);
+                font-size: 13px; font-weight: 500; cursor: pointer; flex-shrink: 0;
+                transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+            }
+            .nt-tab:hover, .act-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+            .nt-tab.active { background: rgba(84,160,255,0.18); border-color: rgba(84,160,255,0.35); color: #fff; }
+            .nt-tab.active::before {
+                content: ''; position: absolute; top: 8px; bottom: 8px; width: 3px; border-radius: 99px;
+                background: #54a0ff; box-shadow: 0 0 8px rgba(84,160,255,0.5);
+            }
+            .dock-left .nt-tab.active::before { left: -1px; }
+            .dock-right .nt-tab.active::before { right: -1px; }
+
+            .slot { position: relative; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+            .ico { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; display: block; }
+            .fb { font-size: 14px; line-height: 1; }
+            .dot { position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; border-radius: 50%; background: #ffd166; box-shadow: 0 0 6px rgba(255,209,102,0.85); }
+            .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0; text-align: left; transition: opacity 0.16s ease; }
+            .nt-dock:hover .lbl { opacity: 1; }
+            .div { height: 1px; margin: 2px 6px; background: rgba(255,255,255,0.09); flex-shrink: 0; }
+
+            @media (max-width: 1180px) { .search, .w-city { display: none; } }
+            @media (max-width: 900px) { .pts { display: none; } }
+        `;
+
+        const container = document.createElement('div');
+        container.innerHTML = `
+            <div id="nt-bar" class="nt-bar">
+                <div class="zone left">
+                    <div id="nt-clock" class="clock" title="${t.home}">
+                        <div class="clock-t"><span id="nt-hm">00:00</span><span id="nt-sec" class="clock-s">:00</span></div>
+                        <div id="nt-date" class="date">…</div>
+                    </div>
+                    <div class="sep"></div>
+                    <button type="button" id="nt-weather" class="weather">
+                        <span id="nt-w-icon" class="w-ico">☀️</span>
+                        <span id="nt-w-temp" class="w-tmp">--°C</span>
+                        <span id="nt-w-city" class="w-city"></span>
+                    </button>
+                </div>
+
+                <div id="nt-prayer" class="zone center">
+                    <div class="pts">
+                        <div class="pt" id="nt-pt-imsak"><span class="n">${t.imsak}</span><span class="v">--:--</span></div>
+                        <div class="pt" id="nt-pt-gunes"><span class="n">${t.gunes}</span><span class="v">--:--</span></div>
+                        <div class="pt" id="nt-pt-ogle"><span class="n">${t.ogle}</span><span class="v">--:--</span></div>
+                        <div class="pt" id="nt-pt-ikindi"><span class="n">${t.ikindi}</span><span class="v">--:--</span></div>
+                        <div class="pt" id="nt-pt-aksam"><span class="n">${t.aksam}</span><span class="v">--:--</span></div>
+                        <div class="pt" id="nt-pt-yatsi"><span class="n">${t.yatsi}</span><span class="v">--:--</span></div>
+                    </div>
+                    <span id="nt-prayer-next" class="p-next">…</span>
+                </div>
+
+                <div class="zone right">
+                    <input type="text" id="nt-search" class="search" placeholder="${t.search_ph}" autocomplete="off">
+                    <button type="button" id="nt-hide" class="ibtn" title="${t.hide_bar}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" id="nt-reveal" class="nt-reveal hidden" title="${t.show_bar}">
+                <span id="nt-rev-clock">00:00</span><span>▾</span>
+            </button>
+
+            <aside id="nt-dock" class="nt-dock dock-left">
+                <div class="handle"></div>
+                <div class="inner">
+                    <div id="nt-dock-tabs" class="tabs-list"></div>
+                    <div class="div"></div>
+                    <button type="button" id="nt-dock-reload" class="act-btn" title="${t.reload}">
+                        <span class="slot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+                        <span class="lbl">${t.reload}</span>
+                    </button>
+                    <button type="button" id="nt-dock-settings" class="act-btn" title="${t.settings}">
+                        <span class="slot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                        <span class="lbl">${t.settings}</span>
+                    </button>
+                </div>
+            </aside>
+        `;
+
+        shadow.appendChild(style);
+        shadow.appendChild(container);
+        document.documentElement.appendChild(host);
+
+        // Wire events
+        shadow.getElementById('nt-clock').addEventListener('click', () => navigateExtension('?tab=home'));
+        shadow.getElementById('nt-weather').addEventListener('click', () => navigateExtension('?tab=home&open=weather'));
+        shadow.getElementById('nt-prayer').addEventListener('click', () => navigateExtension('?tab=home&open=prayer'));
+        shadow.getElementById('nt-dock-reload').addEventListener('click', () => window.location.reload());
+        shadow.getElementById('nt-dock-settings').addEventListener('click', () => navigateExtension('?tab=home&open=settings'));
+
+        const searchEl = shadow.getElementById('nt-search');
+        searchEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const q = searchEl.value.trim();
+                if (q) {
+                    const engine = (state && state.settings && state.settings.search_engine) || 'google';
+                    performQuickSearch(q, engine);
+                    searchEl.value = '';
+                }
+            }
+        });
+
+        shadow.getElementById('nt-hide').addEventListener('click', () => setBarVisible(false));
+        shadow.getElementById('nt-reveal').addEventListener('click', () => setBarVisible(true));
+
+        // Alt+1..9 tab switching on native pages too
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.key >= '1' && e.key <= '9') {
+                const idx = parseInt(e.key, 10) - 1;
+                const tabs = (state && state.settings && Array.isArray(state.settings.custom_tabs))
+                    ? state.settings.custom_tabs : [];
+                if (idx === 0) {
+                    e.preventDefault();
+                    navigateExtension('?tab=home');
+                } else if (tabs[idx - 1]) {
+                    e.preventDefault();
+                    const target = tabs[idx - 1];
+                    if (target.open_mode === 'native') {
+                        const safe = safeHttpUrl(target.url);
+                        if (safe) window.location.href = safe;
+                    } else {
+                        navigateExtension(`?tab=${encodeURIComponent(target.id)}`);
+                    }
+                }
+            }
+        });
+
+        window.addEventListener('focus', () => {
+            updateClockAndPrayers();
+            scheduleExactClockTick();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                updateClockAndPrayers();
+                scheduleExactClockTick();
+            }
+        });
+
+        setBarVisible(matchedTab.show_niltab_bar !== false);
+        renderDock();
+        updateWeatherUI();
+        updateClockAndPrayers();
+        scheduleExactClockTick();
+    }
+
+    chrome.storage.local.get('niltab_sync', (res) => {
+        if (chrome.runtime.lastError || !res || !res.niltab_sync) return;
+        state = res.niltab_sync;
+        matchedTab = findMatchingNativeTab(state);
+        if (!matchedTab) return;
+        mountOverlay();
+    });
+
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area !== 'local' || !changes.niltab_sync || !changes.niltab_sync.newValue) return;
+        state = changes.niltab_sync.newValue;
+        const newMatch = findMatchingNativeTab(state);
+        if (!shadow && newMatch) {
+            matchedTab = newMatch;
+            mountOverlay();
+            return;
+        }
+        if (shadow && newMatch) {
+            matchedTab = newMatch;
+            renderDock();
+            updateWeatherUI();
+            updateClockAndPrayers();
+        }
+    });
+})();
