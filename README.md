@@ -1,10 +1,14 @@
-# NilTab 🌙
+# NilTab v2.0 🌙
 
-Modern, şık ve özelleştirilebilir dinamik ekran koruyucu ve başlangıç sekmesi (New Tab / Dashboard) uygulaması.
+Modern, özelleştirilebilir Chrome Yeni Sekme eklentisi ve başlangıç paneli (New Tab / Dashboard).
 
 ---
 
 ## 🚀 Özellikler
+
+- 🧩 **Chrome Eklentisi & Özel Web Sekmeleri:** Arc/Zen tarzı dikey dock ile herhangi bir web sitesini (ör. `claude.ai/artifact/...`, Notion) ana yeni sekme ekranı yapın; **Oturumlu Mod** (Shadow DOM overlay) ile giriş gerektiren siteleri kendi tarayıcı oturumunuzla kullanın.
+- 🧭 **Custom URL + NilTab Üst Şeridi:** Özel web sekmelerinin üstünde canlı saat, hava durumu, 6 namaz vakti + geri sayım ve hızlı arama barı.
+- 🎨 **v2 Tema Sistemi:** **Glass**, **Editorial (Brief)** ve **OLED** temaları, 6 vurgu rengi paleti ve Keskin / Dengeli / Oval köşe stilleri.
 
 - 🕌 **Diyanet & Aladhan Namaz Vakitleri:** Diyanet REST API desteği ve konum tabanlı namaz vakti hesabı.
 - 🌤️ **Detaylı Hava Durumu:** Şehir tabanlı ve konum erişimli 24 saatlik/7 günlük hava durumu tahmini.

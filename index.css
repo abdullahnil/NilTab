@@ -5,22 +5,84 @@
     --font-accent: 'Playfair Display', serif;
     
     /* Colors */
-    --color-bg-dark: #090a0f;
-    --color-text-main: #ffffff;
-    --color-text-muted: rgba(255, 255, 255, 0.6);
-    --color-text-dim: rgba(255, 255, 255, 0.35);
+    --color-bg-dark: #080b12;
+    --color-text-main: #f4f7fb;
+    --color-text-muted: rgba(235, 241, 250, 0.62);
+    --color-text-dim: rgba(235, 241, 250, 0.36);
     --color-accent: #54a0ff;
-    --color-accent-glow: rgba(84, 160, 255, 0.4);
+    --color-accent-glow: rgba(84, 160, 255, 0.34);
+    --color-accent-soft: rgba(84, 160, 255, 0.14);
+    --color-accent-border: rgba(84, 160, 255, 0.42);
     --color-success: #0be881;
     --color-alert: #ff5e57;
     
-    /* Glassmorphism Design Tokens */
-    --glass-bg: rgba(18, 20, 32, 0.5);
-    --glass-bg-hover: rgba(28, 30, 48, 0.65);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-border-focus: rgba(255, 255, 255, 0.2);
-    --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
-    --glass-blur: blur(16px) saturate(180%);
+    /* Radius Tokens (Balanced v2 Default) */
+    --radius-card: 13px;
+    --radius-sm: 8px;
+    --radius-pill: 10px;
+    
+    /* Glassmorphism Design Tokens (Refined v2) */
+    --glass-bg: rgba(13, 17, 29, 0.58);
+    --glass-bg-hover: rgba(20, 25, 42, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.085);
+    --glass-border-focus: rgba(255, 255, 255, 0.16);
+    --glass-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.32);
+    --glass-blur: blur(18px) saturate(155%);
+}
+
+/* Accent Color Palettes */
+:root[data-accent="coral"] {
+    --color-accent: #ff4d8d;
+    --color-accent-glow: rgba(255, 77, 141, 0.36);
+    --color-accent-soft: rgba(255, 77, 141, 0.14);
+    --color-accent-border: rgba(255, 77, 141, 0.45);
+}
+
+:root[data-accent="emerald"] {
+    --color-accent: #10b981;
+    --color-accent-glow: rgba(16, 185, 129, 0.34);
+    --color-accent-soft: rgba(16, 185, 129, 0.14);
+    --color-accent-border: rgba(16, 185, 129, 0.45);
+}
+
+:root[data-accent="amber"] {
+    --color-accent: #f59e0b;
+    --color-accent-glow: rgba(245, 158, 11, 0.34);
+    --color-accent-soft: rgba(245, 158, 11, 0.14);
+    --color-accent-border: rgba(245, 158, 11, 0.45);
+}
+
+:root[data-accent="violet"] {
+    --color-accent: #a78bfa;
+    --color-accent-glow: rgba(167, 139, 250, 0.35);
+    --color-accent-soft: rgba(167, 139, 250, 0.14);
+    --color-accent-border: rgba(167, 139, 250, 0.45);
+}
+
+:root[data-accent="mono"] {
+    --color-accent: #e2e8f0;
+    --color-accent-glow: rgba(226, 232, 240, 0.28);
+    --color-accent-soft: rgba(226, 232, 240, 0.12);
+    --color-accent-border: rgba(226, 232, 240, 0.38);
+}
+
+/* Corner Radius Presets */
+:root[data-radius="sharp"] {
+    --radius-card: 6px;
+    --radius-sm: 4px;
+    --radius-pill: 6px;
+}
+
+:root[data-radius="balanced"] {
+    --radius-card: 13px;
+    --radius-sm: 8px;
+    --radius-pill: 10px;
+}
+
+:root[data-radius="round"] {
+    --radius-card: 20px;
+    --radius-sm: 12px;
+    --radius-pill: 16px;
 }
 
 * {
@@ -67,9 +129,9 @@ body, html {
 }
 
 #bg-gradient {
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #483d8b 100%);
-    background-size: 400% 400%;
-    animation: gradientShift 20s ease infinite;
+    background: radial-gradient(circle at 18% 15%, #162440 0%, #0d1629 48%, #080d18 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 26s ease infinite;
 }
 
 @keyframes gradientShift {
@@ -120,8 +182,8 @@ body, html {
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    border-radius: 20px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--radius-card);
+    transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .glass:hover {
@@ -196,25 +258,26 @@ body.dock-pinned-right .dashboard-layout {
 }
 
 .widget-title {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.09em;
     font-weight: 600;
     color: var(--color-text-muted);
 }
 
 .widget-subtitle {
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     color: var(--color-accent);
     font-weight: 500;
 }
 
 .widget-footer {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--color-text-muted);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 6px;
-    margin-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    padding-top: 7px;
+    margin-top: 7px;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Weather Widget Custom Details */
@@ -226,14 +289,15 @@ body.dock-pinned-right .dashboard-layout {
 }
 
 .temp-display {
-    font-size: 2.2rem;
+    font-size: 2.3rem;
     font-weight: 300;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
+    font-variant-numeric: tabular-nums;
 }
 
 .weather-icon {
-    font-size: 2.4rem;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+    font-size: 2.2rem;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
 }
 
 /* Prayer Widget Custom Details */
@@ -249,27 +313,29 @@ body.dock-pinned-right .dashboard-layout {
     flex-direction: column;
     align-items: center;
     background: rgba(255, 255, 255, 0.03);
-    padding: 4px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.02);
-    transition: all 0.2s ease;
+    padding: 5px 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 0.18s ease, border-color 0.18s ease;
 }
 
 .prayer-time-item.active {
-    background: rgba(84, 160, 255, 0.12);
-    border-color: var(--color-accent);
-    box-shadow: 0 0 8px rgba(84, 160, 255, 0.1);
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
+    box-shadow: 0 0 12px var(--color-accent-glow);
 }
 
 .pt-name {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--color-text-muted);
     margin-bottom: 1px;
+    letter-spacing: 0.02em;
 }
 
 .pt-val {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
 /* Digital Clock & Date aligned to top-left sidebar */
@@ -347,12 +413,12 @@ body.dock-pinned-right .dashboard-layout {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.035);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     padding: 8px 4px;
     cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     position: relative;
     text-align: center;
     height: 68px;
@@ -2011,8 +2077,8 @@ input[type="range"] {
 }
 
 .niltab-tab.active {
-    background: rgba(84, 160, 255, 0.18);
-    border-color: rgba(84, 160, 255, 0.35);
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
     color: #ffffff;
 }
 
@@ -2410,12 +2476,12 @@ input[type="range"] {
 }
 
 .hybrid-pt.active {
-    background: rgba(84, 160, 255, 0.16);
-    border-color: rgba(84, 160, 255, 0.4);
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
 }
 
 .hybrid-pt.active .hpt-name {
-    color: #8cc4ff;
+    color: var(--color-accent);
 }
 
 .hybrid-pt.active .hpt-val {
@@ -2425,11 +2491,11 @@ input[type="range"] {
 .hybrid-prayer-next {
     font-size: 0.74rem;
     font-weight: 500;
-    color: #8cc4ff;
-    background: rgba(84, 160, 255, 0.1);
-    border: 1px solid rgba(84, 160, 255, 0.24);
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border: 1px solid var(--color-accent-border);
     padding: 4px 10px;
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
@@ -2673,4 +2739,183 @@ body.web-tab-active .site-version {
 .web-ext-secondary-btn:hover {
     background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
+}
+
+/* ============================================================
+   NilTab v2 Theme Modes (Editorial & OLED) + Settings Pickers
+   ============================================================ */
+
+/* Editorial / Brief Theme: Deep navy canvas, hairline rules, zero heavy boxes */
+:root[data-theme="editorial"] {
+    --color-bg-dark: #091729;
+    --glass-bg: rgba(9, 23, 41, 0.35);
+    --glass-bg-hover: rgba(14, 34, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-shadow: none;
+    --glass-blur: blur(10px);
+}
+
+:root[data-theme="editorial"] #bg-gradient {
+    background: #091729;
+    animation: none;
+}
+
+:root[data-theme="editorial"] .widget-card.glass,
+:root[data-theme="editorial"] .control-panel.glass {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0;
+    box-shadow: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+:root[data-theme="editorial"] #prayer-widget.widget-card.glass {
+    border-top-color: var(--color-accent);
+    border-top-width: 2px;
+}
+
+:root[data-theme="editorial"] .widget-card.glass:hover,
+:root[data-theme="editorial"] .control-panel.glass:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme="editorial"] .search-bar-wrapper {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+    border-radius: var(--radius-pill);
+}
+
+:root[data-theme="editorial"] .digital-clock {
+    text-shadow: none;
+    letter-spacing: -0.02em;
+}
+
+:root[data-theme="editorial"] .seconds-display {
+    color: var(--color-accent);
+}
+
+:root[data-theme="editorial"] .niltab-hybrid-bar {
+    background: rgba(9, 23, 41, 0.96);
+    box-shadow: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* OLED Minimal Theme: Pure black canvas, crisp 1px borders, zero shadows */
+:root[data-theme="oled"] {
+    --color-bg-dark: #000000;
+    --glass-bg: rgba(8, 8, 10, 0.92);
+    --glass-bg-hover: rgba(16, 16, 20, 0.98);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-border-focus: rgba(255, 255, 255, 0.24);
+    --glass-shadow: none;
+    --glass-blur: none;
+}
+
+:root[data-theme="oled"] #bg-gradient {
+    background: #000000;
+    animation: none;
+}
+
+:root[data-theme="oled"] .digital-clock,
+:root[data-theme="oled"] .date-display {
+    text-shadow: none;
+}
+
+:root[data-theme="oled"] .niltab-hybrid-bar,
+:root[data-theme="oled"] .dock-inner {
+    background: rgba(4, 4, 6, 0.96);
+    box-shadow: none;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Settings Appearance Pickers */
+.theme-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.theme-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text-muted);
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.theme-chip:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.theme-chip.active {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: #ffffff;
+}
+
+.theme-chip-swatch {
+    width: 100%;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.swatch-glass {
+    background: linear-gradient(135deg, #162440 0%, #0d1629 100%);
+}
+
+.swatch-editorial {
+    background: linear-gradient(180deg, #091729 0%, #091729 82%, var(--color-accent) 82%, var(--color-accent) 100%);
+}
+
+.swatch-oled {
+    background: #000000;
+}
+
+.accent-swatches {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.accent-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: var(--swatch);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.accent-swatch:hover {
+    transform: scale(1.12);
+}
+
+.accent-swatch.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+    transform: scale(1.1);
+}
+
+/* Hide web extension promo pill when already running inside the extension */
+body.is-extension .desktop-promo-link {
+    display: none !important;
 }

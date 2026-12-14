@@ -168,7 +168,7 @@ const i18n = {
         aksam: "Akşam",
         yatsi: "Yatsı",
         fullscreen_btn: "Tam Ekran",
-        desktop_promo: "nilTab Desktop'ı deneyin",
+        desktop_promo: "nilTab Eklentisini Kurun",
         quote_verse: "Günün Ayeti",
         quote_hadith: "Günün Hadisi",
         media_no_playback: "Müzik Oynatılmıyor",
@@ -253,7 +253,17 @@ const i18n = {
         web_ext_feat_2: "Arc/Zen dikey dock ve NilTab üst şeridiyle başka web sitelerini ana yeni sekmen yapabilirsin.",
         web_ext_feat_3: "Oturumlu Mod sayesinde Claude, Notion gibi giriş gerektiren siteler sorunsuz çalışır.",
         web_ext_install_btn: "Chrome Eklentisini Kur",
-        web_ext_continue_btn: "Web'de Devam Et"
+        web_ext_continue_btn: "Web'de Devam Et",
+        lbl_appearance_heading: "Tema & Görünüm",
+        lbl_theme_style: "Tema Stili",
+        theme_glass: "Glass",
+        theme_editorial: "Editorial",
+        theme_oled: "OLED",
+        lbl_accent_color: "Vurgu Rengi",
+        lbl_corner_style: "Köşe Stili",
+        radius_balanced: "Dengeli (Önerilen)",
+        radius_sharp: "Keskin",
+        radius_round: "Oval"
     },
     en: {
         weather: "WEATHER",
@@ -372,7 +382,7 @@ const i18n = {
         aksam: "Maghrib",
         yatsi: "Isha",
         fullscreen_btn: "Fullscreen",
-        desktop_promo: "Try nilTab Desktop",
+        desktop_promo: "Install nilTab Extension",
         quote_verse: "Verse of the Day",
         quote_hadith: "Hadith of the Day",
         media_no_playback: "No Playback",
@@ -457,7 +467,17 @@ const i18n = {
         web_ext_feat_2: "Use the Arc/Zen vertical dock and NilTab top bar to make any website your default new tab.",
         web_ext_feat_3: "Logged-in Mode lets sites like Claude and Notion work seamlessly with your browser session.",
         web_ext_install_btn: "Install Chrome Extension",
-        web_ext_continue_btn: "Continue on Web"
+        web_ext_continue_btn: "Continue on Web",
+        lbl_appearance_heading: "Theme & Appearance",
+        lbl_theme_style: "Theme Style",
+        theme_glass: "Glass",
+        theme_editorial: "Editorial",
+        theme_oled: "OLED",
+        lbl_accent_color: "Accent Color",
+        lbl_corner_style: "Corner Style",
+        radius_balanced: "Balanced (Recommended)",
+        radius_sharp: "Sharp",
+        radius_round: "Rounded"
     },
     de: {
         weather: "WETTER",
@@ -576,7 +596,7 @@ const i18n = {
         aksam: "Maghrib",
         yatsi: "Isha",
         fullscreen_btn: "Vollbild",
-        desktop_promo: "nilTab Desktop ausprobieren",
+        desktop_promo: "nilTab-Erweiterung installieren",
         quote_verse: "Vers des Tages",
         quote_hadith: "Hadith des Tages",
         media_no_playback: "Keine Wiedergabe",
@@ -661,7 +681,17 @@ const i18n = {
         web_ext_feat_2: "Nutzen Sie das Arc/Zen-Dock und die NilTab-Leiste für eigene Websites als Standard-Tab.",
         web_ext_feat_3: "Im angemeldeten Modus funktionieren Seiten wie Claude oder Notion nahtlos mit Ihrer Sitzung.",
         web_ext_install_btn: "Chrome-Erweiterung installieren",
-        web_ext_continue_btn: "Im Web fortfahren"
+        web_ext_continue_btn: "Im Web fortfahren",
+        lbl_appearance_heading: "Design & Darstellung",
+        lbl_theme_style: "Design-Stil",
+        theme_glass: "Glass",
+        theme_editorial: "Editorial",
+        theme_oled: "OLED",
+        lbl_accent_color: "Akzentfarbe",
+        lbl_corner_style: "Eckenstil",
+        radius_balanced: "Ausgewogen (Empfohlen)",
+        radius_sharp: "Kantig",
+        radius_round: "Abgerundet"
     },
     ru: {
         weather: "ПОГОДА",
@@ -780,7 +810,7 @@ const i18n = {
         aksam: "Магриб",
         yatsi: "Иша",
         fullscreen_btn: "Полный экран",
-        desktop_promo: "Попробуйте nilTab Desktop",
+        desktop_promo: "Установить расширение nilTab",
         quote_verse: "Аят дня",
         quote_hadith: "Хадис дня",
         media_no_playback: "Музыка не воспроизводится",
@@ -865,7 +895,17 @@ const i18n = {
         web_ext_feat_2: "Вертикальная панель Arc/Zen и верхняя панель NilTab позволяют сделать любой сайт новой вкладкой.",
         web_ext_feat_3: "Режим входа позволяет без проблем открывать Claude, Notion и другие сайты с вашей сессией.",
         web_ext_install_btn: "Установить расширение Chrome",
-        web_ext_continue_btn: "Продолжить в браузере"
+        web_ext_continue_btn: "Продолжить в браузере",
+        lbl_appearance_heading: "Тема и внешний вид",
+        lbl_theme_style: "Стиль темы",
+        theme_glass: "Glass",
+        theme_editorial: "Editorial",
+        theme_oled: "OLED",
+        lbl_accent_color: "Акцентный цвет",
+        lbl_corner_style: "Скругление углов",
+        radius_balanced: "Сбалансированное (Рекомендуется)",
+        radius_sharp: "Строгое",
+        radius_round: "Округлое"
     },
     mk: {
         weather: "ВРЕМЕ",
@@ -984,7 +1024,7 @@ const i18n = {
         aksam: "Акшам",
         yatsi: "Јација",
         fullscreen_btn: "Цел екран",
-        desktop_promo: "Пробајте го nilTab Desktop",
+        desktop_promo: "Инсталирај nilTab екстензија",
         quote_verse: "Ајет на денот",
         quote_hadith: "Хадис на денот",
         media_no_playback: "Не се пушта музика",
@@ -1069,7 +1109,17 @@ const i18n = {
         web_ext_feat_2: "Со Arc/Zen вертикалниот док и горната лента NilTab, секоја веб-страница може да биде почетно јазиче.",
         web_ext_feat_3: "Најавениот режим овозможува Claude, Notion и други страници да работат со вашата сесија.",
         web_ext_install_btn: "Инсталирај Chrome екстензија",
-        web_ext_continue_btn: "Продолжи на веб"
+        web_ext_continue_btn: "Продолжи на веб",
+        lbl_appearance_heading: "Тема и изглед",
+        lbl_theme_style: "Стил на тема",
+        theme_glass: "Glass",
+        theme_editorial: "Editorial",
+        theme_oled: "OLED",
+        lbl_accent_color: "Боја на акцент",
+        lbl_corner_style: "Стил на агли",
+        radius_balanced: "Балансиран (Препорачано)",
+        radius_sharp: "Остар",
+        radius_round: "Заоблен"
     }
 };
 
@@ -1175,7 +1225,10 @@ async function loadSettingsAndInit() {
         "custom_tabs": [],
         "default_tab_id": HOME_TAB_ID,
         "dock_side": "left",
-        "dock_autohide": false
+        "dock_autohide": false,
+        "theme": "glass",
+        "accent": "blue",
+        "radius": "balanced"
     };
 
     if (stored) {
@@ -1211,11 +1264,27 @@ async function loadSettingsAndInit() {
     }
 }
 
+function applyThemeSettings() {
+    const validThemes = ['glass', 'editorial', 'oled'];
+    const validAccents = ['blue', 'coral', 'emerald', 'amber', 'violet', 'mono'];
+    const validRadii = ['balanced', 'sharp', 'round'];
+
+    const theme = validThemes.includes(appSettings.theme) ? appSettings.theme : 'glass';
+    const accent = validAccents.includes(appSettings.accent) ? appSettings.accent : 'blue';
+    const radius = validRadii.includes(appSettings.radius) ? appSettings.radius : 'balanced';
+
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-accent', accent);
+    document.documentElement.setAttribute('data-radius', radius);
+    document.body.classList.toggle('is-extension', IS_EXTENSION);
+}
+
 function initApp() {
     if (appSettings.language === 'ar') {
         appSettings.language = 'tr';
     }
     appSettings.language = appSettings.language || 'tr';
+    applyThemeSettings();
     applyTranslations();
     if (!VOICE_ASSISTANT_ENABLED) {
         const vb = document.getElementById('btn-voice');
@@ -3117,6 +3186,19 @@ function openSettingsModal() {
     document.getElementById('setting-bg-type').value = appSettings.background_type || 'gradient';
     document.getElementById('setting-bg-path').value = appSettings.background_path || '';
 
+    // Sync v2 Theme, Accent, Radius pickers
+    const curTheme = appSettings.theme || 'glass';
+    const curAccent = appSettings.accent || 'blue';
+    const curRadius = appSettings.radius || 'balanced';
+    document.querySelectorAll('#setting-theme-picker .theme-chip').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme') === curTheme);
+    });
+    document.querySelectorAll('#setting-accent-picker .accent-swatch').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-accent') === curAccent);
+    });
+    const radiusSel = document.getElementById('setting-radius');
+    if (radiusSel) radiusSel.value = curRadius;
+
     document.getElementById('setting-bg-blur').value = appSettings.background_blur || 0;
     document.getElementById('bg-blur-val').textContent = `${appSettings.background_blur || 0}px`;
 
@@ -3603,6 +3685,12 @@ function setupEventListeners() {
         if (dockAutoHideEl) {
             appSettings.dock_autohide = dockAutoHideEl.checked;
         }
+        const activeThemeBtn = document.querySelector('#setting-theme-picker .theme-chip.active');
+        if (activeThemeBtn) appSettings.theme = activeThemeBtn.getAttribute('data-theme') || 'glass';
+        const activeAccentBtn = document.querySelector('#setting-accent-picker .accent-swatch.active');
+        if (activeAccentBtn) appSettings.accent = activeAccentBtn.getAttribute('data-accent') || 'blue';
+        const radiusSel = document.getElementById('setting-radius');
+        if (radiusSel && radiusSel.value) appSettings.radius = radiusSel.value;
 
         // Mock/Web mode save
         localStorage.setItem('niltab_settings', JSON.stringify(appSettings));
@@ -3734,7 +3822,9 @@ function syncExtensionStorage() {
             weather_enabled: appSettings.weather_enabled !== false,
             weather_city: appSettings.weather_city || '',
             prayer_enabled: appSettings.prayer_enabled !== false,
-            search_engine: appSettings.search_engine || 'google'
+            search_engine: appSettings.search_engine || 'google',
+            theme: appSettings.theme || 'glass',
+            accent: appSettings.accent || 'blue'
         },
         weather: {
             icon: wIcon ? wIcon.textContent : '☀️',
@@ -4724,6 +4814,30 @@ function setupCustomTabListeners() {
         webExtContinueBtn.addEventListener('click', () => {
             const modal = document.getElementById('web-extension-notice-modal');
             if (modal) modal.classList.add('hidden');
+        });
+    }
+
+    // v2 Theme / Accent / Corner Radius live preview pickers
+    document.querySelectorAll('#setting-theme-picker .theme-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#setting-theme-picker .theme-chip').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.documentElement.setAttribute('data-theme', btn.getAttribute('data-theme') || 'glass');
+        });
+    });
+
+    document.querySelectorAll('#setting-accent-picker .accent-swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#setting-accent-picker .accent-swatch').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.documentElement.setAttribute('data-accent', btn.getAttribute('data-accent') || 'blue');
+        });
+    });
+
+    const radiusSel = document.getElementById('setting-radius');
+    if (radiusSel) {
+        radiusSel.addEventListener('change', (e) => {
+            document.documentElement.setAttribute('data-radius', e.target.value || 'balanced');
         });
     }
 

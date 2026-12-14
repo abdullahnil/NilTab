@@ -188,6 +188,27 @@
     let barVisible = true;
     let prevDocPaddingTop = null;
 
+    function getAccentColors() {
+        const key = (state && state.settings && state.settings.accent) || 'blue';
+        const map = {
+            blue: { main: '#54a0ff', soft: 'rgba(84,160,255,0.14)', border: 'rgba(84,160,255,0.42)' },
+            coral: { main: '#ff4d8d', soft: 'rgba(255,77,141,0.14)', border: 'rgba(255,77,141,0.45)' },
+            emerald: { main: '#10b981', soft: 'rgba(16,185,129,0.14)', border: 'rgba(16,185,129,0.45)' },
+            amber: { main: '#f59e0b', soft: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.45)' },
+            violet: { main: '#a78bfa', soft: 'rgba(167,139,250,0.14)', border: 'rgba(167,139,250,0.45)' },
+            mono: { main: '#e2e8f0', soft: 'rgba(226,232,240,0.12)', border: 'rgba(226,232,240,0.38)' }
+        };
+        return map[key] || map.blue;
+    }
+
+    function applyOverlayTheme() {
+        if (!hostEl) return;
+        const c = getAccentColors();
+        hostEl.style.setProperty('--nt-accent', c.main);
+        hostEl.style.setProperty('--nt-accent-soft', c.soft);
+        hostEl.style.setProperty('--nt-accent-border', c.border);
+    }
+
     function getStrings() {
         const lang = (state && state.settings && state.settings.language) || 'tr';
         return LOCALES[lang] || LOCALES.tr;
@@ -451,13 +472,13 @@
             }
             .pt .n { font-size: 10px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.25px; }
             .pt .v { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.88); }
-            .pt.active { background: rgba(84,160,255,0.16); border-color: rgba(84,160,255,0.4); }
-            .pt.active .n { color: #8cc4ff; }
+            .pt.active { background: var(--nt-accent-soft, rgba(84,160,255,0.16)); border-color: var(--nt-accent-border, rgba(84,160,255,0.4)); }
+            .pt.active .n { color: var(--nt-accent, #8cc4ff); }
             .pt.active .v { color: #fff; }
 
             .p-next {
-                font-size: 12px; font-weight: 500; color: #8cc4ff;
-                background: rgba(84,160,255,0.1); border: 1px solid rgba(84,160,255,0.24);
+                font-size: 12px; font-weight: 500; color: var(--nt-accent, #8cc4ff);
+                background: var(--nt-accent-soft, rgba(84,160,255,0.1)); border: 1px solid var(--nt-accent-border, rgba(84,160,255,0.24));
                 padding: 4px 10px; border-radius: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0;
             }
 
@@ -529,10 +550,10 @@
                 transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
             }
             .nt-tab:hover, .act-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
-            .nt-tab.active { background: rgba(84,160,255,0.18); border-color: rgba(84,160,255,0.35); color: #fff; }
+            .nt-tab.active { background: var(--nt-accent-soft, rgba(84,160,255,0.18)); border-color: var(--nt-accent-border, rgba(84,160,255,0.35)); color: #fff; }
             .nt-tab.active::before {
                 content: ''; position: absolute; top: 8px; bottom: 8px; width: 3px; border-radius: 99px;
-                background: #54a0ff; box-shadow: 0 0 8px rgba(84,160,255,0.5);
+                background: var(--nt-accent, #54a0ff); box-shadow: 0 0 8px var(--nt-accent-border, rgba(84,160,255,0.5));
             }
             .dock-left .nt-tab.active::before { left: -1px; }
             .dock-right .nt-tab.active::before { right: -1px; }
@@ -699,6 +720,7 @@
             }
         });
 
+        applyOverlayTheme();
         setBarVisible(matchedTab.show_niltab_bar !== false);
         renderDock();
         updateWeatherUI();
@@ -725,6 +747,7 @@
         }
         if (shadow && newMatch) {
             matchedTab = newMatch;
+            applyOverlayTheme();
             renderDock();
             updateWeatherUI();
             updateClockAndPrayers();

@@ -554,8 +554,46 @@
                         </div>
                     </div>
 
-                    <!-- Background Tab -->
+                    <!-- Background & Appearance Tab -->
                     <div id="tab-bg" class="tab-pane">
+                        <h3 data-i18n="lbl_appearance_heading">Tema & Görünüm</h3>
+                        <div class="form-group">
+                            <label data-i18n="lbl_theme_style">Tema Stili</label>
+                            <div class="theme-picker-grid" id="setting-theme-picker">
+                                <button type="button" class="theme-chip active" data-theme="glass">
+                                    <span class="theme-chip-swatch swatch-glass"></span>
+                                    <span data-i18n="theme_glass">Glass</span>
+                                </button>
+                                <button type="button" class="theme-chip" data-theme="editorial">
+                                    <span class="theme-chip-swatch swatch-editorial"></span>
+                                    <span data-i18n="theme_editorial">Editorial</span>
+                                </button>
+                                <button type="button" class="theme-chip" data-theme="oled">
+                                    <span class="theme-chip-swatch swatch-oled"></span>
+                                    <span data-i18n="theme_oled">OLED</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="lbl_accent_color">Vurgu Rengi</label>
+                            <div class="accent-swatches" id="setting-accent-picker">
+                                <button type="button" class="accent-swatch active" data-accent="blue" style="--swatch:#54a0ff" title="Blue"></button>
+                                <button type="button" class="accent-swatch" data-accent="coral" style="--swatch:#ff4d8d" title="Coral"></button>
+                                <button type="button" class="accent-swatch" data-accent="emerald" style="--swatch:#10b981" title="Emerald"></button>
+                                <button type="button" class="accent-swatch" data-accent="amber" style="--swatch:#f59e0b" title="Amber"></button>
+                                <button type="button" class="accent-swatch" data-accent="violet" style="--swatch:#a78bfa" title="Violet"></button>
+                                <button type="button" class="accent-swatch" data-accent="mono" style="--swatch:#e2e8f0" title="Mono"></button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="setting-radius" data-i18n="lbl_corner_style">Köşe Stili</label>
+                            <select id="setting-radius">
+                                <option value="balanced" data-i18n="radius_balanced">Dengeli (Önerilen)</option>
+                                <option value="sharp" data-i18n="radius_sharp">Keskin</option>
+                                <option value="round" data-i18n="radius_round">Oval</option>
+                            </select>
+                        </div>
+                        <div class="divider"></div>
                         <div class="form-group">
                             <label for="setting-bg-type" data-i18n="lbl_bg_type">Arkaplan Türü</label>
                             <select id="setting-bg-type">
@@ -856,16 +894,16 @@
         </div>
     </div>
 
-    <!-- Floating Desktop Promo Link (Bottom Left) -->
-    <a href="https://nilhub.net" target="_blank" rel="noopener noreferrer" class="desktop-promo-link"
-        title="nilhub.net - nilTab Desktop">
+    <!-- Floating Extension Promo Link (Bottom Left, Web Only) -->
+    <a id="extension-promo-link" href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="desktop-promo-link"
+        title="nilTab Eklentisini Kurun">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="14" x="2" y="3" rx="2" />
-            <line x1="8" x2="16" y1="21" y2="21" />
-            <line x1="12" x2="12" y1="17" y2="21" />
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
         </svg>
-        <span data-i18n="desktop_promo">nilTab Desktop'ı deneyin</span>
+        <span data-i18n="desktop_promo">nilTab Eklentisini Kurun</span>
     </a>
 
     <!-- 8. Web-Only Chrome Extension Notice Modal (Hidden in Extension Mode) -->
@@ -896,7 +934,7 @@
 
     <!-- Floating Global Site Version Info -->
     <div class="site-version">
-        <span>NilTab v1.0</span>
+        <span>NilTab v2.0</span>
         <a href="https://github.com/abdullahnil/NilTab-Web" target="_blank" rel="noopener noreferrer" class="version-github-link" title="GitHub - NilTab" aria-label="GitHub Repository">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
