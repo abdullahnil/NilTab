@@ -247,6 +247,14 @@ const i18n = {
         lbl_tab_native_mode: "Oturumlu Mod (Doğrudan sekmede aç — girişli siteler için)",
         lbl_tab_switch_native: "Oturumlu Moda Geç (Doğrudan Aç)",
         lbl_tab_switch_iframe: "Gömülü Moda Geç (Iframe)",
+        lbl_tab_url2: "2. Site URL (İkiye Böl — isteğe bağlı)",
+        ph_tab_url2: "Örn: https://youtube.com (boş bırakılabilir)",
+        lbl_split_dir: "Bölme Yönü",
+        lbl_split_horizontal: "Yan Yana (Sol / Sağ)",
+        lbl_split_vertical: "Alt Alta (Üst / Alt)",
+        lbl_split_flip: "Bölme Yönünü Değiştir",
+        lbl_split_swap: "Siteleri Yer Değiştir",
+        lbl_split_reset_hint: "Sürükle: boyutlandır · Çift tıkla: %50/%50",
         web_ext_title: "NilTab, Chrome Eklentisi ile Çok Daha İyi Çalışır",
         web_ext_desc: "Şu anda NilTab'ı web üzerinden görüntülüyorsunuz. Tam deneyim için Chrome / Brave eklentisi olarak kurmanız önerilir:",
         web_ext_feat_1: "Yeni sekme açıldığında anında ve tamamen yerel olarak yüklenir.",
@@ -463,6 +471,14 @@ const i18n = {
         lbl_tab_native_mode: "Logged-in Mode (Open natively with NilTab overlay)",
         lbl_tab_switch_native: "Switch to Logged-in Mode",
         lbl_tab_switch_iframe: "Switch to Embedded Mode (Iframe)",
+        lbl_tab_url2: "2nd Website URL (Split View — optional)",
+        ph_tab_url2: "e.g. https://youtube.com (leave blank for single)",
+        lbl_split_dir: "Split Direction",
+        lbl_split_horizontal: "Side by Side (Left / Right)",
+        lbl_split_vertical: "Stacked (Top / Bottom)",
+        lbl_split_flip: "Flip Split Direction",
+        lbl_split_swap: "Swap Split Sites",
+        lbl_split_reset_hint: "Drag to resize · Double-click for 50/50",
         web_ext_title: "NilTab Works Much Better as a Chrome Extension",
         web_ext_desc: "You are currently viewing NilTab on the web. For the full experience, install it as a Chrome / Brave extension:",
         web_ext_feat_1: "Loads instantaneously and locally on every new tab.",
@@ -679,6 +695,14 @@ const i18n = {
         lbl_tab_native_mode: "Angemeldeter Modus (Direkt im Tab mit NilTab-Overlay öffnen)",
         lbl_tab_switch_native: "In angemeldeten Modus wechseln",
         lbl_tab_switch_iframe: "In eingebetteten Modus wechseln (Iframe)",
+        lbl_tab_url2: "2. Website-URL (Geteilte Ansicht — optional)",
+        ph_tab_url2: "z. B. https://youtube.com (optional)",
+        lbl_split_dir: "Teilungsrichtung",
+        lbl_split_horizontal: "Nebeneinander (Links / Rechts)",
+        lbl_split_vertical: "Untereinander (Oben / Unten)",
+        lbl_split_flip: "Richtung wechseln",
+        lbl_split_swap: "Seiten tauschen",
+        lbl_split_reset_hint: "Ziehen: Größe ändern · Doppelklick: 50/50",
         web_ext_title: "NilTab funktioniert als Chrome-Erweiterung deutlich besser",
         web_ext_desc: "Sie nutzen NilTab gerade im Web. Für das volle Erlebnis empfiehlt sich die Installation als Chrome- / Brave-Erweiterung:",
         web_ext_feat_1: "Lädt sofort und vollständig lokal in jedem neuen Tab.",
@@ -895,6 +919,14 @@ const i18n = {
         lbl_tab_native_mode: "Режим входа (Открывать напрямую с панелью NilTab)",
         lbl_tab_switch_native: "Переключить на режим входа",
         lbl_tab_switch_iframe: "Переключить на встроенный режим (Iframe)",
+        lbl_tab_url2: "URL 2-го сайта (Разделение экрана — необязательно)",
+        ph_tab_url2: "Напр.: https://youtube.com (необязательно)",
+        lbl_split_dir: "Направление разделения",
+        lbl_split_horizontal: "Рядом (Слева / Справа)",
+        lbl_split_vertical: "Друг под другом (Сверху / Снизу)",
+        lbl_split_flip: "Изменить направление",
+        lbl_split_swap: "Поменять сайты местами",
+        lbl_split_reset_hint: "Тяните для изменения · Двойной клик: 50/50",
         web_ext_title: "NilTab работает намного лучше в расширении Chrome",
         web_ext_desc: "Сейчас вы открыли NilTab через веб. Для полноценной работы рекомендуем установить расширение для Chrome / Brave:",
         web_ext_feat_1: "Мгновенная локальная загрузка на каждой новой вкладке.",
@@ -1111,6 +1143,14 @@ const i18n = {
         lbl_tab_native_mode: "Најавен режим (Отвори директно со NilTab лента)",
         lbl_tab_switch_native: "Префрли во најавен режим",
         lbl_tab_switch_iframe: "Префрли во вграден режим (Iframe)",
+        lbl_tab_url2: "URL на 2. страница (Поделен екран — опционално)",
+        ph_tab_url2: "Пр.: https://youtube.com (опционално)",
+        lbl_split_dir: "Насока на поделба",
+        lbl_split_horizontal: "Еден до друг (Лево / Десно)",
+        lbl_split_vertical: "Еден под друг (Горе / Долу)",
+        lbl_split_flip: "Смени насока",
+        lbl_split_swap: "Замени ги страниците",
+        lbl_split_reset_hint: "Повлечи за големина · Двоен клик: 50/50",
         web_ext_title: "NilTab работи многу подобро како Chrome екстензија",
         web_ext_desc: "Моментално го отворате NilTab преку веб. За целосно искуство, инсталирајте го како Chrome / Brave екстензија:",
         web_ext_feat_1: "Се вчитува моментално и целосно локално на секое ново јазиче.",
@@ -4089,8 +4129,12 @@ function sanitizeCustomTabsState() {
             const title = String(item.title || '').trim() || new URL(url).hostname;
             const id = String(item.id || '').trim() || generateCustomTabId();
             const show_niltab_bar = item.show_niltab_bar !== false;
-            const open_mode = item.open_mode === 'native' ? 'native' : 'iframe';
-            return { id, title, url, show_niltab_bar, open_mode };
+            const split_url = item.split_url ? normalizeTabUrl(item.split_url) : null;
+            const split_direction = item.split_direction === 'vertical' ? 'vertical' : 'horizontal';
+            const rawRatio = Number(item.split_ratio);
+            const split_ratio = Number.isFinite(rawRatio) ? Math.min(80, Math.max(20, rawRatio)) : 50;
+            const open_mode = (!split_url && item.open_mode === 'native') ? 'native' : 'iframe';
+            return { id, title, url, show_niltab_bar, open_mode, split_url, split_direction, split_ratio };
         })
         .filter(Boolean);
 
@@ -4107,10 +4151,10 @@ function pruneStaleTabFrames() {
     const framesHost = document.getElementById('web-tab-frames');
     if (!framesHost) return;
     const validIds = new Set((appSettings.custom_tabs || []).map((t) => t.id));
-    framesHost.querySelectorAll('.web-tab-frame').forEach((frame) => {
-        const id = frame.getAttribute('data-tab-id');
+    framesHost.querySelectorAll('.web-tab-pane').forEach((pane) => {
+        const id = pane.getAttribute('data-tab-id');
         if (!validIds.has(id)) {
-            frame.remove();
+            pane.remove();
         }
     });
 }
@@ -4348,12 +4392,16 @@ function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
             hybridOn ? t.lbl_hybrid_hide : t.lbl_hybrid_show,
             () => setTabHybridBar(id, !hybridOn)
         );
-        if (IS_EXTENSION) {
+        if (IS_EXTENSION && !(tabObj && tabObj.split_url)) {
             addItem(
                 isNative ? '🪟' : '🔐',
                 isNative ? t.lbl_tab_switch_iframe : t.lbl_tab_switch_native,
                 () => setTabOpenMode(id, isNative ? 'iframe' : 'native')
             );
+        }
+        if (tabObj && tabObj.split_url) {
+            addItem('◫', t.lbl_split_flip, () => flipTabSplitDirection(id));
+            addItem('⇄', t.lbl_split_swap, () => swapTabSplitUrls(id));
         }
         addItem('↻', t.lbl_tab_reload, () => {
             switchToTab(id).then(() => reloadCustomTabFrame(id));
@@ -4391,10 +4439,133 @@ function closeTabContextMenu() {
 function reloadCustomTabFrame(tabId) {
     const framesHost = document.getElementById('web-tab-frames');
     if (!framesHost) return;
-    const frame = framesHost.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
-    if (frame && frame.getAttribute('data-url')) {
-        frame.src = frame.getAttribute('data-url');
+    const pane = framesHost.querySelector(`.web-tab-pane[data-tab-id="${CSS.escape(tabId)}"]`);
+    if (!pane) return;
+    pane.querySelectorAll('.web-tab-frame').forEach((frame) => {
+        if (frame.getAttribute('data-url')) {
+            frame.src = frame.getAttribute('data-url');
+        }
+    });
+}
+
+function flipTabSplitDirection(tabId) {
+    const tab = (appSettings.custom_tabs || []).find((item) => item.id === tabId);
+    if (!tab || !tab.split_url) return;
+    tab.split_direction = tab.split_direction === 'vertical' ? 'horizontal' : 'vertical';
+    saveSettingsQuietly();
+    const framesHost = document.getElementById('web-tab-frames');
+    const pane = framesHost && framesHost.querySelector(`.web-tab-pane[data-tab-id="${CSS.escape(tabId)}"]`);
+    if (pane) {
+        pane.classList.toggle('split-horizontal', tab.split_direction !== 'vertical');
+        pane.classList.toggle('split-vertical', tab.split_direction === 'vertical');
     }
+}
+
+function swapTabSplitUrls(tabId) {
+    const tab = (appSettings.custom_tabs || []).find((item) => item.id === tabId);
+    if (!tab || !tab.split_url) return;
+    const tmp = tab.url;
+    tab.url = tab.split_url;
+    tab.split_url = tmp;
+    tab.split_ratio = 100 - (Number(tab.split_ratio) || 50);
+    saveSettingsQuietly();
+    const framesHost = document.getElementById('web-tab-frames');
+    const pane = framesHost && framesHost.querySelector(`.web-tab-pane[data-tab-id="${CSS.escape(tabId)}"]`);
+    if (pane) pane.remove();
+    if (activeTabId === tabId) {
+        switchToTab(tabId);
+    }
+    renderTopTabBar();
+    renderSettingsCustomTabs();
+}
+
+function createWebIframe(url) {
+    const frame = document.createElement('iframe');
+    frame.className = 'web-tab-frame';
+    frame.setAttribute('data-url', url);
+    frame.setAttribute('allow', 'clipboard-read; clipboard-write; fullscreen; autoplay; microphone; camera');
+    frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    frame.src = url;
+    return frame;
+}
+
+function attachSplitResizer(resizer, pane, tab) {
+    resizer.title = T().lbl_split_reset_hint;
+
+    resizer.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        tab.split_ratio = 50;
+        pane.style.setProperty('--split-ratio', '50%');
+        saveSettingsQuietly();
+    });
+
+    resizer.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        const framesHost = document.getElementById('web-tab-frames');
+        if (framesHost) framesHost.classList.add('is-resizing');
+        resizer.classList.add('dragging');
+
+        const isVertical = pane.classList.contains('split-vertical');
+        const rect = pane.getBoundingClientRect();
+
+        const onMove = (ev) => {
+            const raw = isVertical
+                ? ((ev.clientY - rect.top) / rect.height) * 100
+                : ((ev.clientX - rect.left) / rect.width) * 100;
+            const clamped = Math.min(80, Math.max(20, Math.round(raw * 10) / 10));
+            tab.split_ratio = clamped;
+            pane.style.setProperty('--split-ratio', `${clamped}%`);
+        };
+
+        const onUp = () => {
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+            if (framesHost) framesHost.classList.remove('is-resizing');
+            resizer.classList.remove('dragging');
+            saveSettingsQuietly();
+        };
+
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+    });
+}
+
+function buildTabPane(tab, validUrl, validSplitUrl) {
+    const pane = document.createElement('div');
+    pane.className = 'web-tab-pane active';
+    pane.setAttribute('data-tab-id', tab.id);
+    pane.setAttribute('data-url', validUrl);
+    pane.setAttribute('data-split-url', validSplitUrl || '');
+
+    if (validSplitUrl) {
+        const dir = tab.split_direction === 'vertical' ? 'vertical' : 'horizontal';
+        const ratio = Number.isFinite(Number(tab.split_ratio)) ? Math.min(80, Math.max(20, Number(tab.split_ratio))) : 50;
+        pane.classList.add(dir === 'vertical' ? 'split-vertical' : 'split-horizontal');
+        pane.style.setProperty('--split-ratio', `${ratio}%`);
+
+        const slot1 = document.createElement('div');
+        slot1.className = 'split-slot split-slot-primary';
+        slot1.appendChild(createWebIframe(validUrl));
+
+        const resizer = document.createElement('div');
+        resizer.className = 'split-resizer';
+        attachSplitResizer(resizer, pane, tab);
+
+        const slot2 = document.createElement('div');
+        slot2.className = 'split-slot';
+        slot2.appendChild(createWebIframe(validSplitUrl));
+
+        pane.appendChild(slot1);
+        pane.appendChild(resizer);
+        pane.appendChild(slot2);
+    } else {
+        const slot = document.createElement('div');
+        slot.className = 'split-slot';
+        slot.appendChild(createWebIframe(validUrl));
+        pane.appendChild(slot);
+    }
+
+    return pane;
 }
 
 function updateHybridBarVisibility(tab) {
@@ -4431,11 +4602,15 @@ async function switchToTab(tabId) {
     const framesHost = document.getElementById('web-tab-frames');
     const webControls = document.getElementById('web-tab-controls');
     const externalLink = document.getElementById('btn-tab-external');
+    const flipBtn = document.getElementById('btn-tab-split-flip');
+    const swapBtn = document.getElementById('btn-tab-split-swap');
 
     if (tabId === HOME_TAB_ID) {
         activeTabId = HOME_TAB_ID;
         if (viewport) viewport.classList.add('hidden');
         if (webControls) webControls.classList.add('hidden');
+        if (flipBtn) flipBtn.classList.add('hidden');
+        if (swapBtn) swapBtn.classList.add('hidden');
         document.body.classList.remove('web-tab-active');
         document.title = 'NilTab';
         renderTopTabBar();
@@ -4453,10 +4628,11 @@ async function switchToTab(tabId) {
         switchToTab(HOME_TAB_ID);
         return;
     }
+    const validSplitUrl = tab.split_url ? safeHttpUrl(tab.split_url) : null;
 
     // Logged-in / Native Mode: open the site directly at top-level so cookies/sessions work,
     // and let overlay.js render the NilTab Hybrid Bar + Arc/Zen Dock inside Shadow DOM.
-    if (tab.open_mode === 'native' && IS_EXTENSION) {
+    if (!validSplitUrl && tab.open_mode === 'native' && IS_EXTENSION) {
         await syncExtensionStorage();
         window.location.href = validUrl;
         return;
@@ -4466,13 +4642,15 @@ async function switchToTab(tabId) {
     document.body.classList.add('web-tab-active');
     if (viewport) viewport.classList.remove('hidden');
     if (webControls) webControls.classList.remove('hidden');
+    if (flipBtn) flipBtn.classList.toggle('hidden', !validSplitUrl);
+    if (swapBtn) swapBtn.classList.toggle('hidden', !validSplitUrl);
     if (externalLink) externalLink.href = validUrl;
     document.title = `${tab.title} — NilTab`;
     updateHybridBarVisibility(tab);
     syncHybridWeather();
     renderTopTabBar();
 
-    // Wait for Chrome Extension session DNR rules before loading the iframe
+    // Wait for Chrome Extension session DNR rules before loading the iframe(s)
     if (IS_EXTENSION) {
         await ensureExtensionFrameRules();
     }
@@ -4480,30 +4658,31 @@ async function switchToTab(tabId) {
     // Guard against user switching tabs while awaiting rules
     if (activeTabId !== tab.id || !framesHost) return;
 
-    let targetFrame = null;
-    framesHost.querySelectorAll('.web-tab-frame').forEach((frame) => {
-        if (frame.getAttribute('data-tab-id') === tab.id) {
-            targetFrame = frame;
+    let targetPane = null;
+    framesHost.querySelectorAll('.web-tab-pane').forEach((pane) => {
+        if (pane.getAttribute('data-tab-id') === tab.id) {
+            targetPane = pane;
         } else {
-            frame.classList.remove('active');
+            pane.classList.remove('active');
         }
     });
 
-    if (!targetFrame) {
-        targetFrame = document.createElement('iframe');
-        targetFrame.className = 'web-tab-frame active';
-        targetFrame.setAttribute('data-tab-id', tab.id);
-        targetFrame.setAttribute('data-url', validUrl);
-        targetFrame.setAttribute('allow', 'clipboard-read; clipboard-write; fullscreen; autoplay; microphone; camera');
-        targetFrame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-        targetFrame.src = validUrl;
-        framesHost.appendChild(targetFrame);
+    const needsRebuild = !targetPane ||
+        targetPane.getAttribute('data-url') !== validUrl ||
+        targetPane.getAttribute('data-split-url') !== (validSplitUrl || '');
+
+    if (needsRebuild) {
+        if (targetPane) targetPane.remove();
+        targetPane = buildTabPane(tab, validUrl, validSplitUrl);
+        framesHost.appendChild(targetPane);
     } else {
-        if (targetFrame.getAttribute('data-url') !== validUrl) {
-            targetFrame.setAttribute('data-url', validUrl);
-            targetFrame.src = validUrl;
+        if (validSplitUrl) {
+            const isVert = tab.split_direction === 'vertical';
+            targetPane.classList.toggle('split-vertical', isVert);
+            targetPane.classList.toggle('split-horizontal', !isVert);
+            targetPane.style.setProperty('--split-ratio', `${tab.split_ratio || 50}%`);
         }
-        targetFrame.classList.add('active');
+        targetPane.classList.add('active');
     }
 }
 
@@ -4521,8 +4700,8 @@ function deleteCustomTab(tabId) {
     }
     const framesHost = document.getElementById('web-tab-frames');
     if (framesHost) {
-        const frame = framesHost.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
-        if (frame) frame.remove();
+        const pane = framesHost.querySelector(`.web-tab-pane[data-tab-id="${CSS.escape(tabId)}"]`);
+        if (pane) pane.remove();
     }
     saveSettingsQuietly();
     if (activeTabId === tabId) {
@@ -4538,6 +4717,9 @@ function openTabDialog(editId = null) {
     const titleEl = document.getElementById('tab-dialog-title');
     const nameInput = document.getElementById('diag-tab-name');
     const urlInput = document.getElementById('diag-tab-url');
+    const url2Input = document.getElementById('diag-tab-url2');
+    const splitDirGroup = document.getElementById('diag-tab-split-dir-group');
+    const splitDirSelect = document.getElementById('diag-tab-split-dir');
     const defaultCheckbox = document.getElementById('diag-tab-default');
     const hybridCheckbox = document.getElementById('diag-tab-hybrid');
     const nativeCheckbox = document.getElementById('diag-tab-native');
@@ -4554,20 +4736,26 @@ function openTabDialog(editId = null) {
         titleEl.textContent = t.lbl_edit_tab_title;
         nameInput.value = existing.title;
         urlInput.value = existing.url;
+        if (url2Input) url2Input.value = existing.split_url || '';
+        if (splitDirSelect) splitDirSelect.value = existing.split_direction === 'vertical' ? 'vertical' : 'horizontal';
         defaultCheckbox.checked = appSettings.default_tab_id === existing.id;
         if (hybridCheckbox) hybridCheckbox.checked = existing.show_niltab_bar !== false;
-        if (nativeCheckbox) nativeCheckbox.checked = existing.open_mode === 'native';
+        if (nativeCheckbox) nativeCheckbox.checked = !existing.split_url && existing.open_mode === 'native';
     } else {
         titleEl.textContent = t.lbl_add_tab_title;
         nameInput.value = '';
         urlInput.value = '';
+        if (url2Input) url2Input.value = '';
+        if (splitDirSelect) splitDirSelect.value = 'horizontal';
         defaultCheckbox.checked = false;
         if (hybridCheckbox) hybridCheckbox.checked = true;
         if (nativeCheckbox) nativeCheckbox.checked = false;
     }
 
+    const hasSecond = Boolean(url2Input && url2Input.value.trim());
+    if (splitDirGroup) splitDirGroup.classList.toggle('hidden', !hasSecond);
     if (nativeGroup) {
-        nativeGroup.classList.toggle('hidden', !IS_EXTENSION);
+        nativeGroup.classList.toggle('hidden', !IS_EXTENSION || hasSecond);
     }
 
     if (webHint) {
@@ -4587,6 +4775,8 @@ function closeTabDialog() {
 function saveTabDialog() {
     const nameInput = document.getElementById('diag-tab-name');
     const urlInput = document.getElementById('diag-tab-url');
+    const url2Input = document.getElementById('diag-tab-url2');
+    const splitDirSelect = document.getElementById('diag-tab-split-dir');
     const defaultCheckbox = document.getElementById('diag-tab-default');
     const hybridCheckbox = document.getElementById('diag-tab-hybrid');
     const nativeCheckbox = document.getElementById('diag-tab-native');
@@ -4599,9 +4789,21 @@ function saveTabDialog() {
         return;
     }
 
+    const rawUrl2 = url2Input ? url2Input.value.trim() : '';
+    let validSplitUrl = null;
+    if (rawUrl2) {
+        validSplitUrl = normalizeTabUrl(rawUrl2);
+        if (!validSplitUrl) {
+            alert(t.lbl_tab_invalid_url);
+            url2Input.focus();
+            return;
+        }
+    }
+
     const title = nameInput.value.trim() || new URL(validUrl).hostname;
     const show_niltab_bar = hybridCheckbox ? hybridCheckbox.checked : true;
-    const open_mode = (IS_EXTENSION && nativeCheckbox && nativeCheckbox.checked) ? 'native' : 'iframe';
+    const split_direction = (splitDirSelect && splitDirSelect.value === 'vertical') ? 'vertical' : 'horizontal';
+    const open_mode = (!validSplitUrl && IS_EXTENSION && nativeCheckbox && nativeCheckbox.checked) ? 'native' : 'iframe';
     if (!Array.isArray(appSettings.custom_tabs)) {
         appSettings.custom_tabs = [];
     }
@@ -4612,12 +4814,24 @@ function saveTabDialog() {
         if (existing) {
             existing.title = title;
             existing.url = validUrl;
+            existing.split_url = validSplitUrl;
+            existing.split_direction = split_direction;
+            if (!Number.isFinite(Number(existing.split_ratio))) existing.split_ratio = 50;
             existing.show_niltab_bar = show_niltab_bar;
             existing.open_mode = open_mode;
         }
     } else {
         savedId = generateCustomTabId();
-        appSettings.custom_tabs.push({ id: savedId, title, url: validUrl, show_niltab_bar, open_mode });
+        appSettings.custom_tabs.push({
+            id: savedId,
+            title,
+            url: validUrl,
+            split_url: validSplitUrl,
+            split_direction,
+            split_ratio: 50,
+            show_niltab_bar,
+            open_mode
+        });
     }
 
     if (defaultCheckbox.checked) {
@@ -4750,6 +4964,33 @@ function setupCustomTabListeners() {
         });
     }
 
+    const splitFlipBtn = document.getElementById('btn-tab-split-flip');
+    if (splitFlipBtn) {
+        splitFlipBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeTabId !== HOME_TAB_ID) flipTabSplitDirection(activeTabId);
+        });
+    }
+
+    const splitSwapBtn = document.getElementById('btn-tab-split-swap');
+    if (splitSwapBtn) {
+        splitSwapBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeTabId !== HOME_TAB_ID) swapTabSplitUrls(activeTabId);
+        });
+    }
+
+    const url2Input = document.getElementById('diag-tab-url2');
+    if (url2Input) {
+        url2Input.addEventListener('input', () => {
+            const hasSecond = Boolean(url2Input.value.trim());
+            const splitDirGroup = document.getElementById('diag-tab-split-dir-group');
+            const nativeGroup = document.getElementById('diag-tab-native-group');
+            if (splitDirGroup) splitDirGroup.classList.toggle('hidden', !hasSecond);
+            if (nativeGroup) nativeGroup.classList.toggle('hidden', !IS_EXTENSION || hasSecond);
+        });
+    }
+
     document.addEventListener('click', (e) => {
         if (!e.target.closest('#tab-context-menu') && !e.target.closest('.niltab-tab-more')) {
             closeTabContextMenu();
@@ -4868,7 +5109,7 @@ function setupCustomTabListeners() {
         });
     }
 
-    ['diag-tab-name', 'diag-tab-url'].forEach((id) => {
+    ['diag-tab-name', 'diag-tab-url', 'diag-tab-url2'].forEach((id) => {
         const input = document.getElementById(id);
         if (input) {
             input.addEventListener('keydown', (e) => {

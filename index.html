@@ -47,6 +47,26 @@
                 </button>
 
                 <div id="web-tab-controls" class="dock-web-controls hidden">
+                    <button id="btn-tab-split-flip" class="dock-action-btn hidden" data-i18n-title="lbl_split_flip" title="Bölme Yönünü Değiştir">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <line x1="12" y1="3" x2="12" y2="21" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_split_flip">Yönü Değiştir</span>
+                    </button>
+                    <button id="btn-tab-split-swap" class="dock-action-btn hidden" data-i18n-title="lbl_split_swap" title="Siteleri Yer Değiştir">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9" />
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                                <polyline points="7 23 3 19 7 15" />
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_split_swap">Yer Değiştir</span>
+                    </button>
                     <button id="btn-tab-reload" class="dock-action-btn" data-i18n-title="lbl_tab_reload" title="Sayfayı Yenile">
                         <span class="dock-icon-slot">
                             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -955,6 +975,17 @@
             <div class="form-group">
                 <label for="diag-tab-url" data-i18n="lbl_tab_url">Web Sitesi URL</label>
                 <input type="text" id="diag-tab-url" data-i18n-placeholder="ph_tab_url" placeholder="https://claude.ai/artifact/...">
+            </div>
+            <div class="form-group">
+                <label for="diag-tab-url2" data-i18n="lbl_tab_url2">2. Site URL (İkiye Böl — isteğe bağlı)</label>
+                <input type="text" id="diag-tab-url2" data-i18n-placeholder="ph_tab_url2" placeholder="Örn: https://youtube.com (boş bırakılabilir)">
+            </div>
+            <div class="form-group hidden" id="diag-tab-split-dir-group">
+                <label for="diag-tab-split-dir" data-i18n="lbl_split_dir">Bölme Yönü</label>
+                <select id="diag-tab-split-dir">
+                    <option value="horizontal" data-i18n="lbl_split_horizontal">Yan Yana (Sol / Sağ)</option>
+                    <option value="vertical" data-i18n="lbl_split_vertical">Alt Alta (Üst / Alt)</option>
+                </select>
             </div>
             <div class="form-group">
                 <label class="checkbox-label">
