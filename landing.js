@@ -10,7 +10,7 @@ const LANDING_I18N = {
         nav_labs: "Canlı Deneyim", nav_features: "Özellikler", nav_screenshots: "Ekran Görüntüleri", nav_install: "Kurulum", nav_faq: "SSS", nav_demo: "Demoya Git",
         pt_imsak: "İmsak", pt_gunes: "Güneş", pt_ogle: "Öğle", pt_ikindi: "İkindi", pt_aksam: "Akşam", pt_yatsi: "Yatsı",
         hero_h1_a: "Her yeni sekme,", hero_h1_b: "günün ritmine açılsın.",
-        hero_sub: "Yukarıdaki vakitlere tıklayıp sitenin ışığını değiştirin — veya aşağıdaki canlı mini-NilTab üzerinde temayı, vurgu rengini ve özellikleri doğrudan deneyin.",
+        hero_sub: "Aşağı kaydırarak günün 6 vaktinde sayfa ışığı ile NilTab temalarının dönüşümünü izleyin — veya Tema Stüdyosu'nda kendi kombinasyonunuzu canlı deneyin.",
         cta_demo: "Canlı Web Demosuna Git", cta_download: "Eklentiyi İndir (v3.0.0)",
         meta_local: "%100 yerel, sıfır izleme", meta_browsers: "Chrome, Brave, Edge & Firefox", meta_langs: "5 dil: TR, EN, DE, RU, MK",
         pg_live: "Canlı Pano", pg_hybrid: "Hibrit & Split", pg_weather: "Hava", pg_settings: "Ayarlar", pg_whiteboard: "Tahta",
@@ -18,7 +18,6 @@ const LANDING_I18N = {
         mn_weather: "Hava Durumu", mn_prayers: "Namaz Vakitleri", mn_search: "Google ile ara…", mn_shortcuts: "Kısayollar",
         mn_calendar: "Takvim", mn_cal_ev1: "Tasarım Gözden Geçirme",
         mn_next_fmt: "{name} vaktine {h}sa {m}dk {s}sn kaldı",
-        sc_step1: "Güneş · Açık", sc_step2: "İkindi · Şeffaf", sc_step3: "Akşam · Koyu", sc_step4: "Yatsı · OLED",
         studio_title: "NilTab Tema Stüdyosu · Canlı Dene", studio_open_demo: "Bu temayla demoda aç",
         studio_auto_on: "Oto akış", studio_auto_off: "Oto akışı aç",
         studio_lbl_theme: "Tema", studio_lbl_accent: "Vurgu", studio_lbl_radius: "Köşe",
@@ -98,7 +97,7 @@ const LANDING_I18N = {
         nav_labs: "Playground", nav_features: "Features", nav_screenshots: "Screenshots", nav_install: "Install", nav_faq: "FAQ", nav_demo: "Live Demo",
         pt_imsak: "Fajr", pt_gunes: "Sunrise", pt_ogle: "Dhuhr", pt_ikindi: "Asr", pt_aksam: "Maghrib", pt_yatsi: "Isha",
         hero_h1_a: "Every new tab,", hero_h1_b: "tuned to your day.",
-        hero_sub: "Click any time of day above to shift the site's light — or test themes, accents, and features directly inside the live mini-NilTab below.",
+        hero_sub: "Scroll down to watch the site's atmosphere and NilTab themes transform across all 6 times of day — or mix your own look live in the Theme Studio.",
         cta_demo: "Open Live Web Demo", cta_download: "Download Extension (v3.0.0)",
         meta_local: "100% local, zero tracking", meta_browsers: "Chrome, Brave, Edge & Firefox", meta_langs: "5 languages: TR, EN, DE, RU, MK",
         pg_live: "Live Board", pg_hybrid: "Hybrid & Split", pg_weather: "Weather", pg_settings: "Settings", pg_whiteboard: "Whiteboard",
@@ -106,7 +105,6 @@ const LANDING_I18N = {
         mn_weather: "Weather", mn_prayers: "Prayer Times", mn_search: "Search Google…", mn_shortcuts: "Shortcuts",
         mn_calendar: "Calendar", mn_cal_ev1: "Design Review",
         mn_next_fmt: "{h}h {m}m {s}s until {name}",
-        sc_step1: "Sunrise · Light", sc_step2: "Asr · Sheer", sc_step3: "Sunset · Dark", sc_step4: "Night · OLED",
         studio_title: "NilTab Theme Studio · Try Live", studio_open_demo: "Open demo with this theme",
         studio_auto_on: "Auto-flow", studio_auto_off: "Resume auto",
         studio_lbl_theme: "Theme", studio_lbl_accent: "Accent", studio_lbl_radius: "Corners",
@@ -186,7 +184,7 @@ const LANDING_I18N = {
         nav_labs: "Live-Test", nav_features: "Funktionen", nav_screenshots: "Screenshots", nav_install: "Installation", nav_faq: "FAQ", nav_demo: "Live-Demo",
         pt_imsak: "Fadschr", pt_gunes: "Sonnenauf.", pt_ogle: "Dhuhr", pt_ikindi: "Asr", pt_aksam: "Maghrib", pt_yatsi: "Ischa",
         hero_h1_a: "Jeder neue Tab,", hero_h1_b: "im Rhythmus des Tages.",
-        hero_sub: "Klicken Sie oben auf eine Tageszeit, um das Licht der Seite zu wandeln — oder testen Sie Designs und Akzente direkt im Mini-NilTab.",
+        hero_sub: "Scrollen Sie durch alle 6 Tageszeiten und erleben Sie Licht und NilTab-Designs im Einklang — oder stellen Sie Ihren eigenen Stil im Themen-Studio zusammen.",
         cta_demo: "Live-Web-Demo öffnen", cta_download: "Erweiterung laden (v3.0.0)",
         meta_local: "100 % lokal, kein Tracking", meta_browsers: "Chrome, Brave, Edge & Firefox", meta_langs: "5 Sprachen: TR, EN, DE, RU, MK",
         pg_live: "Live-Pano", pg_hybrid: "Hybrid & Split", pg_weather: "Wetter", pg_settings: "Einstellungen", pg_whiteboard: "Whiteboard",
@@ -194,7 +192,6 @@ const LANDING_I18N = {
         mn_weather: "Wetter", mn_prayers: "Gebetszeiten", mn_search: "Google durchsuchen…", mn_shortcuts: "Verknüpfungen",
         mn_calendar: "Kalender", mn_cal_ev1: "Design-Review",
         mn_next_fmt: "Noch {h}Std {m}Min {s}Sek bis {name}",
-        sc_step1: "Sonnenauf. · Hell", sc_step2: "Asr · Transp.", sc_step3: "Abend · Dunkel", sc_step4: "Nacht · OLED",
         studio_title: "NilTab Themen-Studio · Live testen", studio_open_demo: "Demo mit diesem Thema öffnen",
         studio_auto_on: "Auto-Fluss", studio_auto_off: "Auto starten",
         studio_lbl_theme: "Thema", studio_lbl_accent: "Akzent", studio_lbl_radius: "Ecken",
@@ -274,7 +271,7 @@ const LANDING_I18N = {
         nav_labs: "Живой тест", nav_features: "Функции", nav_screenshots: "Скриншоты", nav_install: "Установка", nav_faq: "Вопросы", nav_demo: "Демо",
         pt_imsak: "Фаджр", pt_gunes: "Восход", pt_ogle: "Зухр", pt_ikindi: "Аср", pt_aksam: "Магриб", pt_yatsi: "Иша",
         hero_h1_a: "Каждая новая вкладка —", hero_h1_b: "в ритме вашего дня.",
-        hero_sub: "Нажмите на время дня выше, чтобы изменить свет сайта — или протестируйте темы, акценты и виджеты прямо в живом мини-NilTab.",
+        hero_sub: "Прокрутите вниз, чтобы свет страницы и темы NilTab плавно менялись через все 6 периодов дня — или соберите свой стиль в Студии тем.",
         cta_demo: "Открыть веб-демо", cta_download: "Скачать расширение (v3.0.0)",
         meta_local: "100% локально, без слежки", meta_browsers: "Chrome, Brave, Edge и Firefox", meta_langs: "5 языков: TR, EN, DE, RU, MK",
         pg_live: "Живая панель", pg_hybrid: "Гибрид и Split", pg_weather: "Погода", pg_settings: "Настройки", pg_whiteboard: "Доска",
@@ -282,7 +279,6 @@ const LANDING_I18N = {
         mn_weather: "Погода", mn_prayers: "Время намаза", mn_search: "Поиск в Google…", mn_shortcuts: "Ярлыки",
         mn_calendar: "Календарь", mn_cal_ev1: "Обзор дизайна",
         mn_next_fmt: "До {name}: {h}ч {m}м {s}с",
-        sc_step1: "Восход · Светлая", sc_step2: "Аср · Прозрач.", sc_step3: "Закат · Тёмная", sc_step4: "Ночь · OLED",
         studio_title: "Студия тем NilTab · Попробовать", studio_open_demo: "Открыть демо с этой темой",
         studio_auto_on: "Автопоток", studio_auto_off: "Вкл. автопоток",
         studio_lbl_theme: "Тема", studio_lbl_accent: "Акцент", studio_lbl_radius: "Углы",
@@ -362,7 +358,7 @@ const LANDING_I18N = {
         nav_labs: "Жив тест", nav_features: "Можности", nav_screenshots: "Слики", nav_install: "Инсталација", nav_faq: "Прашања", nav_demo: "Демо",
         pt_imsak: "Зора", pt_gunes: "Изгреј.", pt_ogle: "Пладне", pt_ikindi: "Икиндија", pt_aksam: "Акшам", pt_yatsi: "Јација",
         hero_h1_a: "Секој нов таб,", hero_h1_b: "во ритамот на денот.",
-        hero_sub: "Кликнете на кое било време горе за да ја смените светлината на страницата — или испробајте теми и бои директно во живиот мини-NilTab.",
+        hero_sub: "Скролувајте надолу за светлината на страницата и темите на NilTab да се менуваат низ сите 6 периоди од денот — или пробајте своја комбинација во Студиото за теми.",
         cta_demo: "Отвори веб демо", cta_download: "Преземи додаток (v3.0.0)",
         meta_local: "100% локално, без следење", meta_browsers: "Chrome, Brave, Edge и Firefox", meta_langs: "5 јазици: TR, EN, DE, RU, MK",
         pg_live: "Жива табла", pg_hybrid: "Хибрид и Split", pg_weather: "Време", pg_settings: "Поставки", pg_whiteboard: "Табла",
@@ -370,7 +366,6 @@ const LANDING_I18N = {
         mn_weather: "Време", mn_prayers: "Намаски времиња", mn_search: "Пребарај на Google…", mn_shortcuts: "Кратенки",
         mn_calendar: "Календар", mn_cal_ev1: "Преглед на дизајн",
         mn_next_fmt: "До {name}: {h}ч {m}м {s}с",
-        sc_step1: "Изгреј. · Светла", sc_step2: "Икиндија · Проѕирна", sc_step3: "Акшам · Темна", sc_step4: "Јација · OLED",
         studio_title: "Студио за теми NilTab · Пробај во живо", studio_open_demo: "Отвори демо со оваа тема",
         studio_auto_on: "Авто-тек", studio_auto_off: "Вклучи авто-тек",
         studio_lbl_theme: "Тема", studio_lbl_accent: "Акцент", studio_lbl_radius: "Агли",
@@ -475,8 +470,8 @@ document.addEventListener('DOMContentLoaded', () => {
         aksam:  { theme: 'glass', accent: 'blue',    radius: 'balanced', bg: 'valley' },
         yatsi:  { theme: 'oled',  accent: 'violet',  radius: 'sharp',    bg: 'night' }
     };
-    // 4-step synchronized scroll showcase sequence (exact subset of PHASE_PRESETS)
-    const SHOWCASE_STEPS = ['gunes', 'ikindi', 'aksam', 'yatsi'].map((phase) => ({ phase, ...PHASE_PRESETS[phase] }));
+    // 6-step synchronized scroll showcase sequence (complete dawn-to-midnight day arc)
+    const SHOWCASE_STEPS = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'].map((phase) => ({ phase, ...PHASE_PRESETS[phase] }));
     const THEME_LABEL_KEYS = { glass: 't_dark', sheer: 't_sheer', light: 't_light', oled: null };
     const RADIUS_LABEL_KEYS = { sharp: 'r_sharp', balanced: 'r_balanced', round: 'r_round' };
     const ACCENT_LABEL_KEYS = {
@@ -490,11 +485,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentLang = 'tr';
     const state = {
-        phase: 'gunes',
-        theme: 'light',
-        accent: 'amber',
-        radius: 'balanced',
-        bg: 'valley',
+        phase: 'imsak',
+        theme: 'sheer',
+        accent: 'coral',
+        radius: 'round',
+        bg: 'night',
         step: 0,
         autoFlow: true
     };
@@ -508,7 +503,6 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (SUPPORTED.includes(navLang)) currentLang = navLang;
 
     // 2. Elements & State Sync (Phase + Mini-NilTab + Theme Studio HUD)
-    const phaseBtns = document.querySelectorAll('.phase-btn');
     const icoMoon = document.getElementById('theme-ico-moon');
     const icoSun = document.getElementById('theme-ico-sun');
     const miniNt = document.getElementById('mini-nt');
@@ -533,19 +527,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return 'yatsi';
     }
 
-    function findMatchingStep() {
-        return SHOWCASE_STEPS.findIndex((s) =>
-            s.phase === state.phase && s.theme === state.theme &&
-            s.accent === state.accent && s.radius === state.radius
-        );
-    }
-
     function applyPhase(phase, persist = false) {
         if (!['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'].includes(phase)) phase = 'yatsi';
         state.phase = phase;
         document.documentElement.setAttribute('data-phase', phase);
         if (persist) localStorage.setItem('niltab_landing_phase', phase);
-        phaseBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-phase') === phase));
         document.querySelectorAll('#mn-pgrid .mn-pt').forEach((pt) => {
             pt.classList.toggle('active', pt.getAttribute('data-p') === phase);
         });
@@ -565,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hudAccentBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nt-a') === state.accent));
         hudRadiusBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-nt-r') === state.radius));
 
-        const matchedStep = state.autoFlow ? state.step : findMatchingStep();
+        const matchedStep = SHOWCASE_STEPS.findIndex((s) => s.phase === state.phase);
         stepBtns.forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-step')) === matchedStep));
 
         if (openDemoBtn) {
@@ -621,7 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
         syncStudioUI();
     }
 
-    // Initial showcase state: Desktop auto-flow begins cleanly at Step 0 (Güneş + Açık / Kehribar / Dengeli);
+    // Initial showcase state: Desktop auto-flow begins cleanly at Step 0 (İmsak -> Güneş -> Öğle -> İkindi -> Akşam -> Yatsı);
     // Mobile / reduced-motion starts in simple mode using local hour (or saved manual preference).
     if (isSimpleMode()) {
         state.autoFlow = false;
@@ -631,20 +617,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         applyShowcaseStep(0, false);
     }
-
-    // Manual phase clicks (top rhythm strip & quick navbar toggle) apply that phase's full preset & pause scroll auto-flow
-    phaseBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const p = btn.getAttribute('data-phase');
-            state.autoFlow = false;
-            document.querySelector('.pg-view-btn[data-view="live"]')?.click();
-            applyPhasePreset(p, true);
-            const matched = SHOWCASE_STEPS.findIndex((s) => s.phase === p);
-            if (progressFill && matched >= 0) {
-                progressFill.style.width = `${Math.round(((matched + 1) / SHOWCASE_STEPS.length) * 100)}%`;
-            }
-        });
-    });
 
     const themeQuickBtn = document.getElementById('theme-quick-toggle');
     if (themeQuickBtn) {
@@ -825,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showcaseWin.style.setProperty('--enter-y', '0px');
         }
 
-        // Map vertical scroll across the ~240vh sticky track into 4 synchronized stages
+        // Map vertical scroll across the ~290vh sticky track into 6 synchronized time-of-day stages
         const scrollable = Math.max(1, showcaseTrack.offsetHeight - vh * 0.86);
         const scrolled = Math.max(0, stickyTop - rect.top);
         const progress = Math.max(0, Math.min(1, scrolled / scrollable));
@@ -835,12 +807,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (state.autoFlow) {
-            let nextStep = 0;
-            if (progress >= 0.78) nextStep = 3;
-            else if (progress >= 0.52) nextStep = 2;
-            else if (progress >= 0.24) nextStep = 1;
-            else nextStep = 0;
-
+            const nextStep = Math.min(SHOWCASE_STEPS.length - 1, Math.floor(progress * SHOWCASE_STEPS.length));
             if (forceStep || nextStep !== state.step || state.phase !== SHOWCASE_STEPS[nextStep].phase) {
                 applyShowcaseStep(nextStep, false);
             }

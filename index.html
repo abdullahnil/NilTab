@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" data-phase="gunes">
+<html lang="tr" data-phase="imsak">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,21 +67,7 @@
 </nav>
 
 <main>
-  <!-- 2. Living Time-of-Day Rhythm Bar -->
-  <div class="wrap">
-    <div class="rhythm-strip">
-      <div class="rhythm-pill" role="tablist" aria-label="Time of day">
-        <button type="button" class="phase-btn" data-phase="imsak"><span data-i18n="pt_imsak">İmsak</span><span class="pt">06:45</span></button>
-        <button type="button" class="phase-btn" data-phase="gunes"><span data-i18n="pt_gunes">Güneş</span><span class="pt">08:14</span></button>
-        <button type="button" class="phase-btn" data-phase="ogle"><span data-i18n="pt_ogle">Öğle</span><span class="pt">13:11</span></button>
-        <button type="button" class="phase-btn" data-phase="ikindi"><span data-i18n="pt_ikindi">İkindi</span><span class="pt">15:38</span></button>
-        <button type="button" class="phase-btn" data-phase="aksam"><span data-i18n="pt_aksam">Akşam</span><span class="pt">17:58</span></button>
-        <button type="button" class="phase-btn active" data-phase="yatsi"><span data-i18n="pt_yatsi">Yatsı</span><span class="pt">19:21</span></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. Editorial Hero + Live Mini-NilTab Playground -->
+  <!-- 2. Editorial Hero -->
   <header class="hero">
     <div class="wrap">
       <h1>
@@ -89,8 +75,8 @@
         <em data-i18n="hero_h1_b">günün ritmine açılsın.</em>
       </h1>
       <p class="hero-sub" data-i18n="hero_sub">
-        Yukarıdaki vakitlere tıklayıp sitenin ışığını değiştirin — veya aşağıdaki canlı mini-NilTab üzerinde
-        temayı, vurgu rengini ve özellikleri doğrudan deneyin.
+        Aşağı kaydırarak günün 6 vaktinde sayfa ışığı ile NilTab temalarının dönüşümünü izleyin — veya
+        Tema Stüdyosu'nda kendi kombinasyonunuzu canlı deneyin.
       </p>
 
       <div class="cta-row">
@@ -112,26 +98,34 @@
     </div>
   </header>
 
-  <!-- 3b. Scroll-Driven Sticky Theme Showcase (~240vh) + Theme Studio HUD -->
+  <!-- 3. Scroll-Driven 6-Phase Sticky Theme Showcase (~290vh) + Theme Studio HUD -->
   <section class="showcase-track" id="showcase">
     <div class="showcase-sticky" id="showcase-sticky">
       <div class="wrap">
-        <div class="showcase-steps" id="showcase-steps" role="tablist" aria-label="Theme showcase steps">
-          <button type="button" class="sc-step-btn active" data-step="0">
-            <span class="sc-num">01</span>
-            <span class="sc-lbl" data-i18n="sc_step1">Güneş · Açık</span>
+        <div class="showcase-steps" id="showcase-steps" role="tablist" aria-label="Time of day showcase">
+          <button type="button" class="sc-step-btn active" data-step="0" data-phase="imsak">
+            <span class="sc-lbl" data-i18n="pt_imsak">İmsak</span>
+            <span class="sc-pt">06:45</span>
           </button>
-          <button type="button" class="sc-step-btn" data-step="1">
-            <span class="sc-num">02</span>
-            <span class="sc-lbl" data-i18n="sc_step2">İkindi · Şeffaf</span>
+          <button type="button" class="sc-step-btn" data-step="1" data-phase="gunes">
+            <span class="sc-lbl" data-i18n="pt_gunes">Güneş</span>
+            <span class="sc-pt">08:14</span>
           </button>
-          <button type="button" class="sc-step-btn" data-step="2">
-            <span class="sc-num">03</span>
-            <span class="sc-lbl" data-i18n="sc_step3">Akşam · Koyu</span>
+          <button type="button" class="sc-step-btn" data-step="2" data-phase="ogle">
+            <span class="sc-lbl" data-i18n="pt_ogle">Öğle</span>
+            <span class="sc-pt">13:11</span>
           </button>
-          <button type="button" class="sc-step-btn" data-step="3">
-            <span class="sc-num">04</span>
-            <span class="sc-lbl" data-i18n="sc_step4">Yatsı · OLED</span>
+          <button type="button" class="sc-step-btn" data-step="3" data-phase="ikindi">
+            <span class="sc-lbl" data-i18n="pt_ikindi">İkindi</span>
+            <span class="sc-pt">15:38</span>
+          </button>
+          <button type="button" class="sc-step-btn" data-step="4" data-phase="aksam">
+            <span class="sc-lbl" data-i18n="pt_aksam">Akşam</span>
+            <span class="sc-pt">17:58</span>
+          </button>
+          <button type="button" class="sc-step-btn" data-step="5" data-phase="yatsi">
+            <span class="sc-lbl" data-i18n="pt_yatsi">Yatsı</span>
+            <span class="sc-pt">19:21</span>
           </button>
           <div class="sc-progress-track" aria-hidden="true"><span class="sc-progress-fill" id="sc-progress-fill"></span></div>
         </div>
@@ -151,12 +145,12 @@
               </div>
               <div class="pg-live-badge" id="pg-live-badge">
                 <span class="pg-live-dot"></span>
-                <span id="pg-live-status">Güneş · Açık · Kehribar · Dengeli</span>
+                <span id="pg-live-status">İmsak · Şeffaf · Mercan · Oval</span>
               </div>
             </div>
 
             <div class="pg-stage">
-              <div class="mini-nt" id="mini-nt" data-nt-theme="light" data-nt-accent="amber" data-nt-radius="balanced">
+              <div class="mini-nt" id="mini-nt" data-nt-theme="sheer" data-nt-accent="coral" data-nt-radius="round" data-nt-bg="night">
                 <div class="mn-bg-photo" aria-hidden="true"></div>
                 <div class="mini-dock">
                   <div class="md-item active"><span class="ico">N</span><span class="lbl">NilTab</span></div>
@@ -177,8 +171,8 @@
                   <div class="mn-card">
                     <div class="mn-ch"><span data-i18n="mn_prayers">Namaz Vakitleri</span><b>Diyanet</b></div>
                     <div class="mn-pgrid" id="mn-pgrid">
-                      <div class="mn-pt" data-p="imsak"><span data-i18n="pt_imsak">İmsak</span><b>06:45</b></div>
-                      <div class="mn-pt active" data-p="gunes"><span data-i18n="pt_gunes">Güneş</span><b>08:14</b></div>
+                      <div class="mn-pt active" data-p="imsak"><span data-i18n="pt_imsak">İmsak</span><b>06:45</b></div>
+                      <div class="mn-pt" data-p="gunes"><span data-i18n="pt_gunes">Güneş</span><b>08:14</b></div>
                       <div class="mn-pt" data-p="ogle"><span data-i18n="pt_ogle">Öğle</span><b>13:11</b></div>
                       <div class="mn-pt" data-p="ikindi"><span data-i18n="pt_ikindi">İkindi</span><b>15:38</b></div>
                       <div class="mn-pt" data-p="aksam"><span data-i18n="pt_aksam">Akşam</span><b>17:58</b></div>
@@ -238,7 +232,7 @@
                 <span class="auto-dot" aria-hidden="true"></span>
                 <span id="studio-auto-lbl" data-i18n="studio_auto_on">Oto akış</span>
               </button>
-              <a href="app.html?theme=light&accent=amber&radius=balanced" class="studio-open-btn" id="studio-open-demo">
+              <a href="app.html?theme=sheer&accent=coral&radius=round" class="studio-open-btn" id="studio-open-demo">
                 <span data-i18n="studio_open_demo">Bu temayla demoda aç</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </a>
