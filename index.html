@@ -86,7 +86,75 @@
 
     <!-- Embedded Website Tabs Viewport -->
     <div id="web-tab-viewport" class="web-tab-viewport hidden">
-        <!-- Cached iframes for custom website tabs -->
+        <!-- Custom URL + NilTab Hybrid Top Strip (Clock, Weather, Prayer Times, Quick Tools) -->
+        <div id="niltab-hybrid-bar" class="niltab-hybrid-bar">
+            <!-- Left: Live Clock + Date + Weather -->
+            <div class="hybrid-zone hybrid-left">
+                <div class="hybrid-clock-block" id="hybrid-clock-block" data-i18n-title="tab_home_title" title="NilTab">
+                    <div class="hybrid-clock-time">
+                        <span id="hybrid-clock-hm">00:00</span><span id="hybrid-clock-sec" class="hybrid-clock-sec">:00</span>
+                    </div>
+                    <div id="hybrid-date" class="hybrid-date">…</div>
+                </div>
+
+                <div class="hybrid-sep"></div>
+
+                <button type="button" id="hybrid-weather" class="hybrid-weather-pill" data-i18n-title="lbl_weather_forecast" title="Detaylı Hava Durumu">
+                    <span id="hybrid-weather-icon" class="hybrid-weather-icon">☀️</span>
+                    <span id="hybrid-weather-temp" class="hybrid-weather-temp">--°C</span>
+                    <span id="hybrid-weather-city" class="hybrid-weather-city">…</span>
+                </button>
+            </div>
+
+            <!-- Center: Today's Prayer Times + Next Countdown -->
+            <div id="hybrid-prayer" class="hybrid-zone hybrid-center" data-i18n-title="tab_prayer_heading" title="Namaz Vakitleri Ayarları">
+                <div class="hybrid-prayer-times">
+                    <div class="hybrid-pt" id="hpt-imsak"><span class="hpt-name" data-i18n="imsak">İmsak</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-gunes"><span class="hpt-name" data-i18n="gunes">Güneş</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-ogle"><span class="hpt-name" data-i18n="ogle">Öğle</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-ikindi"><span class="hpt-name" data-i18n="ikindi">İkindi</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-aksam"><span class="hpt-name" data-i18n="aksam">Akşam</span><span class="hpt-val">--:--</span></div>
+                    <div class="hybrid-pt" id="hpt-yatsi"><span class="hpt-name" data-i18n="yatsi">Yatsı</span><span class="hpt-val">--:--</span></div>
+                </div>
+                <span id="hybrid-prayer-next" class="hybrid-prayer-next">…</span>
+            </div>
+
+            <!-- Right: Compact Search + Quick NilTab Actions -->
+            <div class="hybrid-zone hybrid-right">
+                <div class="hybrid-search-wrap">
+                    <input type="text" id="hybrid-search-input" class="hybrid-search-input" data-i18n-placeholder="ph_hybrid_search" placeholder="Hızlı ara..." autocomplete="off">
+                </div>
+                <button type="button" id="btn-hybrid-board" class="hybrid-icon-btn" data-i18n-title="board_btn" title="Tahta Modu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <line x1="8" y1="21" x2="12" y2="17" />
+                        <line x1="12" y1="17" x2="16" y2="21" />
+                    </svg>
+                </button>
+                <button type="button" id="btn-hybrid-focus" class="hybrid-icon-btn" data-i18n-title="focus_btn" title="Odak Modu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="6" />
+                        <circle cx="12" cy="12" r="2" />
+                    </svg>
+                </button>
+                <button type="button" id="btn-hybrid-hide" class="hybrid-icon-btn" data-i18n-title="lbl_hybrid_hide" title="NilTab Barını Gizle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Subtle top-center pill to bring back the hybrid bar when collapsed -->
+        <button type="button" id="btn-hybrid-reveal" class="hybrid-reveal-pill hidden" data-i18n-title="lbl_hybrid_show" title="NilTab Barını Göster">
+            <span id="hybrid-reveal-clock">00:00</span>
+            <span class="hybrid-reveal-chevron">▾</span>
+        </button>
+
+        <div id="web-tab-frames" class="web-tab-frames">
+            <!-- Cached iframes for custom website tabs -->
+        </div>
     </div>
 
     <!-- Main Dashboard Layer -->
@@ -725,6 +793,12 @@
                 <label class="checkbox-label">
                     <input type="checkbox" id="diag-tab-default">
                     <span data-i18n="lbl_tab_set_default">Ana yeni sekme olarak ayarla</span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="diag-tab-hybrid" checked>
+                    <span data-i18n="lbl_tab_show_hybrid">NilTab üst barını göster (Saat, Namaz, Hava)</span>
                 </label>
             </div>
             <p id="tab-dialog-web-hint" class="help-text hidden" data-i18n="lbl_tab_web_hint" style="margin-bottom: 12px;">

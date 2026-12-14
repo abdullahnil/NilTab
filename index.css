@@ -2214,12 +2214,21 @@ input[type="range"] {
     background: rgba(255, 255, 255, 0.08);
 }
 
-/* Embedded Website Viewport (100% full-bleed) */
+/* Embedded Website Viewport (Flex column: optional NilTab Hybrid Bar + full-bleed iframe) */
 .web-tab-viewport {
     position: fixed;
     inset: 0;
     z-index: 300;
     background: #0c0e14;
+    display: flex;
+    flex-direction: column;
+}
+
+.web-tab-frames {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
 }
 
 .web-tab-frame {
@@ -2234,6 +2243,293 @@ input[type="range"] {
 
 .web-tab-frame.active {
     display: block;
+}
+
+/* Custom URL + NilTab Rectangular Hybrid Top Bar */
+.niltab-hybrid-bar {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    height: 52px;
+    width: 100%;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: linear-gradient(180deg, rgba(13, 17, 29, 0.96) 0%, rgba(10, 13, 22, 0.94) 100%);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hybrid-zone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.hybrid-left {
+    flex-shrink: 0;
+}
+
+.hybrid-center {
+    flex: 1;
+    justify-content: center;
+    gap: 12px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.hybrid-right {
+    flex-shrink: 0;
+    gap: 6px;
+}
+
+.hybrid-clock-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+    cursor: pointer;
+}
+
+.hybrid-clock-time {
+    font-size: 1.18rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+}
+
+.hybrid-clock-sec {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    margin-left: 1px;
+}
+
+.hybrid-date {
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.2px;
+    margin-top: 1px;
+    white-space: nowrap;
+}
+
+.hybrid-sep {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+.hybrid-weather-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
+    font-family: var(--font-primary);
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.hybrid-weather-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.hybrid-weather-icon {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.hybrid-weather-temp {
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.hybrid-weather-city {
+    font-size: 0.74rem;
+    color: var(--color-text-muted);
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Prayer times horizontal strip */
+.hybrid-prayer-times {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.hybrid-prayer-times::-webkit-scrollbar {
+    display: none;
+}
+
+.hybrid-pt {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 9px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    line-height: 1.15;
+    flex-shrink: 0;
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.hybrid-pt:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.hybrid-pt .hpt-name {
+    font-size: 0.64rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.25px;
+    text-transform: uppercase;
+}
+
+.hybrid-pt .hpt-val {
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.hybrid-pt.active {
+    background: rgba(84, 160, 255, 0.16);
+    border-color: rgba(84, 160, 255, 0.4);
+}
+
+.hybrid-pt.active .hpt-name {
+    color: #8cc4ff;
+}
+
+.hybrid-pt.active .hpt-val {
+    color: #ffffff;
+}
+
+.hybrid-prayer-next {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #8cc4ff;
+    background: rgba(84, 160, 255, 0.1);
+    border: 1px solid rgba(84, 160, 255, 0.24);
+    padding: 4px 10px;
+    border-radius: 7px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+/* Compact quick search & utility buttons */
+.hybrid-search-wrap {
+    position: relative;
+}
+
+.hybrid-search-input {
+    width: 130px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    outline: none;
+    user-select: text;
+    transition: width 0.2s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.hybrid-search-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.hybrid-search-input:focus {
+    width: 190px;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(84, 160, 255, 0.5);
+}
+
+.hybrid-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hybrid-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* Reveal pill when the hybrid bar is collapsed for the current tab */
+.hybrid-reveal-pill {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 450;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 12px 3px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: rgba(13, 17, 29, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--color-text-muted);
+    font-family: var(--font-primary);
+    font-size: 0.72rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.hybrid-reveal-pill:hover {
+    opacity: 1;
+    background: rgba(18, 23, 38, 0.94);
+    color: #ffffff;
+}
+
+@media (max-width: 1180px) {
+    .hybrid-search-wrap,
+    .hybrid-weather-city {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .hybrid-prayer-times {
+        display: none;
+    }
 }
 
 /* Hide dashboard floating footer items while viewing a custom website tab */

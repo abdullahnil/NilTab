@@ -238,7 +238,11 @@ const i18n = {
         lbl_dock_side: "Dock Konumu",
         lbl_dock_left: "Sol Kenar",
         lbl_dock_right: "Sağ Kenar",
-        lbl_dock_autohide: "Dock'u otomatik gizle (fare kenara gelince aç)"
+        lbl_dock_autohide: "Dock'u otomatik gizle (fare kenara gelince aç)",
+        lbl_tab_show_hybrid: "NilTab üst barını göster (Saat, Namaz, Hava)",
+        lbl_hybrid_hide: "NilTab Barını Gizle",
+        lbl_hybrid_show: "NilTab Barını Göster",
+        ph_hybrid_search: "Hızlı ara..."
     },
     en: {
         weather: "WEATHER",
@@ -428,7 +432,11 @@ const i18n = {
         lbl_dock_side: "Dock Position",
         lbl_dock_left: "Left Edge",
         lbl_dock_right: "Right Edge",
-        lbl_dock_autohide: "Auto-hide dock (reveal on edge hover)"
+        lbl_dock_autohide: "Auto-hide dock (reveal on edge hover)",
+        lbl_tab_show_hybrid: "Show NilTab top bar (Clock, Prayer, Weather)",
+        lbl_hybrid_hide: "Hide NilTab Bar",
+        lbl_hybrid_show: "Show NilTab Bar",
+        ph_hybrid_search: "Quick search..."
     },
     de: {
         weather: "WETTER",
@@ -618,7 +626,11 @@ const i18n = {
         lbl_dock_side: "Dock-Position",
         lbl_dock_left: "Linker Rand",
         lbl_dock_right: "Rechter Rand",
-        lbl_dock_autohide: "Dock automatisch ausblenden (bei Hover öffnen)"
+        lbl_dock_autohide: "Dock automatisch ausblenden (bei Hover öffnen)",
+        lbl_tab_show_hybrid: "NilTab-Leiste oben anzeigen (Uhr, Gebet, Wetter)",
+        lbl_hybrid_hide: "NilTab-Leiste ausblenden",
+        lbl_hybrid_show: "NilTab-Leiste anzeigen",
+        ph_hybrid_search: "Schnellsuche..."
     },
     ru: {
         weather: "ПОГОДА",
@@ -808,7 +820,11 @@ const i18n = {
         lbl_dock_side: "Положение панели",
         lbl_dock_left: "Левый край",
         lbl_dock_right: "Правый край",
-        lbl_dock_autohide: "Автоскрытие панели (открывать при наведении)"
+        lbl_dock_autohide: "Автоскрытие панели (открывать при наведении)",
+        lbl_tab_show_hybrid: "Показывать верхнюю панель NilTab (Часы, Намаз, Погода)",
+        lbl_hybrid_hide: "Скрыть панель NilTab",
+        lbl_hybrid_show: "Показать панель NilTab",
+        ph_hybrid_search: "Быстрый поиск..."
     },
     mk: {
         weather: "ВРЕМЕ",
@@ -998,7 +1014,11 @@ const i18n = {
         lbl_dock_side: "Позиција на докот",
         lbl_dock_left: "Лев раб",
         lbl_dock_right: "Десен раб",
-        lbl_dock_autohide: "Автоматски скриј док (отвори при допир на раб)"
+        lbl_dock_autohide: "Автоматски скриј док (отвори при допир на раб)",
+        lbl_tab_show_hybrid: "Прикажи горна лента NilTab (Часовник, Намаз, Време)",
+        lbl_hybrid_hide: "Скриј лента NilTab",
+        lbl_hybrid_show: "Прикажи лента NilTab",
+        ph_hybrid_search: "Брзо пребарување..."
     }
 };
 
@@ -1290,12 +1310,24 @@ function updateClock() {
     if (focusHmEl) focusHmEl.textContent = hm;
     if (focusSecsEl) focusSecsEl.textContent = `:${secs}`;
 
+    // Hybrid Top Bar Clock
+    const hybridHmEl = document.getElementById('hybrid-clock-hm');
+    const hybridSecEl = document.getElementById('hybrid-clock-sec');
+    const hybridRevealClock = document.getElementById('hybrid-reveal-clock');
+    if (hybridHmEl) hybridHmEl.textContent = hm;
+    if (hybridSecEl) hybridSecEl.textContent = `:${secs}`;
+    if (hybridRevealClock) hybridRevealClock.textContent = hm;
+
     // Date — locale based on language setting
     const lang = appSettings.language || 'tr';
     const localeMap = { tr: 'tr-TR', en: 'en-US', de: 'de-DE', ru: 'ru-RU', mk: 'mk-MK' };
     const locale = localeMap[lang] || 'tr-TR';
     const options = { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' };
     document.getElementById('main-date').textContent = now.toLocaleDateString(locale, options);
+    const hybridDateEl = document.getElementById('hybrid-date');
+    if (hybridDateEl) {
+        hybridDateEl.textContent = now.toLocaleDateString(locale, { day: 'numeric', month: 'short', weekday: 'short' });
+    }
 
     // Update prayer countdown every second if timings are loaded
     if (loadedPrayers) {
@@ -1308,6 +1340,7 @@ async function initWeather() {
     const card = document.getElementById('weather-widget');
     if (!appSettings.weather_enabled) {
         card.style.display = 'none';
+        syncHybridWeather();
         if (weatherIntervalId) {
             clearInterval(weatherIntervalId);
             weatherIntervalId = null;
@@ -1345,6 +1378,7 @@ async function initWeather() {
         const codeMap = getWeatherCodeDetails(cw.weathercode);
         document.getElementById('weather-icon').textContent = codeMap.icon;
         document.getElementById('weather-desc').textContent = codeMap.desc;
+        syncHybridWeather();
 
         // Detaylı hava durumu modalı açıksa onu da anlık güncelle
         const weatherModal = document.getElementById('weather-modal');
@@ -1357,7 +1391,25 @@ async function initWeather() {
             document.getElementById('weather-temp').textContent = '--°C';
             document.getElementById('weather-desc').textContent = T().weather_error;
         }
+        syncHybridWeather();
     }
+}
+
+function syncHybridWeather() {
+    const pill = document.getElementById('hybrid-weather');
+    if (!pill) return;
+    pill.classList.toggle('hidden', !appSettings.weather_enabled);
+    if (!appSettings.weather_enabled) return;
+
+    const iconEl = document.getElementById('hybrid-weather-icon');
+    const tempEl = document.getElementById('hybrid-weather-temp');
+    const cityEl = document.getElementById('hybrid-weather-city');
+    const mainIcon = document.getElementById('weather-icon');
+    const mainTemp = document.getElementById('weather-temp');
+    const mainCity = document.getElementById('weather-location');
+    if (iconEl && mainIcon) iconEl.textContent = mainIcon.textContent;
+    if (tempEl && mainTemp) tempEl.textContent = mainTemp.textContent;
+    if (cityEl && mainCity) cityEl.textContent = mainCity.textContent;
 }
 
 function getWeatherCodeDetails(code) {
@@ -1540,11 +1592,14 @@ function getFormattedTodayDate() {
 async function initPrayerTimes() {
     if (prayerRetryTimer) { clearTimeout(prayerRetryTimer); prayerRetryTimer = null; }
     const card = document.getElementById('prayer-widget');
+    const hybridPrayer = document.getElementById('hybrid-prayer');
     if (!appSettings.prayer_enabled) {
         card.style.display = 'none';
+        if (hybridPrayer) hybridPrayer.classList.add('hidden');
         return;
     }
     card.style.display = 'block';
+    if (hybridPrayer) hybridPrayer.classList.remove('hidden');
 
     const source = appSettings.prayer_source || 'diyanet';
 
@@ -1680,10 +1735,16 @@ function updateActivePrayerTime(prayers) {
         { name: t.yatsi, id: "yatsi", sec: toSeconds(prayers.yatsi) }
     ];
 
-    // Remove active styles
+    // Remove active styles & sync hybrid prayer strip values
     times.forEach(item => {
         const el = document.getElementById(`pt-${item.id}`);
         if (el) el.classList.remove('active');
+        const hEl = document.getElementById(`hpt-${item.id}`);
+        if (hEl) {
+            hEl.classList.remove('active');
+            const hVal = hEl.querySelector('.hpt-val');
+            if (hVal && prayers[item.id]) hVal.textContent = prayers[item.id];
+        }
     });
 
     let activeIdx = 5; // Default to Yatsı if none matches
@@ -1704,6 +1765,8 @@ function updateActivePrayerTime(prayers) {
     // Mark current active
     const activeEl = document.getElementById(`pt-${times[activeIdx].id}`);
     if (activeEl) activeEl.classList.add('active');
+    const activeHybridEl = document.getElementById(`hpt-${times[activeIdx].id}`);
+    if (activeHybridEl) activeHybridEl.classList.add('active');
 
     // Calculate time left to next vakit
     let nextTimeSec = times[nextIdx].sec;
@@ -1731,6 +1794,8 @@ function updateActivePrayerTime(prayers) {
         .replace('{time}', countdownStr);
 
     document.getElementById('prayer-next').textContent = formattedCountdown;
+    const hybridNext = document.getElementById('hybrid-prayer-next');
+    if (hybridNext) hybridNext.textContent = formattedCountdown;
 }
 
 // --- Günün Ayeti / Hadisi Widget ---
@@ -3796,7 +3861,8 @@ function sanitizeCustomTabsState() {
             if (!url) return null;
             const title = String(item.title || '').trim() || new URL(url).hostname;
             const id = String(item.id || '').trim() || generateCustomTabId();
-            return { id, title, url };
+            const show_niltab_bar = item.show_niltab_bar !== false;
+            return { id, title, url, show_niltab_bar };
         })
         .filter(Boolean);
 
@@ -3810,10 +3876,10 @@ function sanitizeCustomTabsState() {
 }
 
 function pruneStaleTabFrames() {
-    const viewport = document.getElementById('web-tab-viewport');
-    if (!viewport) return;
+    const framesHost = document.getElementById('web-tab-frames');
+    if (!framesHost) return;
     const validIds = new Set((appSettings.custom_tabs || []).map((t) => t.id));
-    viewport.querySelectorAll('.web-tab-frame').forEach((frame) => {
+    framesHost.querySelectorAll('.web-tab-frame').forEach((frame) => {
         const id = frame.getAttribute('data-tab-id');
         if (!validIds.has(id)) {
             frame.remove();
@@ -4010,7 +4076,14 @@ function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
     );
 
     if (!isHome) {
+        const tabObj = (appSettings.custom_tabs || []).find((item) => item.id === id);
+        const hybridOn = tabObj ? tabObj.show_niltab_bar !== false : true;
         addSep();
+        addItem(
+            hybridOn ? '▤' : '▢',
+            hybridOn ? t.lbl_hybrid_hide : t.lbl_hybrid_show,
+            () => setTabHybridBar(id, !hybridOn)
+        );
         addItem('↻', t.lbl_tab_reload, () => {
             switchToTab(id).then(() => reloadCustomTabFrame(id));
         });
@@ -4045,16 +4118,36 @@ function closeTabContextMenu() {
 }
 
 function reloadCustomTabFrame(tabId) {
-    const viewport = document.getElementById('web-tab-viewport');
-    if (!viewport) return;
-    const frame = viewport.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
+    const framesHost = document.getElementById('web-tab-frames');
+    if (!framesHost) return;
+    const frame = framesHost.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
     if (frame && frame.getAttribute('data-url')) {
         frame.src = frame.getAttribute('data-url');
     }
 }
 
+function updateHybridBarVisibility(tab) {
+    const bar = document.getElementById('niltab-hybrid-bar');
+    const reveal = document.getElementById('btn-hybrid-reveal');
+    if (!bar || !reveal) return;
+    const show = !tab || tab.show_niltab_bar !== false;
+    bar.classList.toggle('hidden', !show);
+    reveal.classList.toggle('hidden', show);
+}
+
+function setTabHybridBar(tabId, show) {
+    const tab = (appSettings.custom_tabs || []).find((item) => item.id === tabId);
+    if (!tab) return;
+    tab.show_niltab_bar = Boolean(show);
+    saveSettingsQuietly();
+    if (activeTabId === tabId) {
+        updateHybridBarVisibility(tab);
+    }
+}
+
 async function switchToTab(tabId) {
     const viewport = document.getElementById('web-tab-viewport');
+    const framesHost = document.getElementById('web-tab-frames');
     const webControls = document.getElementById('web-tab-controls');
     const externalLink = document.getElementById('btn-tab-external');
 
@@ -4086,6 +4179,8 @@ async function switchToTab(tabId) {
     if (webControls) webControls.classList.remove('hidden');
     if (externalLink) externalLink.href = validUrl;
     document.title = `${tab.title} — NilTab`;
+    updateHybridBarVisibility(tab);
+    syncHybridWeather();
     renderTopTabBar();
 
     // Wait for Chrome Extension session DNR rules before loading the iframe
@@ -4094,10 +4189,10 @@ async function switchToTab(tabId) {
     }
 
     // Guard against user switching tabs while awaiting rules
-    if (activeTabId !== tab.id || !viewport) return;
+    if (activeTabId !== tab.id || !framesHost) return;
 
     let targetFrame = null;
-    viewport.querySelectorAll('.web-tab-frame').forEach((frame) => {
+    framesHost.querySelectorAll('.web-tab-frame').forEach((frame) => {
         if (frame.getAttribute('data-tab-id') === tab.id) {
             targetFrame = frame;
         } else {
@@ -4113,7 +4208,7 @@ async function switchToTab(tabId) {
         targetFrame.setAttribute('allow', 'clipboard-read; clipboard-write; fullscreen; autoplay; microphone; camera');
         targetFrame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
         targetFrame.src = validUrl;
-        viewport.appendChild(targetFrame);
+        framesHost.appendChild(targetFrame);
     } else {
         if (targetFrame.getAttribute('data-url') !== validUrl) {
             targetFrame.setAttribute('data-url', validUrl);
@@ -4135,9 +4230,9 @@ function deleteCustomTab(tabId) {
     if (appSettings.default_tab_id === tabId) {
         appSettings.default_tab_id = HOME_TAB_ID;
     }
-    const viewport = document.getElementById('web-tab-viewport');
-    if (viewport) {
-        const frame = viewport.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
+    const framesHost = document.getElementById('web-tab-frames');
+    if (framesHost) {
+        const frame = framesHost.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
         if (frame) frame.remove();
     }
     saveSettingsQuietly();
@@ -4155,6 +4250,7 @@ function openTabDialog(editId = null) {
     const nameInput = document.getElementById('diag-tab-name');
     const urlInput = document.getElementById('diag-tab-url');
     const defaultCheckbox = document.getElementById('diag-tab-default');
+    const hybridCheckbox = document.getElementById('diag-tab-hybrid');
     const webHint = document.getElementById('tab-dialog-web-hint');
     if (!dialog) return;
 
@@ -4168,11 +4264,13 @@ function openTabDialog(editId = null) {
         nameInput.value = existing.title;
         urlInput.value = existing.url;
         defaultCheckbox.checked = appSettings.default_tab_id === existing.id;
+        if (hybridCheckbox) hybridCheckbox.checked = existing.show_niltab_bar !== false;
     } else {
         titleEl.textContent = t.lbl_add_tab_title;
         nameInput.value = '';
         urlInput.value = '';
         defaultCheckbox.checked = false;
+        if (hybridCheckbox) hybridCheckbox.checked = true;
     }
 
     if (webHint) {
@@ -4193,6 +4291,7 @@ function saveTabDialog() {
     const nameInput = document.getElementById('diag-tab-name');
     const urlInput = document.getElementById('diag-tab-url');
     const defaultCheckbox = document.getElementById('diag-tab-default');
+    const hybridCheckbox = document.getElementById('diag-tab-hybrid');
     const t = T();
 
     const validUrl = normalizeTabUrl(urlInput.value);
@@ -4203,6 +4302,7 @@ function saveTabDialog() {
     }
 
     const title = nameInput.value.trim() || new URL(validUrl).hostname;
+    const show_niltab_bar = hybridCheckbox ? hybridCheckbox.checked : true;
     if (!Array.isArray(appSettings.custom_tabs)) {
         appSettings.custom_tabs = [];
     }
@@ -4213,10 +4313,11 @@ function saveTabDialog() {
         if (existing) {
             existing.title = title;
             existing.url = validUrl;
+            existing.show_niltab_bar = show_niltab_bar;
         }
     } else {
         savedId = generateCustomTabId();
-        appSettings.custom_tabs.push({ id: savedId, title, url: validUrl });
+        appSettings.custom_tabs.push({ id: savedId, title, url: validUrl, show_niltab_bar });
     }
 
     if (defaultCheckbox.checked) {
@@ -4354,6 +4455,76 @@ function setupCustomTabListeners() {
             closeTabContextMenu();
         }
     });
+
+    // Hybrid Top Bar interactions
+    const hybridClockBlock = document.getElementById('hybrid-clock-block');
+    if (hybridClockBlock) {
+        hybridClockBlock.addEventListener('click', () => switchToTab(HOME_TAB_ID));
+    }
+
+    const hybridWeatherBtn = document.getElementById('hybrid-weather');
+    if (hybridWeatherBtn) {
+        hybridWeatherBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            document.getElementById('weather-modal').classList.remove('hidden');
+            renderForecastModal(lastWeatherData);
+        });
+    }
+
+    const hybridPrayerEl = document.getElementById('hybrid-prayer');
+    if (hybridPrayerEl) {
+        hybridPrayerEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openSettingsModal();
+            const widgetsTabBtn = document.querySelector('.settings-tabs .tab-btn[data-tab="tab-widgets"]');
+            if (widgetsTabBtn) widgetsTabBtn.click();
+        });
+    }
+
+    const hybridSearchInput = document.getElementById('hybrid-search-input');
+    if (hybridSearchInput) {
+        hybridSearchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const q = hybridSearchInput.value.trim();
+                if (q) {
+                    performSearch(q);
+                    hybridSearchInput.value = '';
+                }
+            }
+        });
+    }
+
+    const hybridBoardBtn = document.getElementById('btn-hybrid-board');
+    if (hybridBoardBtn) {
+        hybridBoardBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleWhiteboard(true);
+        });
+    }
+
+    const hybridFocusBtn = document.getElementById('btn-hybrid-focus');
+    if (hybridFocusBtn) {
+        hybridFocusBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFocusMode(true);
+        });
+    }
+
+    const hybridHideBtn = document.getElementById('btn-hybrid-hide');
+    if (hybridHideBtn) {
+        hybridHideBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeTabId !== HOME_TAB_ID) setTabHybridBar(activeTabId, false);
+        });
+    }
+
+    const hybridRevealBtn = document.getElementById('btn-hybrid-reveal');
+    if (hybridRevealBtn) {
+        hybridRevealBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeTabId !== HOME_TAB_ID) setTabHybridBar(activeTabId, true);
+        });
+    }
 
     const saveBtn = document.getElementById('btn-dialog-tab-save');
     if (saveBtn) {
