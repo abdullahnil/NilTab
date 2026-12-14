@@ -25,6 +25,70 @@
         <div id="bg-overlay"></div>
     </div>
 
+    <!-- Arc / Zen-style Vertical Edge Dock -->
+    <aside id="niltab-dock" class="niltab-dock dock-left" aria-label="NilTab Tabs">
+        <div class="dock-handle" aria-hidden="true"></div>
+        <div class="dock-inner">
+            <div id="niltab-tabs-list" class="dock-tabs-list" role="tablist" aria-orientation="vertical">
+                <!-- Home tab + user custom website tabs rendered dynamically -->
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <div class="dock-actions">
+                <button id="btn-add-tab" class="dock-action-btn" data-i18n-title="lbl_add_tab_title" title="Yeni Sekme Ekle" aria-label="Add Tab">
+                    <span class="dock-icon-slot">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </span>
+                    <span class="dock-label" data-i18n="lbl_add_tab_title">Yeni Sekme Ekle</span>
+                </button>
+
+                <div id="web-tab-controls" class="dock-web-controls hidden">
+                    <button id="btn-tab-reload" class="dock-action-btn" data-i18n-title="lbl_tab_reload" title="Sayfayı Yenile">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="23 4 23 10 17 10" />
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_tab_reload">Sayfayı Yenile</span>
+                    </button>
+                    <a id="btn-tab-external" class="dock-action-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n-title="lbl_tab_open_external" title="Tarayıcıda Aç">
+                        <span class="dock-icon-slot">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                        </span>
+                        <span class="dock-label" data-i18n="lbl_tab_open_external">Tarayıcıda Aç</span>
+                    </a>
+                </div>
+
+                <button id="btn-topbar-settings" class="dock-action-btn" data-i18n-title="settings_btn" title="Ayarlar">
+                    <span class="dock-icon-slot">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                        </svg>
+                    </span>
+                    <span class="dock-label" data-i18n="settings_btn">Ayarlar</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Tab Context Menu (Right-click or ⋯ button) -->
+    <div id="tab-context-menu" class="tab-context-menu hidden" role="menu"></div>
+
+    <!-- Embedded Website Tabs Viewport -->
+    <div id="web-tab-viewport" class="web-tab-viewport hidden">
+        <!-- Cached iframes for custom website tabs -->
+    </div>
+
     <!-- Main Dashboard Layer -->
     <div id="dashboard" class="ui-layer dashboard-layout">
 
@@ -330,6 +394,7 @@
                 <!-- Tabs -->
                 <div class="settings-tabs">
                     <button class="tab-btn active" data-tab="tab-general">Genel</button>
+                    <button class="tab-btn" data-tab="tab-custom-tabs" data-i18n="tab_custom_tabs">Sekmeler</button>
                     <button class="tab-btn" data-tab="tab-bg" data-i18n="tab_bg">Arkaplan</button>
                     <button class="tab-btn" data-tab="tab-widgets">Hava & Namaz</button>
                     <button class="tab-btn" data-tab="tab-shortcuts">Kısayollar</button>
@@ -377,6 +442,47 @@
                                 işlenir ve hiçbir üçüncü taraf sunucuyla paylaşılmaz. AI Sesli Asistan tarayıcınızın
                                 yerel ses tanıma sistemini kullanır.
                             </p>
+                        </div>
+                    </div>
+
+                    <!-- Custom Tabs Settings Tab -->
+                    <div id="tab-custom-tabs" class="tab-pane">
+                        <h3 data-i18n="lbl_tabs_settings_title">Sekme Düzeni & Varsayılan Yeni Sekme</h3>
+                        <p class="help-text" data-i18n="lbl_tabs_settings_desc" style="margin-bottom: 14px;">Üst sekme çubuğuna istediğiniz web sitelerini ekleyin ve yeni sekme açıldığında hangisinin varsayılan olarak açılacağını seçin.</p>
+                        <div class="form-group">
+                            <label for="setting-default-tab" data-i18n="lbl_default_tab">Varsayılan Yeni Sekme Ekranı</label>
+                            <select id="setting-default-tab">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="setting-dock-side" data-i18n="lbl_dock_side">Dock Konumu</label>
+                            <select id="setting-dock-side">
+                                <option value="left" data-i18n="lbl_dock_left">Sol Kenar</option>
+                                <option value="right" data-i18n="lbl_dock_right">Sağ Kenar</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="setting-dock-autohide">
+                                <span data-i18n="lbl_dock_autohide">Dock'u otomatik gizle (fare kenara gelince aç)</span>
+                            </label>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="shortcuts-editor">
+                            <table class="editor-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="lbl_tbl_name">İsim</th>
+                                        <th data-i18n="lbl_tbl_url">URL</th>
+                                        <th data-i18n="lbl_tbl_action">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="custom-tabs-edit-list">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                            <button id="btn-editor-add-tab" class="action-btn success" data-i18n="lbl_add_tab_btn">+ Yeni Sekme Ekle</button>
                         </div>
                     </div>
 
@@ -599,6 +705,34 @@
             <div class="dialog-actions">
                 <button id="btn-dialog-event-save" class="action-btn success" data-i18n="btn_save">Kaydet</button>
                 <button id="btn-dialog-event-cancel" class="action-btn alert" data-i18n="btn_cancel">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6b. Add / Edit Custom Website Tab Modal Dialog -->
+    <div id="tab-dialog" class="dialog-overlay hidden">
+        <div class="dialog-box glass">
+            <h3 id="tab-dialog-title" data-i18n="lbl_add_tab_title">Yeni Sekme Ekle</h3>
+            <div class="form-group">
+                <label for="diag-tab-name" data-i18n="lbl_tab_name">Sekme İsmi</label>
+                <input type="text" id="diag-tab-name" data-i18n-placeholder="ph_tab_name" placeholder="Örn: Morning Brief">
+            </div>
+            <div class="form-group">
+                <label for="diag-tab-url" data-i18n="lbl_tab_url">Web Sitesi URL</label>
+                <input type="text" id="diag-tab-url" data-i18n-placeholder="ph_tab_url" placeholder="https://claude.ai/artifact/...">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="diag-tab-default">
+                    <span data-i18n="lbl_tab_set_default">Ana yeni sekme olarak ayarla</span>
+                </label>
+            </div>
+            <p id="tab-dialog-web-hint" class="help-text hidden" data-i18n="lbl_tab_web_hint" style="margin-bottom: 12px;">
+                Not: Bazı siteler yalnızca NilTab Chrome Eklentisi üzerinden gömülebilir.
+            </p>
+            <div class="dialog-actions">
+                <button id="btn-dialog-tab-save" class="action-btn success" data-i18n="btn_save">Kaydet</button>
+                <button id="btn-dialog-tab-cancel" class="action-btn alert" data-i18n="btn_cancel">İptal</button>
             </div>
         </div>
     </div>

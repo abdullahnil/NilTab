@@ -18,14 +18,20 @@ Modern, şık ve özelleştirilebilir dinamik ekran koruyucu ve başlangıç sek
 
 ## 🛠️ Kurulum & Çalıştırma
 
-### 1. Frontend (İstemci)
+### 1. Chrome Eklentisi Olarak Kurulum (Önerilen)
 
 1. Depoyu klonlayın:
    ```bash
    git clone https://github.com/abdullahnil/NilTab-Web.git
    cd NilTab-Web
    ```
-2. Herhangi bir statik web sunucusunda veya doğrudan `index.html` dosyasını tarayıcınızda açarak çalıştırabilirsiniz.
+2. Chrome'da `chrome://extensions` adresini açın ve sağ üstten **Geliştirici modu (Developer mode)** seçeneğini etkinleştirin.
+3. **Paketlenmemiş öğe yükle (Load unpacked)** butonuna tıklayıp bu repo klasörünü seçin.
+4. Yeni bir sekme açtığınızda NilTab açılır. Kenardaki Arc/Zen tarzı dikey dock üzerinden `+` ile istediğiniz web sitesini (ör. `claude.ai/artifact/...`) sekme olarak ekleyebilir, sekmeye sağ tıklayarak (veya **Ayarlar → Sekmeler** bölümünden) ana yeni sekme ekranı yapabilir, dock konumunu (Sol/Sağ) ve otomatik gizlenmeyi ayarlayabilirsiniz.
+
+### 2. Statik Web (İstemci)
+
+Herhangi bir statik web sunucusunda veya doğrudan `index.html` dosyasını tarayıcınızda açarak da çalıştırabilirsiniz (not: bazı harici sitelerin sekme içine gömülmesi yalnızca Chrome Eklentisi modunda çalışır).
 
 ---
 

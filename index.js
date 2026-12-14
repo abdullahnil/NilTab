@@ -12,6 +12,12 @@ let prayerRetryTimer = null;
 let weatherIntervalId = null;
 let lastWeatherFetchTime = 0;
 const WEATHER_UPDATE_INTERVAL = 5 * 60 * 1000; // 5 dakika (5 minutes)
+const IS_EXTENSION = typeof chrome !== 'undefined' && Boolean(chrome.runtime && chrome.runtime.id);
+const HOME_TAB_ID = 'home';
+let activeTabId = HOME_TAB_ID;
+let initialTabApplied = false;
+let editingCustomTabId = null;
+let frameRulesReadyPromise = null;
 
 // --- Security helpers ---
 // Escape untrusted text before interpolating it into HTML (text nodes or quoted attributes).
@@ -205,7 +211,34 @@ const i18n = {
         ph_shortcut_name: "Örn: YouTube",
         ph_shortcut_path: "Örn: https://youtube.com",
         ph_icon: "Örn: 📺",
-        ph_event: "Örn: Toplantı"
+        ph_event: "Örn: Toplantı",
+        tab_home_title: "NilTab",
+        tab_custom_tabs: "Sekmeler",
+        lbl_tabs_settings_title: "Sekme Düzeni & Varsayılan Yeni Sekme",
+        lbl_tabs_settings_desc: "Üst sekme çubuğuna istediğiniz web sitelerini ekleyin ve yeni sekme açıldığında hangisinin varsayılan olarak açılacağını seçin.",
+        lbl_default_tab: "Varsayılan Yeni Sekme Ekranı",
+        lbl_tbl_url: "URL",
+        lbl_add_tab_btn: "+ Yeni Sekme Ekle",
+        lbl_add_tab_title: "Yeni Sekme Ekle",
+        lbl_edit_tab_title: "Sekmeyi Düzenle",
+        lbl_tab_name: "Sekme İsmi",
+        lbl_tab_url: "Web Sitesi URL",
+        ph_tab_name: "Örn: Morning Brief",
+        ph_tab_url: "https://claude.ai/artifact/...",
+        lbl_tab_set_default: "Ana yeni sekme olarak ayarla",
+        lbl_tab_is_default: "Varsayılan yeni sekme",
+        lbl_tab_make_default: "Ana yeni sekme yap",
+        lbl_tab_edit: "Sekmeyi düzenle",
+        lbl_tab_delete: "Sekmeyi kaldır",
+        lbl_tab_reload: "Sayfayı Yenile",
+        lbl_tab_open_external: "Tarayıcıda Aç",
+        lbl_tab_invalid_url: "Lütfen geçerli bir http:// veya https:// adresi girin.",
+        lbl_tab_web_hint: "Not: Bazı siteler yalnızca NilTab Chrome Eklentisi üzerinden gömülebilir.",
+        lbl_no_custom_tabs: "Henüz özel sekme eklenmedi.",
+        lbl_dock_side: "Dock Konumu",
+        lbl_dock_left: "Sol Kenar",
+        lbl_dock_right: "Sağ Kenar",
+        lbl_dock_autohide: "Dock'u otomatik gizle (fare kenara gelince aç)"
     },
     en: {
         weather: "WEATHER",
@@ -368,7 +401,34 @@ const i18n = {
         ph_shortcut_name: "e.g. YouTube",
         ph_shortcut_path: "e.g. https://youtube.com",
         ph_icon: "e.g. 📺",
-        ph_event: "e.g. Meeting"
+        ph_event: "e.g. Meeting",
+        tab_home_title: "NilTab",
+        tab_custom_tabs: "Tabs",
+        lbl_tabs_settings_title: "Tab Bar & Default New Tab",
+        lbl_tabs_settings_desc: "Add websites to the top tab bar and choose which one opens by default on every new tab.",
+        lbl_default_tab: "Default New Tab Screen",
+        lbl_tbl_url: "URL",
+        lbl_add_tab_btn: "+ Add New Tab",
+        lbl_add_tab_title: "Add New Tab",
+        lbl_edit_tab_title: "Edit Tab",
+        lbl_tab_name: "Tab Name",
+        lbl_tab_url: "Website URL",
+        ph_tab_name: "e.g. Morning Brief",
+        ph_tab_url: "https://claude.ai/artifact/...",
+        lbl_tab_set_default: "Set as default new tab",
+        lbl_tab_is_default: "Default new tab",
+        lbl_tab_make_default: "Set as default new tab",
+        lbl_tab_edit: "Edit tab",
+        lbl_tab_delete: "Remove tab",
+        lbl_tab_reload: "Reload Page",
+        lbl_tab_open_external: "Open in Browser",
+        lbl_tab_invalid_url: "Please enter a valid http:// or https:// URL.",
+        lbl_tab_web_hint: "Note: Some websites can only be embedded when running as the NilTab Chrome Extension.",
+        lbl_no_custom_tabs: "No custom tabs added yet.",
+        lbl_dock_side: "Dock Position",
+        lbl_dock_left: "Left Edge",
+        lbl_dock_right: "Right Edge",
+        lbl_dock_autohide: "Auto-hide dock (reveal on edge hover)"
     },
     de: {
         weather: "WETTER",
@@ -531,7 +591,34 @@ const i18n = {
         ph_shortcut_name: "z. B. YouTube",
         ph_shortcut_path: "z. B. https://youtube.com",
         ph_icon: "z. B. 📺",
-        ph_event: "z. B. Besprechung"
+        ph_event: "z. B. Besprechung",
+        tab_home_title: "NilTab",
+        tab_custom_tabs: "Tabs",
+        lbl_tabs_settings_title: "Tableiste & Standard-Neuer-Tab",
+        lbl_tabs_settings_desc: "Fügen Sie Websites zur oberen Tableiste hinzu und legen Sie fest, welche standardmäßig geöffnet wird.",
+        lbl_default_tab: "Standard-Neuer-Tab-Bildschirm",
+        lbl_tbl_url: "URL",
+        lbl_add_tab_btn: "+ Neuen Tab hinzufügen",
+        lbl_add_tab_title: "Neuen Tab hinzufügen",
+        lbl_edit_tab_title: "Tab bearbeiten",
+        lbl_tab_name: "Tab-Name",
+        lbl_tab_url: "Website-URL",
+        ph_tab_name: "z. B. Morning Brief",
+        ph_tab_url: "https://claude.ai/artifact/...",
+        lbl_tab_set_default: "Als Standard-Neuen-Tab festlegen",
+        lbl_tab_is_default: "Standard-Neuer-Tab",
+        lbl_tab_make_default: "Als Standard-Neuen-Tab festlegen",
+        lbl_tab_edit: "Tab bearbeiten",
+        lbl_tab_delete: "Tab entfernen",
+        lbl_tab_reload: "Seite neu laden",
+        lbl_tab_open_external: "Im Browser öffnen",
+        lbl_tab_invalid_url: "Bitte geben Sie eine gültige http://- oder https://-URL ein.",
+        lbl_tab_web_hint: "Hinweis: Einige Websites können nur in der NilTab Chrome-Erweiterung eingebettet werden.",
+        lbl_no_custom_tabs: "Noch keine eigenen Tabs hinzugefügt.",
+        lbl_dock_side: "Dock-Position",
+        lbl_dock_left: "Linker Rand",
+        lbl_dock_right: "Rechter Rand",
+        lbl_dock_autohide: "Dock automatisch ausblenden (bei Hover öffnen)"
     },
     ru: {
         weather: "ПОГОДА",
@@ -694,7 +781,34 @@ const i18n = {
         ph_shortcut_name: "Напр.: YouTube",
         ph_shortcut_path: "Напр.: https://youtube.com",
         ph_icon: "Напр.: 📺",
-        ph_event: "Напр.: Встреча"
+        ph_event: "Напр.: Встреча",
+        tab_home_title: "NilTab",
+        tab_custom_tabs: "Вкладки",
+        lbl_tabs_settings_title: "Панель вкладок и стартовая вкладка",
+        lbl_tabs_settings_desc: "Добавляйте сайты в верхнюю панель вкладок и выбирайте, какая страница будет открываться по умолчанию.",
+        lbl_default_tab: "Вкладка по умолчанию",
+        lbl_tbl_url: "URL",
+        lbl_add_tab_btn: "+ Добавить вкладку",
+        lbl_add_tab_title: "Добавить вкладку",
+        lbl_edit_tab_title: "Редактировать вкладку",
+        lbl_tab_name: "Название вкладки",
+        lbl_tab_url: "URL сайта",
+        ph_tab_name: "Напр.: Morning Brief",
+        ph_tab_url: "https://claude.ai/artifact/...",
+        lbl_tab_set_default: "Сделать основной новой вкладкой",
+        lbl_tab_is_default: "Основная новая вкладка",
+        lbl_tab_make_default: "Сделать основной новой вкладкой",
+        lbl_tab_edit: "Редактировать вкладку",
+        lbl_tab_delete: "Удалить вкладку",
+        lbl_tab_reload: "Обновить страницу",
+        lbl_tab_open_external: "Открыть в браузере",
+        lbl_tab_invalid_url: "Введите корректный адрес http:// или https://.",
+        lbl_tab_web_hint: "Примечание: некоторые сайты встраиваются только в расширении NilTab для Chrome.",
+        lbl_no_custom_tabs: "Пользовательские вкладки еще не добавлены.",
+        lbl_dock_side: "Положение панели",
+        lbl_dock_left: "Левый край",
+        lbl_dock_right: "Правый край",
+        lbl_dock_autohide: "Автоскрытие панели (открывать при наведении)"
     },
     mk: {
         weather: "ВРЕМЕ",
@@ -857,7 +971,34 @@ const i18n = {
         ph_shortcut_name: "Пр.: YouTube",
         ph_shortcut_path: "Пр.: https://youtube.com",
         ph_icon: "Пр.: 📺",
-        ph_event: "Пр.: Состанок"
+        ph_event: "Пр.: Состанок",
+        tab_home_title: "NilTab",
+        tab_custom_tabs: "Јазичиња",
+        lbl_tabs_settings_title: "Распоред на јазичиња и почетно ново јазиче",
+        lbl_tabs_settings_desc: "Додадете веб-страници на горната лента и изберете која ќе се отвора стандардно на секое ново јазиче.",
+        lbl_default_tab: "Стандарден екран за ново јазиче",
+        lbl_tbl_url: "URL",
+        lbl_add_tab_btn: "+ Додај ново јазиче",
+        lbl_add_tab_title: "Додај ново јазиче",
+        lbl_edit_tab_title: "Уреди јазиче",
+        lbl_tab_name: "Име на јазиче",
+        lbl_tab_url: "Веб-адреса (URL)",
+        ph_tab_name: "Пр.: Morning Brief",
+        ph_tab_url: "https://claude.ai/artifact/...",
+        lbl_tab_set_default: "Постави како главно ново јазиче",
+        lbl_tab_is_default: "Главно ново јазиче",
+        lbl_tab_make_default: "Постави како главно ново јазиче",
+        lbl_tab_edit: "Уреди јазиче",
+        lbl_tab_delete: "Отстрани јазиче",
+        lbl_tab_reload: "Освежи страница",
+        lbl_tab_open_external: "Отвори во прелистувач",
+        lbl_tab_invalid_url: "Внесете валидна http:// или https:// адреса.",
+        lbl_tab_web_hint: "Забелешка: Некои страници можат да се вградат само преку NilTab Chrome екстензијата.",
+        lbl_no_custom_tabs: "Сè уште нема додадени сопствени јазичиња.",
+        lbl_dock_side: "Позиција на докот",
+        lbl_dock_left: "Лев раб",
+        lbl_dock_right: "Десен раб",
+        lbl_dock_autohide: "Автоматски скриј док (отвори при допир на раб)"
     }
 };
 
@@ -959,7 +1100,11 @@ async function loadSettingsAndInit() {
         ],
         "focus_clock_enabled": true,
         "gemini_api_key": "",
-        "search_engine": "google"
+        "search_engine": "google",
+        "custom_tabs": [],
+        "default_tab_id": HOME_TAB_ID,
+        "dock_side": "left",
+        "dock_autohide": false
     };
 
     if (stored) {
@@ -1017,6 +1162,7 @@ function initApp() {
     initShortcuts();
     initQuoteWidget();
     initMediaController();
+    initCustomTabs();
     
     const activeEngine = appSettings.search_engine || 'google';
     setSearchEngine(activeEngine);
@@ -1898,6 +2044,8 @@ function applyTranslations() {
     // Settings navigation links
     const tabGen = document.querySelector('[data-tab="tab-general"]');
     if (tabGen) tabGen.textContent = t.tab_general;
+    const tabCustom = document.querySelector('[data-tab="tab-custom-tabs"]');
+    if (tabCustom) tabCustom.textContent = t.tab_custom_tabs;
     const tabWid = document.querySelector('[data-tab="tab-widgets"]');
     if (tabWid) tabWid.textContent = t.tab_widgets;
     const tabSho = document.querySelector('[data-tab="tab-shortcuts"]');
@@ -2278,7 +2426,7 @@ function setupScreensaverExitRules() {
         if (isUiOverlayActive()) return;
 
         // Prevent immediate exit when clicking control buttons
-        if (e.target.closest('#control-bar') || e.target.closest('.widget-card') || e.target.closest('#shortcuts-widget')) return;
+        if (e.target.closest('#control-bar') || e.target.closest('.widget-card') || e.target.closest('#shortcuts-widget') || e.target.closest('#niltab-dock') || e.target.closest('#tab-context-menu')) return;
 
         exitScreensaver();
     });
@@ -2296,6 +2444,21 @@ function setupScreensaverExitRules() {
             return;
         }
 
+        // Alt+1..9 switches between NilTab Home and custom website tabs
+        if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.key >= '1' && e.key <= '9') {
+            const idx = parseInt(e.key, 10) - 1;
+            const tabs = Array.isArray(appSettings.custom_tabs) ? appSettings.custom_tabs : [];
+            if (idx === 0) {
+                e.preventDefault();
+                switchToTab(HOME_TAB_ID);
+                return;
+            } else if (tabs[idx - 1]) {
+                e.preventDefault();
+                switchToTab(tabs[idx - 1].id);
+                return;
+            }
+        }
+
         // If traditional mode, any key exits
         if (appSettings.mode === 'traditional' && !isUiOverlayActive()) {
             exitScreensaver();
@@ -2311,7 +2474,9 @@ function handleEscapeKey() {
     };
     const click = (id) => { const b = document.getElementById(id); if (b) b.click(); };
 
-    // Dialogs sit above the settings modal, so they are closed first
+    // Context menu and dialogs sit above the settings modal, so they are closed first
+    if (isOpen('tab-context-menu')) return closeTabContextMenu();
+    if (isOpen('tab-dialog')) return click('btn-dialog-tab-cancel');
     if (isOpen('shortcut-dialog')) return click('btn-dialog-shortcut-cancel');
     if (isOpen('event-dialog')) return click('btn-dialog-event-cancel');
     if (isOpen('weather-modal')) return click('weather-close-btn');
@@ -2326,6 +2491,7 @@ function handleEscapeKey() {
         active.blur();
         return;
     }
+    if (activeTabId !== HOME_TAB_ID) return;
     exitScreensaver();
 }
 
@@ -2335,7 +2501,8 @@ function isUiOverlayActive() {
         !document.getElementById('whiteboard-overlay').classList.contains('hidden') ||
         !document.getElementById('voice-overlay').classList.contains('hidden') ||
         !document.getElementById('shortcut-dialog').classList.contains('hidden') ||
-        !document.getElementById('event-dialog').classList.contains('hidden');
+        !document.getElementById('event-dialog').classList.contains('hidden') ||
+        !document.getElementById('tab-dialog').classList.contains('hidden');
 }
 
 // --- Voice Assistant ---
@@ -2538,6 +2705,7 @@ async function handleVoiceCommand(text) {
 }
 
 function exitScreensaver() {
+    if (IS_EXTENSION) return;
     window.location.href = "https://abdullahnil.com";
 }
 
@@ -2838,6 +3006,7 @@ function openSettingsModal() {
     document.getElementById('setting-gemini-key').value = appSettings.gemini_api_key || '';
 
     renderSettingsShortcutsTable();
+    renderSettingsCustomTabs();
     renderBackgroundPresets();
 }
 
@@ -3293,6 +3462,18 @@ function setupEventListeners() {
         }
 
         appSettings.gemini_api_key = document.getElementById('setting-gemini-key').value.trim();
+        const defaultTabSel = document.getElementById('setting-default-tab');
+        if (defaultTabSel && defaultTabSel.value) {
+            appSettings.default_tab_id = defaultTabSel.value;
+        }
+        const dockSideSel = document.getElementById('setting-dock-side');
+        if (dockSideSel && (dockSideSel.value === 'left' || dockSideSel.value === 'right')) {
+            appSettings.dock_side = dockSideSel.value;
+        }
+        const dockAutoHideEl = document.getElementById('setting-dock-autohide');
+        if (dockAutoHideEl) {
+            appSettings.dock_autohide = dockAutoHideEl.checked;
+        }
 
         // Mock/Web mode save
         localStorage.setItem('niltab_settings', JSON.stringify(appSettings));
@@ -3392,6 +3573,8 @@ function setupEventListeners() {
             initWeather();
         }
     });
+
+    setupCustomTabListeners();
 }
 
 async function saveSettingsQuietly() {
@@ -3550,4 +3733,666 @@ function performSearch(query) {
     }
 
     window.open(url, '_blank');
+}
+
+// ============================================================
+// Custom Top Tab Bar & Embedded Website Tabs (Chrome Extension)
+// ============================================================
+
+function ensureExtensionFrameRules() {
+    if (!IS_EXTENSION) return Promise.resolve(false);
+    if (frameRulesReadyPromise) return frameRulesReadyPromise;
+
+    frameRulesReadyPromise = new Promise((resolve) => {
+        let settled = false;
+        const finish = (ok) => {
+            if (!settled) {
+                settled = true;
+                resolve(ok);
+            }
+        };
+        const timer = setTimeout(() => finish(false), 1500);
+        try {
+            chrome.runtime.sendMessage({ type: 'NILTAB_REGISTER_FRAME_RULES' }, (res) => {
+                clearTimeout(timer);
+                if (chrome.runtime.lastError) {
+                    console.warn('NilTab frame rule registration:', chrome.runtime.lastError.message);
+                    finish(false);
+                    return;
+                }
+                finish(Boolean(res && res.ok));
+            });
+        } catch (err) {
+            clearTimeout(timer);
+            finish(false);
+        }
+    });
+
+    return frameRulesReadyPromise;
+}
+
+function normalizeTabUrl(raw) {
+    let value = String(raw ?? '').trim();
+    if (!value) return null;
+    // Auto-prepend https:// only when no URL scheme is present
+    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) {
+        value = `https://${value}`;
+    }
+    return safeHttpUrl(value);
+}
+
+function generateCustomTabId() {
+    return `tab_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function sanitizeCustomTabsState() {
+    if (!Array.isArray(appSettings.custom_tabs)) {
+        appSettings.custom_tabs = [];
+    }
+    appSettings.custom_tabs = appSettings.custom_tabs
+        .filter((item) => item && typeof item === 'object')
+        .map((item) => {
+            const url = normalizeTabUrl(item.url);
+            if (!url) return null;
+            const title = String(item.title || '').trim() || new URL(url).hostname;
+            const id = String(item.id || '').trim() || generateCustomTabId();
+            return { id, title, url };
+        })
+        .filter(Boolean);
+
+    const validIds = new Set([HOME_TAB_ID, ...appSettings.custom_tabs.map((t) => t.id)]);
+    if (!validIds.has(appSettings.default_tab_id)) {
+        appSettings.default_tab_id = HOME_TAB_ID;
+    }
+    if (!validIds.has(activeTabId)) {
+        activeTabId = HOME_TAB_ID;
+    }
+}
+
+function pruneStaleTabFrames() {
+    const viewport = document.getElementById('web-tab-viewport');
+    if (!viewport) return;
+    const validIds = new Set((appSettings.custom_tabs || []).map((t) => t.id));
+    viewport.querySelectorAll('.web-tab-frame').forEach((frame) => {
+        const id = frame.getAttribute('data-tab-id');
+        if (!validIds.has(id)) {
+            frame.remove();
+        }
+    });
+}
+
+function applyDockLayout() {
+    const dock = document.getElementById('niltab-dock');
+    if (!dock) return;
+    const side = appSettings.dock_side === 'right' ? 'right' : 'left';
+    const autohide = Boolean(appSettings.dock_autohide);
+
+    dock.classList.toggle('dock-left', side === 'left');
+    dock.classList.toggle('dock-right', side === 'right');
+    dock.classList.toggle('dock-autohide', autohide);
+
+    document.body.classList.toggle('dock-pinned-left', !autohide && side === 'left');
+    document.body.classList.toggle('dock-pinned-right', !autohide && side === 'right');
+}
+
+function initCustomTabs() {
+    sanitizeCustomTabsState();
+    pruneStaleTabFrames();
+    applyDockLayout();
+
+    // Warm up extension DNR session rules early
+    if (IS_EXTENSION) {
+        ensureExtensionFrameRules();
+    }
+
+    renderTopTabBar();
+
+    if (!initialTabApplied) {
+        initialTabApplied = true;
+        switchToTab(appSettings.default_tab_id || HOME_TAB_ID);
+    } else {
+        switchToTab(activeTabId);
+    }
+}
+
+function renderTopTabBar() {
+    const listEl = document.getElementById('niltab-tabs-list');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    const t = T();
+    const defaultId = appSettings.default_tab_id || HOME_TAB_ID;
+
+    // 1. Pinned NilTab Home tab
+    const homeTab = buildTopTabElement({
+        id: HOME_TAB_ID,
+        title: t.tab_home_title || 'NilTab',
+        isHome: true,
+        isDefault: defaultId === HOME_TAB_ID,
+        isActive: activeTabId === HOME_TAB_ID
+    });
+    listEl.appendChild(homeTab);
+
+    // 2. User custom website tabs
+    (appSettings.custom_tabs || []).forEach((tab) => {
+        const el = buildTopTabElement({
+            id: tab.id,
+            title: tab.title,
+            url: tab.url,
+            isHome: false,
+            isDefault: defaultId === tab.id,
+            isActive: activeTabId === tab.id
+        });
+        listEl.appendChild(el);
+    });
+}
+
+function buildTopTabElement({ id, title, url, isHome, isDefault, isActive }) {
+    const t = T();
+    const tabEl = document.createElement('div');
+    tabEl.className = 'niltab-tab' + (isActive ? ' active' : '');
+    tabEl.setAttribute('role', 'tab');
+    tabEl.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    tabEl.setAttribute('data-tab-id', id);
+    tabEl.title = isHome ? title : `${title} (${url})`;
+
+    // Icon slot (+ subtle gold dot if this tab is the default new tab)
+    const iconSlot = document.createElement('span');
+    iconSlot.className = 'dock-icon-slot';
+
+    if (isHome) {
+        const img = document.createElement('img');
+        img.src = 'niltablogo.png';
+        img.alt = '';
+        img.className = 'niltab-tab-icon';
+        iconSlot.appendChild(img);
+    } else {
+        const fallback = document.createElement('span');
+        fallback.className = 'niltab-tab-fallback-icon hidden';
+        fallback.textContent = '🌐';
+
+        const img = document.createElement('img');
+        img.alt = '';
+        img.className = 'niltab-tab-icon';
+        try {
+            const host = new URL(url).hostname;
+            img.src = `https://www.google.com/s2/favicons?sz=32&domain=${encodeURIComponent(host)}`;
+        } catch (e) {
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+        }
+        img.addEventListener('error', () => {
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+        });
+        iconSlot.appendChild(img);
+        iconSlot.appendChild(fallback);
+    }
+
+    if (isDefault) {
+        const dot = document.createElement('span');
+        dot.className = 'niltab-default-dot';
+        dot.title = t.lbl_tab_is_default;
+        iconSlot.appendChild(dot);
+    }
+    tabEl.appendChild(iconSlot);
+
+    // Title (revealed when dock expands)
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'niltab-tab-title';
+    titleSpan.textContent = title;
+    tabEl.appendChild(titleSpan);
+
+    // Subtle ⋯ button (visible only on hover when dock is expanded)
+    const moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'niltab-tab-more';
+    moreBtn.textContent = '⋯';
+    moreBtn.title = isHome ? t.lbl_tab_make_default : t.lbl_tab_edit;
+    moreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const rect = moreBtn.getBoundingClientRect();
+        openTabContextMenu({ id, url, isHome, isDefault }, rect.right + 6, rect.top);
+    });
+    tabEl.appendChild(moreBtn);
+
+    tabEl.addEventListener('click', () => {
+        closeTabContextMenu();
+        switchToTab(id);
+    });
+
+    tabEl.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openTabContextMenu({ id, url, isHome, isDefault }, e.clientX, e.clientY);
+    });
+
+    return tabEl;
+}
+
+function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
+    const menu = document.getElementById('tab-context-menu');
+    const dock = document.getElementById('niltab-dock');
+    if (!menu) return;
+
+    const t = T();
+    menu.innerHTML = '';
+
+    const addItem = (icon, label, onClick, opts = {}) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-ctx-item' + (opts.danger ? ' danger' : '') + (opts.active ? ' is-active' : '');
+        const ico = document.createElement('span');
+        ico.textContent = icon;
+        const txt = document.createElement('span');
+        txt.textContent = label;
+        btn.appendChild(ico);
+        btn.appendChild(txt);
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeTabContextMenu();
+            onClick();
+        });
+        menu.appendChild(btn);
+    };
+
+    const addSep = () => {
+        const sep = document.createElement('div');
+        sep.className = 'tab-ctx-sep';
+        menu.appendChild(sep);
+    };
+
+    addItem(
+        isDefault ? '★' : '☆',
+        isDefault ? t.lbl_tab_is_default : t.lbl_tab_make_default,
+        () => setDefaultTab(id),
+        { active: isDefault }
+    );
+
+    if (!isHome) {
+        addSep();
+        addItem('↻', t.lbl_tab_reload, () => {
+            switchToTab(id).then(() => reloadCustomTabFrame(id));
+        });
+        if (url) {
+            addItem('↗', t.lbl_tab_open_external, () => {
+                const safe = safeHttpUrl(url);
+                if (safe) window.open(safe, '_blank', 'noopener,noreferrer');
+            });
+        }
+        addItem('✎', t.lbl_tab_edit, () => openTabDialog(id));
+        addSep();
+        addItem('🗑️', t.lbl_tab_delete, () => deleteCustomTab(id), { danger: true });
+    }
+
+    menu.classList.remove('hidden');
+    if (dock) dock.classList.add('menu-open');
+
+    // Keep menu inside viewport bounds
+    const menuW = menu.offsetWidth || 200;
+    const menuH = menu.offsetHeight || 160;
+    const left = Math.min(Math.max(8, clientX), window.innerWidth - menuW - 8);
+    const top = Math.min(Math.max(8, clientY), window.innerHeight - menuH - 8);
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
+}
+
+function closeTabContextMenu() {
+    const menu = document.getElementById('tab-context-menu');
+    const dock = document.getElementById('niltab-dock');
+    if (menu) menu.classList.add('hidden');
+    if (dock) dock.classList.remove('menu-open');
+}
+
+function reloadCustomTabFrame(tabId) {
+    const viewport = document.getElementById('web-tab-viewport');
+    if (!viewport) return;
+    const frame = viewport.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
+    if (frame && frame.getAttribute('data-url')) {
+        frame.src = frame.getAttribute('data-url');
+    }
+}
+
+async function switchToTab(tabId) {
+    const viewport = document.getElementById('web-tab-viewport');
+    const webControls = document.getElementById('web-tab-controls');
+    const externalLink = document.getElementById('btn-tab-external');
+
+    if (tabId === HOME_TAB_ID) {
+        activeTabId = HOME_TAB_ID;
+        if (viewport) viewport.classList.add('hidden');
+        if (webControls) webControls.classList.add('hidden');
+        document.body.classList.remove('web-tab-active');
+        document.title = 'NilTab Dashboard';
+        renderTopTabBar();
+        return;
+    }
+
+    const tab = (appSettings.custom_tabs || []).find((item) => item.id === tabId);
+    if (!tab) {
+        switchToTab(HOME_TAB_ID);
+        return;
+    }
+
+    const validUrl = safeHttpUrl(tab.url);
+    if (!validUrl) {
+        switchToTab(HOME_TAB_ID);
+        return;
+    }
+
+    activeTabId = tab.id;
+    document.body.classList.add('web-tab-active');
+    if (viewport) viewport.classList.remove('hidden');
+    if (webControls) webControls.classList.remove('hidden');
+    if (externalLink) externalLink.href = validUrl;
+    document.title = `${tab.title} — NilTab`;
+    renderTopTabBar();
+
+    // Wait for Chrome Extension session DNR rules before loading the iframe
+    if (IS_EXTENSION) {
+        await ensureExtensionFrameRules();
+    }
+
+    // Guard against user switching tabs while awaiting rules
+    if (activeTabId !== tab.id || !viewport) return;
+
+    let targetFrame = null;
+    viewport.querySelectorAll('.web-tab-frame').forEach((frame) => {
+        if (frame.getAttribute('data-tab-id') === tab.id) {
+            targetFrame = frame;
+        } else {
+            frame.classList.remove('active');
+        }
+    });
+
+    if (!targetFrame) {
+        targetFrame = document.createElement('iframe');
+        targetFrame.className = 'web-tab-frame active';
+        targetFrame.setAttribute('data-tab-id', tab.id);
+        targetFrame.setAttribute('data-url', validUrl);
+        targetFrame.setAttribute('allow', 'clipboard-read; clipboard-write; fullscreen; autoplay; microphone; camera');
+        targetFrame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+        targetFrame.src = validUrl;
+        viewport.appendChild(targetFrame);
+    } else {
+        if (targetFrame.getAttribute('data-url') !== validUrl) {
+            targetFrame.setAttribute('data-url', validUrl);
+            targetFrame.src = validUrl;
+        }
+        targetFrame.classList.add('active');
+    }
+}
+
+function setDefaultTab(tabId) {
+    appSettings.default_tab_id = tabId;
+    saveSettingsQuietly();
+    renderTopTabBar();
+    renderSettingsCustomTabs();
+}
+
+function deleteCustomTab(tabId) {
+    appSettings.custom_tabs = (appSettings.custom_tabs || []).filter((t) => t.id !== tabId);
+    if (appSettings.default_tab_id === tabId) {
+        appSettings.default_tab_id = HOME_TAB_ID;
+    }
+    const viewport = document.getElementById('web-tab-viewport');
+    if (viewport) {
+        const frame = viewport.querySelector(`.web-tab-frame[data-tab-id="${CSS.escape(tabId)}"]`);
+        if (frame) frame.remove();
+    }
+    saveSettingsQuietly();
+    if (activeTabId === tabId) {
+        switchToTab(HOME_TAB_ID);
+    } else {
+        renderTopTabBar();
+    }
+    renderSettingsCustomTabs();
+}
+
+function openTabDialog(editId = null) {
+    const dialog = document.getElementById('tab-dialog');
+    const titleEl = document.getElementById('tab-dialog-title');
+    const nameInput = document.getElementById('diag-tab-name');
+    const urlInput = document.getElementById('diag-tab-url');
+    const defaultCheckbox = document.getElementById('diag-tab-default');
+    const webHint = document.getElementById('tab-dialog-web-hint');
+    if (!dialog) return;
+
+    const t = T();
+    editingCustomTabId = editId;
+
+    if (editId) {
+        const existing = (appSettings.custom_tabs || []).find((item) => item.id === editId);
+        if (!existing) return;
+        titleEl.textContent = t.lbl_edit_tab_title;
+        nameInput.value = existing.title;
+        urlInput.value = existing.url;
+        defaultCheckbox.checked = appSettings.default_tab_id === existing.id;
+    } else {
+        titleEl.textContent = t.lbl_add_tab_title;
+        nameInput.value = '';
+        urlInput.value = '';
+        defaultCheckbox.checked = false;
+    }
+
+    if (webHint) {
+        webHint.classList.toggle('hidden', IS_EXTENSION);
+    }
+
+    dialog.classList.remove('hidden');
+    urlInput.focus();
+}
+
+function closeTabDialog() {
+    const dialog = document.getElementById('tab-dialog');
+    if (dialog) dialog.classList.add('hidden');
+    editingCustomTabId = null;
+}
+
+function saveTabDialog() {
+    const nameInput = document.getElementById('diag-tab-name');
+    const urlInput = document.getElementById('diag-tab-url');
+    const defaultCheckbox = document.getElementById('diag-tab-default');
+    const t = T();
+
+    const validUrl = normalizeTabUrl(urlInput.value);
+    if (!validUrl) {
+        alert(t.lbl_tab_invalid_url);
+        urlInput.focus();
+        return;
+    }
+
+    const title = nameInput.value.trim() || new URL(validUrl).hostname;
+    if (!Array.isArray(appSettings.custom_tabs)) {
+        appSettings.custom_tabs = [];
+    }
+
+    let savedId = editingCustomTabId;
+    if (editingCustomTabId) {
+        const existing = appSettings.custom_tabs.find((item) => item.id === editingCustomTabId);
+        if (existing) {
+            existing.title = title;
+            existing.url = validUrl;
+        }
+    } else {
+        savedId = generateCustomTabId();
+        appSettings.custom_tabs.push({ id: savedId, title, url: validUrl });
+    }
+
+    if (defaultCheckbox.checked) {
+        appSettings.default_tab_id = savedId;
+    } else if (editingCustomTabId && appSettings.default_tab_id === editingCustomTabId) {
+        appSettings.default_tab_id = HOME_TAB_ID;
+    }
+
+    saveSettingsQuietly();
+    closeTabDialog();
+    renderSettingsCustomTabs();
+    switchToTab(savedId);
+}
+
+function renderSettingsCustomTabs() {
+    const selectEl = document.getElementById('setting-default-tab');
+    const tbody = document.getElementById('custom-tabs-edit-list');
+    if (!selectEl || !tbody) return;
+
+    const t = T();
+    const tabs = appSettings.custom_tabs || [];
+    const defaultId = appSettings.default_tab_id || HOME_TAB_ID;
+
+    // Populate Default New Tab dropdown
+    selectEl.innerHTML = '';
+    const homeOpt = document.createElement('option');
+    homeOpt.value = HOME_TAB_ID;
+    homeOpt.textContent = `${t.tab_home_title || 'NilTab'} (Dashboard)`;
+    selectEl.appendChild(homeOpt);
+
+    tabs.forEach((tab) => {
+        const opt = document.createElement('option');
+        opt.value = tab.id;
+        opt.textContent = `${tab.title} — ${tab.url}`;
+        selectEl.appendChild(opt);
+    });
+    selectEl.value = defaultId;
+
+    const dockSideSel = document.getElementById('setting-dock-side');
+    if (dockSideSel) dockSideSel.value = appSettings.dock_side === 'right' ? 'right' : 'left';
+    const dockAutoHideEl = document.getElementById('setting-dock-autohide');
+    if (dockAutoHideEl) dockAutoHideEl.checked = Boolean(appSettings.dock_autohide);
+
+    // Populate Custom Tabs management table
+    tbody.innerHTML = '';
+    if (tabs.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.style.color = 'var(--color-text-muted)';
+        td.style.fontSize = '0.82rem';
+        td.style.padding = '12px 6px';
+        td.textContent = t.lbl_no_custom_tabs;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+    }
+
+    tabs.forEach((tab) => {
+        const tr = document.createElement('tr');
+
+        const tdName = document.createElement('td');
+        tdName.textContent = tab.title;
+
+        const tdUrl = document.createElement('td');
+        tdUrl.textContent = tab.url;
+        tdUrl.style.maxWidth = '240px';
+        tdUrl.style.overflow = 'hidden';
+        tdUrl.style.textOverflow = 'ellipsis';
+        tdUrl.style.whiteSpace = 'nowrap';
+        tdUrl.title = tab.url;
+
+        const tdAct = document.createElement('td');
+        const actWrap = document.createElement('div');
+        actWrap.className = 'tab-row-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'tab-row-btn';
+        editBtn.textContent = '✎';
+        editBtn.title = t.lbl_tab_edit;
+        editBtn.addEventListener('click', () => openTabDialog(tab.id));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-row-btn';
+        delBtn.textContent = '🗑️';
+        delBtn.title = t.lbl_tab_delete;
+        delBtn.addEventListener('click', () => deleteCustomTab(tab.id));
+
+        actWrap.appendChild(editBtn);
+        actWrap.appendChild(delBtn);
+        tdAct.appendChild(actWrap);
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdUrl);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+    });
+}
+
+function setupCustomTabListeners() {
+    const addBtn = document.getElementById('btn-add-tab');
+    if (addBtn) {
+        addBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openTabDialog(null);
+        });
+    }
+
+    const editorAddBtn = document.getElementById('btn-editor-add-tab');
+    if (editorAddBtn) {
+        editorAddBtn.addEventListener('click', () => openTabDialog(null));
+    }
+
+    const topbarSettingsBtn = document.getElementById('btn-topbar-settings');
+    if (topbarSettingsBtn) {
+        topbarSettingsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openSettingsModal();
+        });
+    }
+
+    const reloadBtn = document.getElementById('btn-tab-reload');
+    if (reloadBtn) {
+        reloadBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (activeTabId === HOME_TAB_ID) return;
+            reloadCustomTabFrame(activeTabId);
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#tab-context-menu') && !e.target.closest('.niltab-tab-more')) {
+            closeTabContextMenu();
+        }
+    });
+
+    const saveBtn = document.getElementById('btn-dialog-tab-save');
+    if (saveBtn) {
+        saveBtn.addEventListener('click', saveTabDialog);
+    }
+
+    const cancelBtn = document.getElementById('btn-dialog-tab-cancel');
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', closeTabDialog);
+    }
+
+    ['diag-tab-name', 'diag-tab-url'].forEach((id) => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveTabDialog();
+                }
+            });
+        }
+    });
+
+    // Keep open NilTab tabs in sync if tabs/default change in another tab
+    window.addEventListener('storage', (e) => {
+        if (e.key !== 'niltab_settings' || !e.newValue) return;
+        try {
+            const parsed = JSON.parse(e.newValue);
+            appSettings.custom_tabs = Array.isArray(parsed.custom_tabs) ? parsed.custom_tabs : [];
+            appSettings.default_tab_id = parsed.default_tab_id || HOME_TAB_ID;
+            appSettings.dock_side = parsed.dock_side === 'right' ? 'right' : 'left';
+            appSettings.dock_autohide = Boolean(parsed.dock_autohide);
+            sanitizeCustomTabsState();
+            pruneStaleTabFrames();
+            applyDockLayout();
+            renderTopTabBar();
+            renderSettingsCustomTabs();
+        } catch (err) {
+            // ignore malformed storage updates
+        }
+    });
 }

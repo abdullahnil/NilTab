@@ -138,6 +138,15 @@ body, html {
     width: 100%;
     height: 100%;
     padding: 30px 40px;
+    transition: padding 0.22s ease;
+}
+
+body.dock-pinned-left .dashboard-layout {
+    padding-left: 72px;
+}
+
+body.dock-pinned-right .dashboard-layout {
+    padding-right: 72px;
 }
 
 .dashboard-side-left {
@@ -1844,4 +1853,421 @@ input[type="range"] {
 .control-btn:hover .an-logo-img {
     transform: scale(1.1);
     opacity: 1;
+}
+
+/* ============================================================
+   Arc / Zen-Style Vertical Edge Dock & Embedded Web Viewport
+   ============================================================ */
+
+.niltab-dock {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+}
+
+.niltab-dock.dock-left {
+    left: 10px;
+}
+
+.niltab-dock.dock-right {
+    right: 10px;
+    flex-direction: row-reverse;
+}
+
+.dock-handle {
+    display: none;
+}
+
+.dock-inner {
+    width: 48px;
+    max-height: 82vh;
+    padding: 6px;
+    border-radius: 16px;
+    background: rgba(13, 16, 26, 0.72);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+    transition:
+        width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.niltab-dock:hover .dock-inner,
+.niltab-dock.menu-open .dock-inner {
+    width: 204px;
+    background: rgba(15, 18, 30, 0.88);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Auto-hide mode: tucked into edge with subtle hover trigger */
+.niltab-dock.dock-autohide.dock-left {
+    left: 0;
+    padding: 16px 10px 16px 0;
+}
+
+.niltab-dock.dock-autohide.dock-right {
+    right: 0;
+    padding: 16px 0 16px 10px;
+}
+
+.niltab-dock.dock-autohide .dock-handle {
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 54px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 12px rgba(84, 160, 255, 0.35);
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.niltab-dock.dock-autohide.dock-left .dock-handle {
+    left: 3px;
+}
+
+.niltab-dock.dock-autohide.dock-right .dock-handle {
+    right: 3px;
+}
+
+.niltab-dock.dock-autohide .dock-inner {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.niltab-dock.dock-autohide.dock-left .dock-inner {
+    transform: translateX(-110%);
+    margin-left: 10px;
+}
+
+.niltab-dock.dock-autohide.dock-right .dock-inner {
+    transform: translateX(110%);
+    margin-right: 10px;
+}
+
+.niltab-dock.dock-autohide:hover .dock-inner,
+.niltab-dock.dock-autohide.menu-open .dock-inner {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.niltab-dock.dock-autohide:hover .dock-handle,
+.niltab-dock.dock-autohide.menu-open .dock-handle {
+    opacity: 0;
+}
+
+/* Tabs list inside dock */
+.dock-tabs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    max-height: 56vh;
+}
+
+.dock-tabs-list::-webkit-scrollbar {
+    display: none;
+}
+
+.niltab-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-primary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.niltab-tab:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.niltab-tab.active {
+    background: rgba(84, 160, 255, 0.18);
+    border-color: rgba(84, 160, 255, 0.35);
+    color: #ffffff;
+}
+
+/* Arc/Zen active accent pill on the outer edge */
+.niltab-tab.active::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 99px;
+    background: var(--color-accent);
+    box-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+.dock-left .niltab-tab.active::before {
+    left: -1px;
+}
+
+.dock-right .niltab-tab.active::before {
+    right: -1px;
+}
+
+.dock-icon-slot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.niltab-tab-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    object-fit: cover;
+    display: block;
+}
+
+.niltab-tab-fallback-icon {
+    font-size: 0.92rem;
+    line-height: 1;
+}
+
+/* Subtle gold dot on the default startup tab icon */
+.niltab-default-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffd166;
+    box-shadow: 0 0 6px rgba(255, 209, 102, 0.85);
+}
+
+.niltab-tab-title,
+.dock-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+    text-align: left;
+}
+
+.niltab-dock:hover .niltab-tab-title,
+.niltab-dock:hover .dock-label,
+.niltab-dock.menu-open .niltab-tab-title,
+.niltab-dock.menu-open .dock-label {
+    opacity: 1;
+}
+
+/* Subtle ⋯ button only visible when expanded & hovered */
+.niltab-tab-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.niltab-dock:hover .niltab-tab:hover .niltab-tab-more,
+.niltab-dock.menu-open .niltab-tab:hover .niltab-tab-more {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.niltab-tab-more:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.dock-divider {
+    height: 1px;
+    margin: 2px 6px;
+    background: rgba(255, 255, 255, 0.09);
+    flex-shrink: 0;
+}
+
+.dock-actions,
+.dock-web-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dock-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.dock-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Tab Context Menu (Right-click or ⋯) */
+.tab-context-menu {
+    position: fixed;
+    z-index: 1500;
+    min-width: 190px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(16, 19, 32, 0.94);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tab-ctx-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-main);
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.tab-ctx-item:hover {
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.tab-ctx-item.is-active {
+    color: #ffd166;
+}
+
+.tab-ctx-item.danger:hover {
+    background: rgba(255, 94, 87, 0.22);
+    color: #ff8a85;
+}
+
+.tab-ctx-sep {
+    height: 1px;
+    margin: 3px 6px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Embedded Website Viewport (100% full-bleed) */
+.web-tab-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: #0c0e14;
+}
+
+.web-tab-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+    background: #0c0e14;
+}
+
+.web-tab-frame.active {
+    display: block;
+}
+
+/* Hide dashboard floating footer items while viewing a custom website tab */
+body.web-tab-active .desktop-promo-link,
+body.web-tab-active .site-version {
+    display: none !important;
+}
+
+/* Ensure full-screen overlays sit above the dock */
+#whiteboard-overlay,
+#focus-overlay,
+#voice-overlay,
+#weather-modal {
+    z-index: 1000;
+}
+
+/* Settings custom tabs row action buttons */
+.tab-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tab-row-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-text-main);
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.15s ease;
+}
+
+.tab-row-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
 }
