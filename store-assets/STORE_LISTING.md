@@ -131,6 +131,26 @@ Bu belge **Firefox Add-ons (AMO)** (bugün ücretsiz yayınlanabilir) ve **Chrom
 
 ---
 
-## 3. Bonus: Microsoft Edge Add-ons (Ücretsiz)
+## 3. Otomatik Güncelleme (GitHub Actions → GitHub Release + Firefox AMO)
+
+`.github/workflows/release.yml` yalnızca yeni bir sürüm etiketi (`v*.*.*`) pushlandığında tetiklenir; normal `main` push'larında (ör. landing sayfası değişikliklerinde) çalışmaz.
+
+### Tek Seferlik AMO API Anahtarı Kurulumu
+1. [Mozilla Developer Hub — Manage API Keys](https://addons.mozilla.org/developers/addon/api/key/) sayfasında yeni API anahtarı oluştur (`JWT issuer` ve `JWT secret`).
+2. GitHub deposunda **Settings → Secrets and variables → Actions → New repository secret** altından iki secret ekle:
+   - `AMO_JWT_ISSUER`
+   - `AMO_JWT_SECRET`
+
+### Yeni Sürüm Yayınlama (Örn. `3.0.1`)
+1. `manifest.json` ve `manifest.firefox.json` içindeki `"version"` alanını `"3.0.1"` yapıp commit + push et.
+2. Tag oluşturup gönder:
+   ```bash
+   git tag v3.0.1 && git push origin v3.0.1
+   ```
+3. GitHub Actions otomatik olarak sözdizimi + sürüm eşleşmesini doğrular, `scripts/pack.sh` + `addons-linter` çalıştırır, GitHub Release'i oluşturur ve yeni Firefox sürümünü AMO'ya (`listed` kanalı) gönderir.
+
+---
+
+## 4. Bonus: Microsoft Edge Add-ons (Ücretsiz)
 
 Chrome Web Store için hazırlanan `dist/NilTab-v3.0.0-chrome-edge.zip`, aynı `1280×800` ekran görüntüleri, `440×280` promo görseli ve yukarıdaki metinlerle [Microsoft Partner Center — Edge Add-ons](https://partner.microsoft.com/dashboard/microsoftedge/public/login) üzerinden **ücretsiz** yayınlanabilir.

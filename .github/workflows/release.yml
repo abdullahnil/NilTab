@@ -1,0 +1,106 @@
+name: Release Extension (GitHub + Firefox AMO)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      publish_amo:
+        description: 'Submit Firefox package to Mozilla AMO (requires AMO secrets)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify JS syntax & manifest version parity
+        id: meta
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node --check index.js
+          node --check background.js
+          node --check overlay.js
+          node --check landing.js
+          node --check diyanet-proxy.js
+
+          CHROME_VER="$(node -e "console.log(JSON.parse(require('fs').readFileSync('manifest.json','utf8')).version)")"
+          FF_VER="$(node -e "console.log(JSON.parse(require('fs').readFileSync('manifest.firefox.json','utf8')).version)")"
+
+          if [ "$CHROME_VER" != "$FF_VER" ]; then
+            echo "::error::Version mismatch: manifest.json ($CHROME_VER) != manifest.firefox.json ($FF_VER)"
+            exit 1
+          fi
+
+          if [ "$EVENT_NAME" = "push" ] && [ "$REF_NAME" != "v$CHROME_VER" ]; then
+            echo "::error::Git tag ($REF_NAME) must match manifest version (v$CHROME_VER)"
+            exit 1
+          fi
+
+          echo "version=$CHROME_VER" >> "$GITHUB_OUTPUT"
+          echo "tag=v$CHROME_VER" >> "$GITHUB_OUTPUT"
+
+      - name: Build Chrome/Edge and Firefox ZIP packages
+        run: bash scripts/pack.sh
+
+      - name: Validate Firefox package with Mozilla addons-linter
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          npx --yes addons-linter "dist/NilTab-v${VERSION}-firefox.zip"
+
+      - name: Publish GitHub Release with ZIP assets
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          CHROME_ZIP="dist/NilTab-v${VERSION}-chrome-edge.zip"
+          FIREFOX_ZIP="dist/NilTab-v${VERSION}-firefox.zip"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$CHROME_ZIP" "$FIREFOX_ZIP" --clobber
+          else
+            gh release create "$TAG" "$CHROME_ZIP" "$FIREFOX_ZIP" \
+              --title "NilTab ${TAG}" \
+              --generate-notes
+          fi
+
+      - name: Submit new version to Firefox AMO (listed)
+        if: github.event_name == 'push' || inputs.publish_amo == true
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          if [ -z "$AMO_JWT_ISSUER" ] || [ -z "$AMO_JWT_SECRET" ]; then
+            echo "::notice::AMO_JWT_ISSUER / AMO_JWT_SECRET secrets are not configured yet — skipped Firefox AMO submission."
+            exit 0
+          fi
+
+          STAGE_DIR="$(mktemp -d)"
+          trap 'rm -rf "$STAGE_DIR"' EXIT
+          unzip -q "dist/NilTab-v${VERSION}-firefox.zip" -d "$STAGE_DIR"
+
+          npx --yes web-ext sign \
+            --channel=listed \
+            --source-dir="$STAGE_DIR" \
+            --api-key="$AMO_JWT_ISSUER" \
+            --api-secret="$AMO_JWT_SECRET" \
+            --approval-timeout=0
