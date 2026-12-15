@@ -77,7 +77,9 @@ const UI_ICON_PATHS = {
     'swap': { d: '<polyline points="16 3 21 8 16 13"/><line x1="21" y1="8" x2="3" y2="8"/><polyline points="8 21 3 16 8 11"/><line x1="3" y1="16" x2="21" y2="16"/>' },
     'refresh': { d: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>' },
     'external': { d: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>' },
-    'edit': { d: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>' }
+    'edit': { d: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>' },
+    'arrow-right': { d: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>' },
+    'copy': { d: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>' }
 };
 
 function svgIcon(name, size = 15) {
@@ -163,6 +165,12 @@ const i18n = {
         lbl_tbl_action: "İşlem",
         lbl_add_shortcut_btn: "+ Yeni Kısayol Ekle",
         lbl_shortcut_diag_title: "Kısayol Ekle",
+        lbl_shortcut_open_new_tab: "Yeni sekmede aç",
+        lbl_shortcut_copy_url: "Bağlantıyı kopyala",
+        lbl_shortcut_edit: "Kısayolu düzenle",
+        lbl_shortcut_move_left: "Sola taşı",
+        lbl_shortcut_move_right: "Sağa taşı",
+        lbl_shortcut_delete: "Kısayolu kaldır",
         lbl_shortcut_diag_name: "Kısayol İsmi",
         lbl_shortcut_diag_path: "Uygulama Yolu veya Web Linki",
         lbl_shortcut_diag_icon: "Emoji İkonu",
@@ -399,6 +407,12 @@ const i18n = {
         lbl_tbl_action: "Action",
         lbl_add_shortcut_btn: "+ Add New Shortcut",
         lbl_shortcut_diag_title: "Add Shortcut",
+        lbl_shortcut_open_new_tab: "Open in new tab",
+        lbl_shortcut_copy_url: "Copy link",
+        lbl_shortcut_edit: "Edit shortcut",
+        lbl_shortcut_move_left: "Move left",
+        lbl_shortcut_move_right: "Move right",
+        lbl_shortcut_delete: "Remove shortcut",
         lbl_shortcut_diag_name: "Shortcut Name",
         lbl_shortcut_diag_path: "Application Path or Web Link",
         lbl_shortcut_diag_icon: "Emoji Icon",
@@ -635,6 +649,12 @@ const i18n = {
         lbl_tbl_action: "Aktion",
         lbl_add_shortcut_btn: "+ Neue Verknüpfung hinzufügen",
         lbl_shortcut_diag_title: "Verknüpfung hinzufügen",
+        lbl_shortcut_open_new_tab: "In neuem Tab öffnen",
+        lbl_shortcut_copy_url: "Link kopieren",
+        lbl_shortcut_edit: "Verknüpfung bearbeiten",
+        lbl_shortcut_move_left: "Nach links",
+        lbl_shortcut_move_right: "Nach rechts",
+        lbl_shortcut_delete: "Verknüpfung entfernen",
         lbl_shortcut_diag_name: "Name der Verknüpfung",
         lbl_shortcut_diag_path: "Anwendungspfad oder Weblink",
         lbl_shortcut_diag_icon: "Emoji-Symbol",
@@ -871,6 +891,12 @@ const i18n = {
         lbl_tbl_action: "Действие",
         lbl_add_shortcut_btn: "+ Добавить новый ярлык",
         lbl_shortcut_diag_title: "Добавить ярлык",
+        lbl_shortcut_open_new_tab: "Открыть в новой вкладке",
+        lbl_shortcut_copy_url: "Копировать ссылку",
+        lbl_shortcut_edit: "Редактировать ярлык",
+        lbl_shortcut_move_left: "Сдвинуть влево",
+        lbl_shortcut_move_right: "Сдвинуть вправо",
+        lbl_shortcut_delete: "Удалить ярлык",
         lbl_shortcut_diag_name: "Название ярлыка",
         lbl_shortcut_diag_path: "Путь к приложению или веб-ссылка",
         lbl_shortcut_diag_icon: "Иконка Emoji",
@@ -1107,6 +1133,12 @@ const i18n = {
         lbl_tbl_action: "Дејство",
         lbl_add_shortcut_btn: "+ Додај нова кратенка",
         lbl_shortcut_diag_title: "Додај кратенка",
+        lbl_shortcut_open_new_tab: "Отвори во нов таб",
+        lbl_shortcut_copy_url: "Копирај линк",
+        lbl_shortcut_edit: "Уреди кратенка",
+        lbl_shortcut_move_left: "Помести лево",
+        lbl_shortcut_move_right: "Помести десно",
+        lbl_shortcut_delete: "Отстрани кратенка",
         lbl_shortcut_diag_name: "Име на кратенка",
         lbl_shortcut_diag_path: "Патека до апликација или веб-линк",
         lbl_shortcut_diag_icon: "Емоџи икона",
@@ -2668,6 +2700,122 @@ function createShortcutIconEl(item) {
     return fallback;
 }
 
+let editingShortcutIndex = -1;
+
+function openShortcutDialog(editIndex = -1) {
+    const dialog = document.getElementById('shortcut-dialog');
+    if (!dialog) return;
+    const t = T();
+    const list = appSettings.shortcuts || [];
+    const isEdit = Number.isInteger(editIndex) && editIndex >= 0 && editIndex < list.length;
+    editingShortcutIndex = isEdit ? editIndex : -1;
+
+    const heading = dialog.querySelector('h3');
+    if (heading) heading.textContent = isEdit ? t.lbl_shortcut_edit : t.lbl_shortcut_diag_title;
+
+    const nameEl = document.getElementById('diag-shortcut-name');
+    const pathEl = document.getElementById('diag-shortcut-path');
+    const iconEl = document.getElementById('diag-shortcut-icon');
+    if (isEdit) {
+        const item = list[editIndex];
+        if (nameEl) nameEl.value = item.name || '';
+        if (pathEl) pathEl.value = item.url || 'https://';
+        if (iconEl) iconEl.value = item.icon || '';
+    } else {
+        if (nameEl) nameEl.value = '';
+        if (pathEl) pathEl.value = 'https://';
+        if (iconEl) iconEl.value = '';
+    }
+    dialog.classList.remove('hidden');
+    if (nameEl) nameEl.focus();
+}
+
+function moveShortcut(index, delta) {
+    const list = appSettings.shortcuts || [];
+    const target = index + delta;
+    if (index < 0 || index >= list.length || target < 0 || target >= list.length) return;
+    const tmp = list[index];
+    list[index] = list[target];
+    list[target] = tmp;
+    saveSettingsQuietly();
+    initShortcuts();
+}
+
+function deleteShortcut(index) {
+    const list = appSettings.shortcuts || [];
+    if (index < 0 || index >= list.length) return;
+    list.splice(index, 1);
+    saveSettingsQuietly();
+    initShortcuts();
+}
+
+function openShortcutContextMenu(index, clientX, clientY) {
+    const menu = document.getElementById('tab-context-menu');
+    const list = appSettings.shortcuts || [];
+    if (!menu || index < 0 || index >= list.length) return;
+
+    closeTabContextMenu();
+    const item = list[index];
+    const t = T();
+    const safeUrl = safeHttpUrl(item.url);
+    menu.innerHTML = '';
+
+    const addItem = (iconName, label, onClick, opts = {}) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-ctx-item' + (opts.danger ? ' danger' : '');
+        const ico = document.createElement('span');
+        ico.className = 'tab-ctx-ico';
+        ico.innerHTML = svgIcon(iconName, 14);
+        const txt = document.createElement('span');
+        txt.textContent = label;
+        btn.appendChild(ico);
+        btn.appendChild(txt);
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeTabContextMenu();
+            onClick();
+        });
+        menu.appendChild(btn);
+    };
+
+    const addSep = () => {
+        const sep = document.createElement('div');
+        sep.className = 'tab-ctx-sep';
+        menu.appendChild(sep);
+    };
+
+    if (safeUrl) {
+        addItem('external', t.lbl_shortcut_open_new_tab, () => {
+            window.open(safeUrl, '_blank', 'noopener,noreferrer');
+        });
+        addItem('copy', t.lbl_shortcut_copy_url, () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(safeUrl).catch(() => { });
+            }
+        });
+        addSep();
+    }
+
+    addItem('edit', t.lbl_shortcut_edit, () => openShortcutDialog(index));
+    if (index > 0) {
+        addItem('arrow-left', t.lbl_shortcut_move_left, () => moveShortcut(index, -1));
+    }
+    if (index < list.length - 1) {
+        addItem('arrow-right', t.lbl_shortcut_move_right, () => moveShortcut(index, 1));
+    }
+    addSep();
+    addItem('trash', t.lbl_shortcut_delete, () => deleteShortcut(index), { danger: true });
+
+    menu.classList.remove('hidden');
+    const menuW = menu.offsetWidth || 200;
+    const menuH = menu.offsetHeight || 180;
+    const left = Math.min(Math.max(8, clientX), window.innerWidth - menuW - 8);
+    const top = Math.min(Math.max(8, clientY), window.innerHeight - menuH - 8);
+    menu.style.left = `${left}px`;
+    menu.style.top = `${top}px`;
+}
+
 function initShortcuts() {
     const listEl = document.getElementById('shortcut-items');
     listEl.innerHTML = '';
@@ -2682,6 +2830,7 @@ function initShortcuts() {
         itemEl.append(createShortcutIconEl(item), labelEl);
         itemEl.addEventListener('click', (e) => {
             e.stopPropagation(); // Avoid exit event trigger
+            closeTabContextMenu();
             const targetUrl = safeHttpUrl(item.url);
             if (targetUrl) {
                 if (e.ctrlKey || e.metaKey || e.shiftKey) {
@@ -2702,6 +2851,11 @@ function initShortcuts() {
             if (targetUrl) {
                 window.open(targetUrl, '_blank', 'noopener,noreferrer');
             }
+        });
+        itemEl.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openShortcutContextMenu(index, e.clientX, e.clientY);
         });
         listEl.appendChild(itemEl);
     });
@@ -3984,16 +4138,14 @@ function setupEventListeners() {
         }
     });
 
-    // Add Shortcut Button & Dialog
+    // Add / Edit Shortcut Button & Dialog
     document.getElementById('add-shortcut-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        document.getElementById('diag-shortcut-name').value = '';
-        document.getElementById('diag-shortcut-path').value = 'https://';
-        document.getElementById('diag-shortcut-icon').value = '';
-        document.getElementById('shortcut-dialog').classList.remove('hidden');
+        openShortcutDialog(-1);
     });
 
     document.getElementById('btn-dialog-shortcut-cancel').addEventListener('click', () => {
+        editingShortcutIndex = -1;
         document.getElementById('shortcut-dialog').classList.add('hidden');
     });
 
@@ -4013,7 +4165,12 @@ function setupEventListeners() {
             return;
         }
         if (!appSettings.shortcuts) appSettings.shortcuts = [];
-        appSettings.shortcuts.push({ name, url: cleanUrl, icon });
+        if (editingShortcutIndex >= 0 && editingShortcutIndex < appSettings.shortcuts.length) {
+            appSettings.shortcuts[editingShortcutIndex] = { name, url: cleanUrl, icon };
+        } else {
+            appSettings.shortcuts.push({ name, url: cleanUrl, icon });
+        }
+        editingShortcutIndex = -1;
         initShortcuts();
         document.getElementById('shortcut-dialog').classList.add('hidden');
         // Clear fields
@@ -4021,6 +4178,18 @@ function setupEventListeners() {
         document.getElementById('diag-shortcut-path').value = 'https://';
         document.getElementById('diag-shortcut-icon').value = '';
         saveSettingsQuietly();
+    });
+
+    ['diag-shortcut-name', 'diag-shortcut-path', 'diag-shortcut-icon'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('btn-dialog-shortcut-save')?.click();
+                }
+            });
+        }
     });
 
     document.getElementById('btn-upload-ics-web').addEventListener('click', () => {
@@ -5641,6 +5810,11 @@ function setupCustomTabListeners() {
 
     document.addEventListener('click', (e) => {
         if (!e.target.closest('#tab-context-menu') && !e.target.closest('.niltab-tab-more')) {
+            closeTabContextMenu();
+        }
+    });
+    document.addEventListener('contextmenu', (e) => {
+        if (!e.target.closest('#tab-context-menu') && !e.target.closest('.shortcut-item-tile') && !e.target.closest('.niltab-tab')) {
             closeTabContextMenu();
         }
     });
