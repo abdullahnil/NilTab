@@ -49,44 +49,71 @@ function safeHttpUrl(value) {
     }
 }
 
-// --- Minimal SVG Icon System (v3: zero UI emojis) ---
-const UI_ICON_PATHS = {
-    'w-sun': { stroke: '#f59e0b', d: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>' },
-    'w-partly': { stroke: 'currentColor', d: '<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 11.65a4 4 0 0 0-6.82-2.6" stroke="#f59e0b"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>' },
-    'w-cloud': { stroke: 'currentColor', d: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>' },
-    'w-fog': { stroke: 'currentColor', d: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7M17 21H9"/>' },
-    'w-rain': { stroke: '#60a5fa', d: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" stroke="currentColor"/><path d="M16 14v6M8 14v6M12 16v6"/>' },
-    'w-snow': { stroke: '#93c5fd', d: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" stroke="currentColor"/><path d="M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01" stroke-width="2.6"/>' },
-    'w-storm': { stroke: '#fbbf24', d: '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" stroke="currentColor"/><path d="m13 12-3 5h4l-3 5"/>' },
-    'globe': { d: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' },
-    'shield': { d: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
-    'compass': { d: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>' },
-    'arrow-left': { d: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>' },
-    'type': { d: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>' },
-    'eraser': { d: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>' },
-    'undo': { d: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>' },
-    'trash': { d: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' },
-    'save': { d: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>' },
-    'star': { d: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
-    'star-fill': { fill: 'currentColor', d: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
-    'panel-top': { d: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>' },
-    'square': { d: '<rect x="3" y="3" width="18" height="18" rx="2"/>' },
-    'window': { d: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>' },
-    'lock': { d: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
-    'split': { d: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/>' },
-    'swap': { d: '<polyline points="16 3 21 8 16 13"/><line x1="21" y1="8" x2="3" y2="8"/><polyline points="8 21 3 16 8 11"/><line x1="3" y1="16" x2="21" y2="16"/>' },
-    'refresh': { d: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>' },
-    'external': { d: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>' },
-    'edit': { d: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>' },
-    'arrow-right': { d: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>' },
-    'copy': { d: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>' }
+// --- Minimal SVG Icon System (v3: pure SVG DOM APIs, zero innerHTML / zero UI emojis) ---
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const UI_ICON_SPECS = {
+    'w-sun': { stroke: '#f59e0b', shapes: [['circle', { cx: 12, cy: 12, r: 4 }], ['path', { d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41' }]] },
+    'w-partly': { stroke: 'currentColor', shapes: [['path', { d: 'M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.95 11.65a4 4 0 0 0-6.82-2.6', stroke: '#f59e0b' }], ['path', { d: 'M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z' }]] },
+    'w-cloud': { stroke: 'currentColor', shapes: [['path', { d: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z' }]] },
+    'w-fog': { stroke: 'currentColor', shapes: [['path', { d: 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242' }], ['path', { d: 'M16 17H7M17 21H9' }]] },
+    'w-rain': { stroke: '#60a5fa', shapes: [['path', { d: 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242', stroke: 'currentColor' }], ['path', { d: 'M16 14v6M8 14v6M12 16v6' }]] },
+    'w-snow': { stroke: '#93c5fd', shapes: [['path', { d: 'M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242', stroke: 'currentColor' }], ['path', { d: 'M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01', 'stroke-width': '2.6' }]] },
+    'w-storm': { stroke: '#fbbf24', shapes: [['path', { d: 'M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973', stroke: 'currentColor' }], ['path', { d: 'm13 12-3 5h4l-3 5' }]] },
+    'globe': { shapes: [['circle', { cx: 12, cy: 12, r: 10 }], ['line', { x1: 2, y1: 12, x2: 22, y2: 12 }], ['path', { d: 'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z' }]] },
+    'shield': { shapes: [['path', { d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' }]] },
+    'compass': { shapes: [['circle', { cx: 12, cy: 12, r: 10 }], ['polygon', { points: '16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76' }]] },
+    'arrow-left': { shapes: [['line', { x1: 19, y1: 12, x2: 5, y2: 12 }], ['polyline', { points: '12 19 5 12 12 5' }]] },
+    'arrow-right': { shapes: [['line', { x1: 5, y1: 12, x2: 19, y2: 12 }], ['polyline', { points: '12 5 19 12 12 19' }]] },
+    'type': { shapes: [['polyline', { points: '4 7 4 4 20 4 20 7' }], ['line', { x1: 9, y1: 20, x2: 15, y2: 20 }], ['line', { x1: 12, y1: 4, x2: 12, y2: 20 }]] },
+    'eraser': { shapes: [['path', { d: 'm7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21' }], ['path', { d: 'M22 21H7' }], ['path', { d: 'm5 11 9 9' }]] },
+    'undo': { shapes: [['path', { d: 'M9 14 4 9l5-5' }], ['path', { d: 'M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11' }]] },
+    'trash': { shapes: [['polyline', { points: '3 6 5 6 21 6' }], ['path', { d: 'M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }]] },
+    'save': { shapes: [['path', { d: 'M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z' }], ['polyline', { points: '17 21 17 13 7 13 7 21' }], ['polyline', { points: '7 3 7 8 15 8' }]] },
+    'star': { shapes: [['polygon', { points: '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2' }]] },
+    'star-fill': { fill: 'currentColor', shapes: [['polygon', { points: '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2' }]] },
+    'panel-top': { shapes: [['rect', { x: 3, y: 3, width: 18, height: 18, rx: 2 }], ['line', { x1: 3, y1: 9, x2: 21, y2: 9 }]] },
+    'square': { shapes: [['rect', { x: 3, y: 3, width: 18, height: 18, rx: 2 }]] },
+    'window': { shapes: [['rect', { x: 3, y: 4, width: 18, height: 16, rx: 2 }], ['line', { x1: 3, y1: 10, x2: 21, y2: 10 }]] },
+    'lock': { shapes: [['rect', { x: 3, y: 11, width: 18, height: 11, rx: 2 }], ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }]] },
+    'split': { shapes: [['rect', { x: 3, y: 3, width: 18, height: 18, rx: 2 }], ['line', { x1: 12, y1: 3, x2: 12, y2: 21 }]] },
+    'swap': { shapes: [['polyline', { points: '16 3 21 8 16 13' }], ['line', { x1: 21, y1: 8, x2: 3, y2: 8 }], ['polyline', { points: '8 21 3 16 8 11' }], ['line', { x1: 3, y1: 16, x2: 21, y2: 16 }]] },
+    'refresh': { shapes: [['polyline', { points: '23 4 23 10 17 10' }], ['path', { d: 'M20.49 15a9 9 0 1 1-2.12-9.36L23 10' }]] },
+    'external': { shapes: [['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }], ['polyline', { points: '15 3 21 3 21 9' }], ['line', { x1: 10, y1: 14, x2: 21, y2: 3 }]] },
+    'edit': { shapes: [['path', { d: 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7' }], ['path', { d: 'M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z' }]] },
+    'copy': { shapes: [['rect', { x: 9, y: 9, width: 13, height: 13, rx: 2, ry: 2 }], ['path', { d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' }]] }
 };
 
-function svgIcon(name, size = 15) {
-    const def = UI_ICON_PATHS[name] || UI_ICON_PATHS.globe;
-    const stroke = def.stroke || 'currentColor';
-    const fill = def.fill || 'none';
-    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="${stroke}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${def.d}</svg>`;
+function createSvgIconEl(name, size = 15) {
+    const def = UI_ICON_SPECS[name] || UI_ICON_SPECS.globe;
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', def.fill || 'none');
+    svg.setAttribute('stroke', def.stroke || 'currentColor');
+    svg.setAttribute('stroke-width', '1.85');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    for (const [tag, attrs] of def.shapes) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+        }
+        svg.appendChild(el);
+    }
+    return svg;
+}
+
+function setSelectOptions(selectEl, items) {
+    if (!selectEl) return;
+    const nodes = items.map(({ value, label }) => {
+        const opt = document.createElement('option');
+        opt.value = value != null ? String(value) : '';
+        opt.textContent = label != null ? String(label) : '';
+        return opt;
+    });
+    selectEl.replaceChildren(...nodes);
 }
 
 // --- i18n Translation Dictionary ---
@@ -1727,7 +1754,7 @@ async function initWeather() {
         const wIconEl = document.getElementById('weather-icon');
         if (wIconEl) {
             wIconEl.dataset.iconKey = codeMap.iconKey;
-            wIconEl.innerHTML = svgIcon(codeMap.iconKey, 34);
+            wIconEl.replaceChildren(createSvgIconEl(codeMap.iconKey, 34));
         }
         document.getElementById('weather-desc').textContent = codeMap.desc;
         syncHybridWeather();
@@ -1762,7 +1789,7 @@ function syncHybridWeather() {
     if (iconEl && mainIcon) {
         const key = mainIcon.dataset.iconKey || 'w-sun';
         iconEl.dataset.iconKey = key;
-        iconEl.innerHTML = svgIcon(key, 16);
+        iconEl.replaceChildren(createSvgIconEl(key, 16));
     }
     if (tempEl && mainTemp) tempEl.textContent = mainTemp.textContent;
     if (cityEl && mainCity) cityEl.textContent = mainCity.textContent;
@@ -1795,7 +1822,7 @@ function getWeatherCodeDetails(code) {
         99: { iconKey: "w-storm", tr: "Şiddetli Fırtına", en: "Heavy Thunderstorm", de: "Schweres Gewitter", ru: "Сильная гроза", mk: "Силна грмотевична бура" }
     };
     const c = codes[code] || { iconKey: "w-partly", tr: "Bulutlu", en: "Cloudy", de: "Bewölkt", ru: "Облачно", mk: "Облачно" };
-    return { iconKey: c.iconKey, icon: svgIcon(c.iconKey, 20), desc: c[lang] || c.en || c.tr };
+    return { iconKey: c.iconKey, desc: c[lang] || c.en || c.tr };
 }
 
 function togglePrayerSourceUI(source) {
@@ -1854,15 +1881,15 @@ async function initSettingsPrayerDropdowns() {
 
     if (!countrySelect || !stateSelect || !citySelect) return;
 
-    countrySelect.innerHTML = '<option value="">' + escapeHtml(T().loading) + '</option>';
-    stateSelect.innerHTML = '<option value="">' + escapeHtml(T().select_country_first) + '</option>';
+    setSelectOptions(countrySelect, [{ value: '', label: T().loading }]);
+    setSelectOptions(stateSelect, [{ value: '', label: T().select_country_first }]);
     stateSelect.disabled = true;
-    citySelect.innerHTML = '<option value="">' + escapeHtml(T().select_state_first) + '</option>';
+    setSelectOptions(citySelect, [{ value: '', label: T().select_state_first }]);
     citySelect.disabled = true;
 
     try {
         const countries = await fetchDiyanet('/api/Place/Countries');
-        countrySelect.innerHTML = countries.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+        setSelectOptions(countrySelect, countries.map(c => ({ value: c.id, label: c.name })));
         
         const savedCountryId = appSettings.prayer_country_id || 2;
         countrySelect.value = savedCountryId;
@@ -1870,7 +1897,7 @@ async function initSettingsPrayerDropdowns() {
         await loadStatesForCountry(savedCountryId);
     } catch (e) {
         console.error("Failed to load countries:", e);
-        countrySelect.innerHTML = '<option value="">' + escapeHtml(T().error_occurred) + '</option>';
+        setSelectOptions(countrySelect, [{ value: '', label: T().error_occurred }]);
     }
 }
 
@@ -1879,17 +1906,17 @@ async function loadStatesForCountry(countryId) {
     const citySelect = document.getElementById('setting-prayer-city');
     if (!stateSelect) return;
 
-    stateSelect.innerHTML = '<option value="">' + escapeHtml(T().loading) + '</option>';
+    setSelectOptions(stateSelect, [{ value: '', label: T().loading }]);
     stateSelect.disabled = true;
     if (citySelect) {
-        citySelect.innerHTML = '<option value="">' + escapeHtml(T().select_state_first) + '</option>';
+        setSelectOptions(citySelect, [{ value: '', label: T().select_state_first }]);
         citySelect.disabled = true;
     }
 
     try {
         const states = await fetchDiyanet(`/api/Place/States/${countryId}`);
         if (states && states.length > 0) {
-            stateSelect.innerHTML = states.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+            setSelectOptions(stateSelect, states.map(s => ({ value: s.id, label: s.name })));
             stateSelect.disabled = false;
 
             const savedStateId = appSettings.prayer_state_id;
@@ -1901,11 +1928,11 @@ async function loadStatesForCountry(countryId) {
                 await loadCitiesForState(states[0].id);
             }
         } else {
-            stateSelect.innerHTML = '<option value="">' + escapeHtml(T().no_states) + '</option>';
+            setSelectOptions(stateSelect, [{ value: '', label: T().no_states }]);
         }
     } catch (e) {
         console.error("Failed to load states:", e);
-        stateSelect.innerHTML = '<option value="">' + escapeHtml(T().error_occurred) + '</option>';
+        setSelectOptions(stateSelect, [{ value: '', label: T().error_occurred }]);
     }
 }
 
@@ -1913,13 +1940,13 @@ async function loadCitiesForState(stateId) {
     const citySelect = document.getElementById('setting-prayer-city');
     if (!citySelect) return;
 
-    citySelect.innerHTML = '<option value="">' + escapeHtml(T().loading) + '</option>';
+    setSelectOptions(citySelect, [{ value: '', label: T().loading }]);
     citySelect.disabled = true;
 
     try {
         const cities = await fetchDiyanet(`/api/Place/Cities/${stateId}`);
         if (cities && cities.length > 0) {
-            citySelect.innerHTML = cities.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+            setSelectOptions(citySelect, cities.map(c => ({ value: c.id, label: c.name })));
             citySelect.disabled = false;
 
             const savedCityId = appSettings.prayer_city_id;
@@ -1929,11 +1956,11 @@ async function loadCitiesForState(stateId) {
                 citySelect.value = cities[0].id;
             }
         } else {
-            citySelect.innerHTML = '<option value="">' + escapeHtml(T().no_cities) + '</option>';
+            setSelectOptions(citySelect, [{ value: '', label: T().no_cities }]);
         }
     } catch (e) {
         console.error("Failed to load cities:", e);
-        citySelect.innerHTML = '<option value="">' + escapeHtml(T().error_occurred) + '</option>';
+        setSelectOptions(citySelect, [{ value: '', label: T().error_occurred }]);
     }
 }
 
@@ -2481,7 +2508,9 @@ function applyTranslations() {
     paintButtons.forEach(([id, iconName, label, title]) => {
         const b = document.getElementById(id);
         if (b) {
-            b.innerHTML = `${svgIcon(iconName, 14)}<span>${escapeHtml(label)}</span>`;
+            const lblSpan = document.createElement('span');
+            lblSpan.textContent = label || '';
+            b.replaceChildren(createSvgIconEl(iconName, 14), lblSpan);
             b.title = title;
         }
     });
@@ -2580,17 +2609,23 @@ function renderForecastModal(data) {
 
         const card = document.createElement('div');
         card.className = 'forecast-hour-card';
-        card.innerHTML = `
-            <span class="hour-time">${hourFormatted}</span>
-            <span class="hour-icon" title="${wInfo.desc}">${wInfo.icon}</span>
-            <span class="hour-temp">${temp}°C</span>
-        `;
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'hour-time';
+        timeSpan.textContent = hourFormatted;
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'hour-icon';
+        iconSpan.title = wInfo.desc;
+        iconSpan.appendChild(createSvgIconEl(wInfo.iconKey, 20));
+        const tempSpan = document.createElement('span');
+        tempSpan.className = 'hour-temp';
+        tempSpan.textContent = `${temp}°C`;
+        card.append(timeSpan, iconSpan, tempSpan);
         hourlyList.appendChild(card);
     }
 
     // Render Daily forecast (next 7 days)
     const dailyList = document.getElementById('forecast-daily-list');
-    dailyList.innerHTML = '';
+    dailyList.replaceChildren();
 
     for (let i = 0; i < 7 && i < data.daily.time.length; i++) {
         const timeStr = data.daily.time[i];
@@ -2606,14 +2641,21 @@ function renderForecastModal(data) {
 
         const row = document.createElement('div');
         row.className = 'forecast-day-row';
-        row.innerHTML = `
-            <span class="day-name">${dayName}</span>
-            <span class="day-icon" title="${wInfo.desc}">${wInfo.icon}</span>
-            <div class="day-temp-range">
-                <strong>${maxTemp}°C</strong>
-                <span>${minTemp}°C</span>
-            </div>
-        `;
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'day-name';
+        nameSpan.textContent = dayName;
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'day-icon';
+        iconSpan.title = wInfo.desc;
+        iconSpan.appendChild(createSvgIconEl(wInfo.iconKey, 20));
+        const rangeDiv = document.createElement('div');
+        rangeDiv.className = 'day-temp-range';
+        const maxEl = document.createElement('strong');
+        maxEl.textContent = `${maxTemp}°C`;
+        const minEl = document.createElement('span');
+        minEl.textContent = `${minTemp}°C`;
+        rangeDiv.append(maxEl, minEl);
+        row.append(nameSpan, iconSpan, rangeDiv);
         dailyList.appendChild(row);
     }
 }
@@ -2671,7 +2713,7 @@ function requestGeolocationAndSave(feedbackElId) {
 function createShortcutIconEl(item) {
     const fallback = document.createElement('span');
     fallback.className = 'shortcut-tile-icon-emoji';
-    fallback.innerHTML = svgIcon('globe', 20);
+    fallback.replaceChildren(createSvgIconEl('globe', 20));
 
     const frag = document.createDocumentFragment();
     const pageUrl = safeHttpUrl(item.url);
@@ -2766,7 +2808,7 @@ function openShortcutContextMenu(index, clientX, clientY) {
         btn.className = 'tab-ctx-item' + (opts.danger ? ' danger' : '');
         const ico = document.createElement('span');
         ico.className = 'tab-ctx-ico';
-        ico.innerHTML = svgIcon(iconName, 14);
+        ico.replaceChildren(createSvgIconEl(iconName, 14));
         const txt = document.createElement('span');
         txt.textContent = label;
         btn.appendChild(ico);
@@ -3026,7 +3068,7 @@ function renderSettingsIcalFeeds() {
         const syncBtn = document.createElement('button');
         syncBtn.type = 'button';
         syncBtn.className = 'tab-row-btn';
-        syncBtn.innerHTML = svgIcon('refresh', 13);
+        syncBtn.replaceChildren(createSvgIconEl('refresh', 13));
         syncBtn.title = t.lbl_ical_sync_now;
         syncBtn.addEventListener('click', async () => {
             syncBtn.disabled = true;
@@ -3040,7 +3082,7 @@ function renderSettingsIcalFeeds() {
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'delete-row-btn';
-        delBtn.innerHTML = svgIcon('trash', 14);
+        delBtn.replaceChildren(createSvgIconEl('trash', 14));
         delBtn.addEventListener('click', () => {
             appSettings.calendar_ical_feeds = (appSettings.calendar_ical_feeds || []).filter((f) => f.id !== feed.id);
             localStorage.removeItem(`niltab_ical_cache_${feed.id}`);
@@ -3182,7 +3224,13 @@ function renderUpcomingEvents() {
     }
 
     if (sorted.length === 0) {
-        listEl.innerHTML = `<div style="font-size: 0.75rem; color: var(--color-text-dim); text-align: center; padding: 10px;">${escapeHtml(t.no_events)}</div>`;
+        const emptyEl = document.createElement('div');
+        emptyEl.style.fontSize = '0.75rem';
+        emptyEl.style.color = 'var(--color-text-dim)';
+        emptyEl.style.textAlign = 'center';
+        emptyEl.style.padding = '10px';
+        emptyEl.textContent = t.no_events || '';
+        listEl.replaceChildren(emptyEl);
         return;
     }
 
@@ -3197,10 +3245,17 @@ function renderUpcomingEvents() {
             : (eventDate.toLocaleDateString(locale, { day: 'numeric', month: 'short' }) + ' ' +
                 eventDate.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }));
 
-        item.innerHTML = `
-            <div class="event-item-summary">${escapeHtml(e.summary)}</div>
-            <div class="event-item-time">${escapeHtml(timeStr)} <span style="color:var(--color-accent)">(${escapeHtml(e.source)})</span></div>
-        `;
+        const summaryEl = document.createElement('div');
+        summaryEl.className = 'event-item-summary';
+        summaryEl.textContent = e.summary || '';
+        const timeEl = document.createElement('div');
+        timeEl.className = 'event-item-time';
+        timeEl.append(document.createTextNode(`${timeStr} `));
+        const srcSpan = document.createElement('span');
+        srcSpan.style.color = 'var(--color-accent)';
+        srcSpan.textContent = `(${e.source || ''})`;
+        timeEl.appendChild(srcSpan);
+        item.append(summaryEl, timeEl);
         listEl.appendChild(item);
     });
 }
@@ -3843,12 +3898,32 @@ function renderSettingsShortcutsTable() {
 
     list.forEach((item, idx) => {
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td><input type="text" class="icon-input" value="${escapeHtml(item.icon)}" data-idx="${idx}" data-field="icon"></td>
-            <td><input type="text" class="name-input" value="${escapeHtml(item.name)}" data-idx="${idx}" data-field="name"></td>
-            <td><input type="text" class="path-input" value="${escapeHtml(item.url)}" data-idx="${idx}" data-field="url"></td>
-            <td><button class="delete-row-btn" data-idx="${idx}" aria-label="Delete">${svgIcon('trash', 14)}</button></td>
-        `;
+        const makeInputCell = (cls, val, field) => {
+            const td = document.createElement('td');
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = cls;
+            inp.value = val || '';
+            inp.setAttribute('data-idx', String(idx));
+            inp.setAttribute('data-field', field);
+            td.appendChild(inp);
+            return td;
+        };
+        const tdDel = document.createElement('td');
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-row-btn';
+        delBtn.setAttribute('data-idx', String(idx));
+        delBtn.setAttribute('aria-label', 'Delete');
+        delBtn.appendChild(createSvgIconEl('trash', 14));
+        tdDel.appendChild(delBtn);
+
+        tr.append(
+            makeInputCell('icon-input', item.icon, 'icon'),
+            makeInputCell('name-input', item.name, 'name'),
+            makeInputCell('path-input', item.url, 'url'),
+            tdDel
+        );
         tbody.appendChild(tr);
     });
 
@@ -4856,7 +4931,7 @@ function setSearchEngine(engine) {
         placeholder = t.search_duckduckgo;
     }
 
-    iconEl.innerHTML = svgIcon(iconName, 14);
+    iconEl.replaceChildren(createSvgIconEl(iconName, 14));
     nameEl.textContent = name;
     inputField.placeholder = placeholder;
 
@@ -5098,7 +5173,7 @@ function buildTopTabElement({ id, title, url, isHome, isDefault, isActive }) {
     } else {
         const fallback = document.createElement('span');
         fallback.className = 'niltab-tab-fallback-icon hidden';
-        fallback.innerHTML = svgIcon('globe', 16);
+        fallback.replaceChildren(createSvgIconEl('globe', 16));
 
         const img = document.createElement('img');
         img.alt = '';
@@ -5173,7 +5248,7 @@ function openTabContextMenu({ id, url, isHome, isDefault }, clientX, clientY) {
         btn.className = 'tab-ctx-item' + (opts.danger ? ' danger' : '') + (opts.active ? ' is-active' : '');
         const ico = document.createElement('span');
         ico.className = 'tab-ctx-ico';
-        ico.innerHTML = svgIcon(iconName, 14);
+        ico.replaceChildren(createSvgIconEl(iconName, 14));
         const txt = document.createElement('span');
         txt.textContent = label;
         btn.appendChild(ico);
@@ -5728,14 +5803,14 @@ function renderSettingsCustomTabs() {
         const editBtn = document.createElement('button');
         editBtn.type = 'button';
         editBtn.className = 'tab-row-btn';
-        editBtn.innerHTML = svgIcon('edit', 13);
+        editBtn.replaceChildren(createSvgIconEl('edit', 13));
         editBtn.title = t.lbl_tab_edit;
         editBtn.addEventListener('click', () => openTabDialog(tab.id));
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'delete-row-btn';
-        delBtn.innerHTML = svgIcon('trash', 14);
+        delBtn.replaceChildren(createSvgIconEl('trash', 14));
         delBtn.title = t.lbl_tab_delete;
         delBtn.addEventListener('click', () => deleteCustomTab(tab.id));
 

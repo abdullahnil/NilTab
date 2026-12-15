@@ -70,7 +70,7 @@ Bu belge **Firefox Add-ons (AMO)** (bugün ücretsiz yayınlanabilir) ve **Chrom
 9. **Notes to Reviewers (AMO İnceleyici Notu — EN):**
    ```
    NilTab is a plain HTML/CSS/JS Manifest V3 extension with no build step, no bundler, no minification, and no remote code execution.
-   Security note: overlay.js (content script) uses zero innerHTML (pure DOM APIs inside an isolated Shadow DOM). In index.js (extension new-tab page), all user-provided and external API strings are strictly escaped via escapeHtml() and validated with safeHttpUrl() before rendering, and SVG icons come exclusively from the static UI_ICON_PATHS table.
+   Security note: Both overlay.js (content script) and index.js (extension new-tab page) construct all dynamic UI and SVG icons purely via DOM APIs (createElement / createElementNS / textContent / replaceChildren) with zero innerHTML assignments, passing addons-linter with 0 errors and 0 warnings. All user URLs are validated with safeHttpUrl().
 
    Why host_permissions (http://*/*, https://*/*) & declarativeNetRequest are required:
    1. Embedded Workspace Tabs & Split View: Users can pin arbitrary websites to the vertical dock. In background.js, NILTAB_REGISTER_FRAME_RULES installs a single session-scoped declarativeNetRequest rule (id: 1) keyed exclusively to active NilTab tabIds (resourceTypes: ["sub_frame"]) to relax X-Frame-Options / frame-ancestors inside those specific NilTab tabs only. The rule is automatically removed on tabs.onRemoved and tabs.onUpdated when navigating away; all other browser tabs remain untouched.
