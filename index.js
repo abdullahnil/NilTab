@@ -2684,11 +2684,23 @@ function initShortcuts() {
             e.stopPropagation(); // Avoid exit event trigger
             const targetUrl = safeHttpUrl(item.url);
             if (targetUrl) {
-                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                if (e.ctrlKey || e.metaKey || e.shiftKey) {
+                    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                } else {
+                    window.location.href = targetUrl;
+                }
             } else {
                 const lang = appSettings.language || 'tr';
                 const t = i18n[lang] || i18n.tr;
                 alert(t.local_app_warning);
+            }
+        });
+        itemEl.addEventListener('auxclick', (e) => {
+            if (e.button !== 1) return;
+            e.stopPropagation();
+            const targetUrl = safeHttpUrl(item.url);
+            if (targetUrl) {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
             }
         });
         listEl.appendChild(itemEl);
