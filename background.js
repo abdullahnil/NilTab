@@ -84,7 +84,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     if (message.type === 'NILTAB_NAVIGATE_HOME') {
         const tabId = sender && sender.tab ? sender.tab.id : null;
-        const query = typeof message.query === 'string' ? message.query : '?tab=home';
+        const rawQuery = typeof message.query === 'string' ? message.query : '';
+        const query = /^\?[a-zA-Z0-9_=&-]+$/.test(rawQuery) ? rawQuery : '?tab=home';
         const url = chrome.runtime.getURL(`app.html${query}`);
         if (typeof tabId === 'number' && tabId >= 0) {
             chrome.tabs.update(tabId, { url }, () => {

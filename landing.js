@@ -90,7 +90,7 @@ const LANDING_I18N = {
         a5: "GitHub Releases sayfasından en yeni ZIP paketini aynı klasöre çıkarıp chrome://extensions üzerinden Yenile ikonuna tıklamanız yeterli; tüm ayarlarınız korunur.",
         end_h2_a: "Yeni sekmeni", end_h2_b: "bugün değiştir.",
         end_p: "Kurulum yapmadan canlı web demosunu hemen dene ya da NilTab v3.0.0 eklentisini tarayıcına ekle.",
-        end_release: "GitHub Release (v3.0.0)", foot_releases: "Sürümler"
+        end_release: "GitHub Release (v3.0.0)", foot_releases: "Sürümler", foot_privacy: "Gizlilik"
     },
     en: {
         page_title: "NilTab v3.0 — Every new tab, tuned to the rhythm of your day.",
@@ -177,7 +177,7 @@ const LANDING_I18N = {
         a5: "Download the latest ZIP from GitHub Releases, extract over the same folder, and click Reload in chrome://extensions. All settings remain intact.",
         end_h2_a: "Upgrade your new tab", end_h2_b: "today.",
         end_p: "Try the live web demo immediately with no setup, or install the NilTab v3.0.0 browser extension.",
-        end_release: "GitHub Release (v3.0.0)", foot_releases: "Releases"
+        end_release: "GitHub Release (v3.0.0)", foot_releases: "Releases", foot_privacy: "Privacy"
     },
     de: {
         page_title: "NilTab v3.0 — Jeder neue Tab im Rhythmus Ihres Tages.",
@@ -264,7 +264,7 @@ const LANDING_I18N = {
         a5: "Laden Sie das aktuelle ZIP von GitHub Releases, entpacken Sie es über denselben Ordner und klicken Sie unter chrome://extensions auf Aktualisieren.",
         end_h2_a: "Verwandeln Sie Ihren Tab", end_h2_b: "noch heute.",
         end_p: "Testen Sie sofort die Live-Web-Demo oder installieren Sie NilTab v3.0.0 im Browser.",
-        end_release: "GitHub Release (v3.0.0)", foot_releases: "Versionen"
+        end_release: "GitHub Release (v3.0.0)", foot_releases: "Versionen", foot_privacy: "Datenschutz"
     },
     ru: {
         page_title: "NilTab v3.0 — Каждая новая вкладка в ритме вашего дня.",
@@ -351,7 +351,7 @@ const LANDING_I18N = {
         a5: "Скачайте свежий ZIP с GitHub Releases, распакуйте поверх папки и нажмите «Обновить» в chrome://extensions.",
         end_h2_a: "Обновите новую вкладку", end_h2_b: "уже сегодня.",
         end_p: "Попробуйте живое веб-демо без установки или добавьте NilTab v3.0.0 в свой браузер.",
-        end_release: "GitHub Release (v3.0.0)", foot_releases: "Релизы"
+        end_release: "GitHub Release (v3.0.0)", foot_releases: "Релизы", foot_privacy: "Конфиденциальность"
     },
     mk: {
         page_title: "NilTab v3.0 — Секој нов таб во ритамот на вашиот ден.",
@@ -438,7 +438,7 @@ const LANDING_I18N = {
         a5: "Преземете го најновиот ZIP од GitHub Releases, отпакувајте врз истата папка и кликнете Reload во chrome://extensions.",
         end_h2_a: "Надградете го новиот таб", end_h2_b: "уште денес.",
         end_p: "Пробајте го живото веб демо веднаш без инсталација или додадете го NilTab v3.0.0 во вашиот прелистувач.",
-        end_release: "GitHub Release (v3.0.0)", foot_releases: "Верзии"
+        end_release: "GitHub Release (v3.0.0)", foot_releases: "Верзии", foot_privacy: "Приватност"
     }
 };
 
